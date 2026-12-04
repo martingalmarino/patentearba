@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { ImageCredit } from "@/components/modelos/ImageCredit";
+import { VehicleCard } from "@/components/modelos/VehicleCard";
 import {
   JsonLd,
   breadcrumbJsonLd,
   buildPageMetadata,
 } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
+import { imageObjectJsonLd } from "@/lib/vehicle-schema";
 import {
-  formatPriceRange,
-  formatRegistrations,
   getAllVehicles,
+  getVehicleImage,
   vehicleDisplayName,
   vehiclesDataset,
 } from "@/lib/vehicles";
@@ -37,19 +37,33 @@ const collectionLd = {
   description:
     "Modelos de mayor volumen de patentamientos en Argentina con estimación de impuesto automotor ARBA.",
   url: `${SITE_URL}/modelos/`,
-  hasPart: vehicles.map((vehicle) => ({
-    "@type": "Vehicle",
-    name: vehicleDisplayName(vehicle),
-    brand: vehicle.brand,
-    model: vehicle.model,
-    url: `${SITE_URL}/modelos/${vehicle.slug}/`,
-    description: vehicle.meta_description,
-  })),
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: vehicles.length,
+    itemListOrder: "https://schema.org/ItemListOrderAscending",
+    itemListElement: vehicles.map((vehicle, index) => {
+      const image = getVehicleImage(vehicle);
+      return {
+        "@type": "ListItem",
+        position: index + 1,
+        url: `${SITE_URL}/modelos/${vehicle.slug}/`,
+        name: vehicleDisplayName(vehicle),
+        ...(image
+          ? { image: imageObjectJsonLd(image, vehicleDisplayName(vehicle)) }
+          : {}),
+      };
+    }),
+  },
 };
+
+const credited = vehicles.flatMap((vehicle) => {
+  const image = getVehicleImage(vehicle);
+  return image ? [{ vehicle, image }] : [];
+});
 
 export default function ModelosIndexPage() {
   return (
-    <article className="mx-auto max-w-3xl px-4 py-14">
+    <article className="mx-auto max-w-6xl px-4 py-10 md:py-14">
       <JsonLd data={collectionLd} />
       <JsonLd
         data={breadcrumbJsonLd([
@@ -58,61 +72,51 @@ export default function ModelosIndexPage() {
         ])}
       />
 
-      <h1 className="title title-page">
-        <span className="block">Autos más vendidos</span>
-        <span className="title-accent">y su patente ARBA.</span>
-      </h1>
-      <p className="mt-4 max-w-[62ch] text-muted">
-        Ranking editorial de los modelos con más patentamientos en 2025 y en el
-        acumulado 2026. En cada ficha podés estimar el impuesto automotor de la
-        Provincia de Buenos Aires.
-      </p>
-      <p className="mt-3 max-w-[62ch] text-sm text-muted">
-        Los precios son sugeridos de lista. No son la valuación fiscal que usa ARBA.
-      </p>
+      <header className="max-w-3xl">
+        <h1 className="title title-page">
+          <span className="block">Autos más vendidos</span>
+          <span className="title-accent">y su patente ARBA.</span>
+        </h1>
+        <p className="mt-4 max-w-[62ch] text-muted">
+          Ranking editorial de los modelos con más patentamientos en 2025 y en el
+          acumulado 2026. En cada ficha podés estimar el impuesto automotor de la
+          Provincia de Buenos Aires.
+        </p>
+        <p className="mt-3 max-w-[62ch] text-sm text-muted">
+          Los precios son sugeridos de lista. No son la valuación fiscal que usa ARBA.
+        </p>
+      </header>
 
-      <ul className="mt-10 divide-y border-y border-line">
-        {vehicles.map((vehicle) => (
+      <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {vehicles.map((vehicle, index) => (
           <li key={vehicle.slug}>
-            <Link
-              href={`/modelos/${vehicle.slug}/`}
-              className="group flex items-start justify-between gap-6 py-6"
-            >
-              <span className="min-w-0">
-                <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="font-mono text-sm font-semibold text-accent">
-                    #{vehicle.sales.rank_2026_ytd}
-                  </span>
-                  <span className="text-xl font-semibold tracking-tight text-foreground group-hover:text-accent">
-                    {vehicleDisplayName(vehicle)}
-                  </span>
-                </span>
-                <span className="mt-2 block text-sm text-muted">
-                  {vehicle.body_type} · Origen {vehicle.origin}
-                </span>
-                <span className="mt-2 block text-sm text-ink-soft">
-                  Patentamientos ene-ago 2026:{" "}
-                  {formatRegistrations(
-                    vehicle.sales.registrations_2026_through_august,
-                  )}
-                </span>
-                <span className="mt-1 block text-sm text-muted">
-                  Precio de lista: {formatPriceRange(vehicle)}
-                </span>
-              </span>
-              <ArrowRight
-                size={18}
-                className="mt-1 shrink-0 text-muted group-hover:text-accent"
-              />
-            </Link>
+            <VehicleCard vehicle={vehicle} priority={index < 2} />
           </li>
         ))}
       </ul>
 
-      <p className="mt-8 text-sm leading-relaxed text-muted">
+      <p className="mt-8 max-w-3xl text-sm leading-relaxed text-muted">
         {vehiclesDataset.selection_method} Actualizado{" "}
         {vehiclesDataset.generated_at}.
       </p>
+
+      {credited.length > 0 ? (
+        <section id="creditos" className="mt-10 max-w-3xl scroll-mt-32 border-t border-line pt-6">
+          <h2 className="text-sm font-semibold text-ink">Créditos de las fotos</h2>
+          <p className="mt-1 text-xs text-muted">
+            Fotos con licencia libre, ilustrativas: pueden no coincidir con la versión o el
+            año exactos de cada modelo.
+          </p>
+          <ul className="mt-3 grid gap-1.5">
+            {credited.map(({ vehicle, image }) => (
+              <li key={vehicle.slug} className="text-xs text-muted">
+                <span className="font-medium text-ink-soft">{vehicleDisplayName(vehicle)}.</span>{" "}
+                <ImageCredit image={image} className="inline" />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </article>
   );
 }

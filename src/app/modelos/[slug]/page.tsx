@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Warning } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, CaretRight, Warning } from "@phosphor-icons/react/dist/ssr";
 import { Calculator } from "@/components/Calculator";
+import { ExtendedSections, FaqSection } from "@/components/modelos/ExtendedSections";
+import { ImageCredit } from "@/components/modelos/ImageCredit";
+import { VehicleCard } from "@/components/modelos/VehicleCard";
+import { VehicleImage } from "@/components/modelos/VehicleImage";
 import {
   JsonLd,
   breadcrumbJsonLd,
   buildPageMetadata,
+  faqPageJsonLd,
 } from "@/lib/seo";
-import { SITE_NAME, SITE_URL, YEAR } from "@/lib/site";
+import { SITE_NAME, YEAR } from "@/lib/site";
+import { vehicleJsonLd } from "@/lib/vehicle-schema";
 import {
   formatPriceRange,
   formatRank,
@@ -16,6 +22,8 @@ import {
   getAllVehicles,
   getRelatedVehicles,
   getVehicle,
+  getVehicleExtended,
+  getVehicleImage,
   isPickup,
   vehicleDisplayName,
   vehiclesDataset,
@@ -33,7 +41,11 @@ export function generateMetadata({
   return params.then(({ slug }) => {
     const vehicle = getVehicle(slug);
     if (!vehicle) return {};
+    const image = getVehicleImage(vehicle);
     return buildPageMetadata({
+      image: image
+        ? { src: image.src, width: image.width, height: image.height, alt: image.alt }
+        : undefined,
       title: vehicle.seo_title,
       description: vehicle.meta_description,
       path: `/modelos/${vehicle.slug}/`,
@@ -94,35 +106,39 @@ export default async function ModeloPage({
   if (!vehicle) notFound();
 
   const name = vehicleDisplayName(vehicle);
-  const pageUrl = `${SITE_URL}/modelos/${vehicle.slug}/`;
   const related = getRelatedVehicles(vehicle.slug, 3);
   const pickup = isPickup(vehicle);
+  const image = getVehicleImage(vehicle);
+  const extended = getVehicleExtended(vehicle);
+  const realFaqs =
+    extended && !extended.isSample ? (extended.data.faqs ?? []) : [];
 
-  const vehicleLd = {
-    "@context": "https://schema.org",
-    "@type": "Vehicle",
-    name,
-    brand: {
-      "@type": "Brand",
-      name: vehicle.brand,
+  const stats = [
+    {
+      label: "Ranking 2026 YTD",
+      value: formatRank(vehicle.sales.rank_2026_ytd),
+      hint: "Acumulado ene-ago",
     },
-    model: vehicle.model,
-    vehicleConfiguration: vehicle.body_type,
-    description: vehicle.short_description,
-    url: pageUrl,
-    offers: {
-      "@type": "AggregateOffer",
-      priceCurrency: "ARS",
-      lowPrice: vehicle.price_reference.from,
-      highPrice: vehicle.price_reference.to,
-      offerCount: 2,
-      description: vehicle.price_reference.type,
+    {
+      label: "Patentamientos ene-ago 2026",
+      value: formatRegistrations(vehicle.sales.registrations_2026_through_august),
+      hint: "Unidades",
     },
-  };
+    {
+      label: "Ranking 2025",
+      value: formatRank(vehicle.sales.rank_2025),
+      hint: "Año completo",
+    },
+    {
+      label: "Patentamientos 2025",
+      value: formatRegistrations(vehicle.sales.registrations_2025),
+      hint: "Unidades",
+    },
+  ];
 
   return (
-    <article className="mx-auto max-w-[68ch] px-4 py-14">
-      <JsonLd data={vehicleLd} />
+    <article className="mx-auto max-w-5xl px-4 py-10 md:py-14">
+      <JsonLd data={vehicleJsonLd(vehicle, image)} />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Inicio", path: "/" },
@@ -130,138 +146,170 @@ export default async function ModeloPage({
           { name: name, path: `/modelos/${vehicle.slug}/` },
         ])}
       />
+      {realFaqs.length > 0 ? (
+        <JsonLd data={faqPageJsonLd(realFaqs)} />
+      ) : null}
 
-      <p className="text-sm text-muted">
-        <Link href="/modelos/" className="text-accent hover:text-accent-hover">
-          Modelos
-        </Link>
-      </p>
-      <h1 className="title title-page mt-3">
-        <span className="block">{vehicle.brand}</span>
-        <span className="title-accent">{vehicle.model}.</span>
-      </h1>
-      <p className="mt-5 text-lg leading-relaxed text-muted">
-        {vehicle.short_description}
-      </p>
+      {/* 1. Hero: título + datos de contexto a la izquierda, foto a la derecha */}
+      <header className="grid gap-x-10 gap-y-6 lg:grid-cols-2">
+        <div className="lg:col-start-1">
+          <nav aria-label="Ruta de navegación" className="text-sm text-muted">
+            <ol className="flex flex-wrap items-center gap-1.5">
+              <li>
+                <Link href="/" className="hover:text-accent">Inicio</Link>
+              </li>
+              <li aria-hidden><CaretRight size={12} /></li>
+              <li>
+                <Link href="/modelos/" className="text-accent hover:text-accent-hover">
+                  Modelos
+                </Link>
+              </li>
+              <li aria-hidden><CaretRight size={12} /></li>
+              <li aria-current="page" className="text-ink-soft">{name}</li>
+            </ol>
+          </nav>
+          <h1 className="title title-page mt-4">
+            <span className="block">{vehicle.brand}</span>
+            <span className="title-accent">{vehicle.model}.</span>
+          </h1>
+          <ul className="mt-5 flex flex-wrap gap-2 text-[13px] font-semibold">
+            <li className="rounded-[8px] bg-accent px-3 py-1.5 text-white">
+              {formatRank(vehicle.sales.rank_2026_ytd)} en patentamientos 2026
+            </li>
+            <li className="rounded-[8px] border border-line bg-card px-3 py-1.5 text-ink-soft">
+              {vehicle.body_type}
+            </li>
+            <li className="rounded-[8px] border border-line bg-card px-3 py-1.5 text-ink-soft">
+              Origen {vehicle.origin}
+            </li>
+          </ul>
+        </div>
 
-      <dl className="mt-8 grid gap-4 border-y border-line py-6 sm:grid-cols-2">
-        <div>
-          <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
-            Ranking 2026 YTD
-          </dt>
-          <dd className="mt-1 font-semibold text-ink">
-            {formatRank(vehicle.sales.rank_2026_ytd)}
-          </dd>
+        <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <VehicleImage
+            image={image}
+            name={name}
+            priority
+            sizes="(min-width: 1024px) 480px, calc(100vw - 2rem)"
+          />
+          {image ? (
+            <ImageCredit image={image} withDisclaimer className="mt-2" />
+          ) : null}
         </div>
-        <div>
-          <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
-            Patentamientos ene-ago 2026
-          </dt>
-          <dd className="mt-1 font-semibold text-ink">
-            {formatRegistrations(vehicle.sales.registrations_2026_through_august)}
-          </dd>
+
+        <div className="lg:col-start-1">
+          <p className="text-lg leading-relaxed text-muted">
+            {vehicle.short_description}
+          </p>
+          <a href="#calcular" className="cta mt-6">
+            {vehicle.cta}
+            <ArrowRight size={16} aria-hidden />
+          </a>
         </div>
-        <div>
-          <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
-            Ranking 2025
-          </dt>
-          <dd className="mt-1 font-semibold text-ink">
-            {formatRank(vehicle.sales.rank_2025)}
-          </dd>
-        </div>
-        <div>
-          <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
-            Tipo / origen
-          </dt>
-          <dd className="mt-1 font-semibold text-ink">
-            {vehicle.body_type} · {vehicle.origin}
-          </dd>
-        </div>
+      </header>
+
+      {/* 2. Datos clave de ventas */}
+      <dl className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">
+        {stats.map((stat) => (
+          <div
+            key={stat.label}
+            className="rounded-[8px] border border-line bg-card p-4"
+          >
+            <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
+              {stat.label}
+            </dt>
+            <dd className="mt-2 text-2xl font-bold tracking-tight text-ink">
+              {stat.value}
+            </dd>
+            <p className="mt-1 text-xs text-muted">{stat.hint}</p>
+          </div>
+        ))}
       </dl>
 
-      <section className="mt-10">
-        <h2 className="heading">Precio sugerido de lista</h2>
-        <p className="mt-3 text-2xl font-semibold tracking-tight text-ink">
-          {formatPriceRange(vehicle)}
-        </p>
-        <p className="mt-2 text-sm text-muted">
-          Versión de entrada: {vehicle.price_reference.entry_version}. Fecha de
-          referencia: {vehicle.price_reference.price_date}.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-          {vehiclesDataset.price_definition} Para estimar la patente necesitás la
-          valuación fiscal, no este rango.
-        </p>
-      </section>
+      {/* 3. Precio de lista + ficha técnica */}
+      <div className="mt-10 grid gap-6 lg:grid-cols-5">
+        <section className="rounded-[8px] border border-line bg-card p-5 lg:col-span-2">
+          <h2 className="heading">Precio sugerido de lista</h2>
+          <p className="mt-3 text-2xl font-semibold tracking-tight text-ink">
+            {formatPriceRange(vehicle)}
+          </p>
+          <p className="mt-2 text-sm text-muted">
+            Versión de entrada: {vehicle.price_reference.entry_version}. Fecha de
+            referencia: {vehicle.price_reference.price_date}.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+            {vehiclesDataset.price_definition} Para estimar la patente necesitás la
+            valuación fiscal, no este rango.
+          </p>
+        </section>
 
-      <section className="mt-10">
-        <h2 className="heading">Ficha técnica</h2>
-        <dl className="mt-4 divide-y border-y border-line">
-          {SPEC_ROWS.map((row) => {
-            const formatted = formatSpecValue(
-              vehicle.technical_specs[row.key],
-              row.suffix,
-            );
-            if (!formatted) return null;
-            return (
-              <div
-                key={row.key}
-                className="flex items-baseline justify-between gap-6 py-3 text-sm"
-              >
-                <dt className="text-muted">{row.label}</dt>
-                <dd className="text-right font-medium text-ink">{formatted}</dd>
-              </div>
-            );
-          })}
-        </dl>
-      </section>
+        <section className="rounded-[8px] border border-line bg-card p-5 lg:col-span-3">
+          <h2 className="heading">Ficha técnica</h2>
+          <dl className="mt-3 grid gap-x-8 sm:grid-cols-2">
+            {SPEC_ROWS.map((row) => {
+              const formatted = formatSpecValue(
+                vehicle.technical_specs[row.key],
+                row.suffix,
+              );
+              if (!formatted) return null;
+              return (
+                <div
+                  key={row.key}
+                  className="flex items-baseline justify-between gap-4 border-b border-line py-2.5 text-sm"
+                >
+                  <dt className="text-muted">{row.label}</dt>
+                  <dd className="text-right font-medium text-ink">{formatted}</dd>
+                </div>
+              );
+            })}
+          </dl>
+        </section>
+      </div>
 
+      {/* 4. Datos ampliados (solo se muestran las secciones con datos) */}
+      {extended ? (
+        <ExtendedSections data={extended.data} isSample={extended.isSample} />
+      ) : null}
+
+      {/* 5. Aviso de pick-ups */}
       {pickup ? (
-        <p className="mt-10 flex gap-2 rounded-[8px] border border-line bg-accent-soft px-4 py-3 text-sm leading-relaxed text-ink-soft">
+        <p className="mt-12 flex gap-2 rounded-[8px] border border-line bg-accent-soft px-4 py-3 text-sm leading-relaxed text-ink-soft">
           <Warning size={18} className="mt-0.5 shrink-0 text-accent" />
           {vehiclesDataset.arba_2026.warning}
         </p>
       ) : null}
 
-      <section className="mt-10" id="calcular">
-        <Calculator
-          defaultYear={String(YEAR)}
-          heading={`Estimar patente ${YEAR}`}
-          submitLabel={vehicle.cta}
-          contextLabel={name}
-          footnote="El precio de lista de esta ficha no se carga como valuación. Usá el valor fiscal de la boleta o de ARBA."
-        />
-        <p className="mt-4 text-sm">
-          <Link
-            href="/guia/valuacion-fiscal/"
-            className="font-semibold text-accent hover:text-accent-hover"
-          >
-            Cómo consultar la valuación fiscal
-          </Link>
-        </p>
+      {/* 6. Calculadora (sin cambios de lógica) */}
+      <section className="mt-12 scroll-mt-32" id="calcular">
+        <div className="mx-auto max-w-[68ch]">
+          <Calculator
+            defaultYear={String(YEAR)}
+            heading={`Estimar patente ${YEAR}`}
+            submitLabel={vehicle.cta}
+            contextLabel={name}
+            footnote="El precio de lista de esta ficha no se carga como valuación. Usá el valor fiscal de la boleta o de ARBA."
+          />
+          <p className="mt-4 text-sm">
+            <Link
+              href="/guia/valuacion-fiscal/"
+              className="font-semibold text-accent hover:text-accent-hover"
+            >
+              Cómo consultar la valuación fiscal
+            </Link>
+          </p>
+        </div>
       </section>
 
-      <section className="mt-14">
+      {/* 7. Preguntas frecuentes */}
+      {extended ? <FaqSection data={extended.data} /> : null}
+
+      {/* 8. Otros modelos */}
+      <section className="mt-16">
         <h2 className="heading">Otros modelos</h2>
-        <ul className="mt-5 divide-y border-y border-line">
+        <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {related.map((item) => (
             <li key={item.slug}>
-              <Link
-                href={`/modelos/${item.slug}/`}
-                className="group flex items-baseline justify-between gap-4 py-4"
-              >
-                <span>
-                  <span className="font-medium text-foreground group-hover:text-accent">
-                    {vehicleDisplayName(item)}
-                  </span>
-                  <span className="mt-1 block text-sm text-muted">
-                    {item.body_type}
-                  </span>
-                </span>
-                <span className="shrink-0 font-mono text-sm text-muted">
-                  {formatRank(item.sales.rank_2026_ytd)}
-                </span>
-              </Link>
+              <VehicleCard vehicle={item} variant="compact" />
             </li>
           ))}
         </ul>
@@ -269,6 +317,13 @@ export default async function ModeloPage({
           <Link href="/modelos/" className="font-semibold text-accent hover:text-accent-hover">
             Ver todos los modelos
           </Link>
+        </p>
+        <p className="mt-2 text-xs text-muted">
+          Fotos con licencia libre.{" "}
+          <Link href="/modelos/#creditos" className="underline underline-offset-2 hover:text-accent">
+            Ver créditos
+          </Link>
+          .
         </p>
       </section>
     </article>
