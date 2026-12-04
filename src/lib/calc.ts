@@ -1,3 +1,18 @@
+/**
+ * Calculadora del impuesto a los Automotores de ARBA (Provincia de Buenos Aires).
+ *
+ * Fuentes normativas (ejercicio fiscal 2026):
+ * - Ley 15.558 (Impositiva 2026), Boletín Oficial PBA 15/12/2025:
+ *   art. 33 inc. A (escala), art. 34 (municipalización 1990-2015),
+ *   art. 35 (coeficiente 0,95 sobre valores ACARA para usados),
+ *   art. 37 (bonificaciones).
+ * - Resolución 39/2026 del Ministerio de Economía de la PBA (30/01/2026):
+ *   15% por pago anual / 10% por buen cumplimiento, no acumulables.
+ * - ARBA, "Determinación del impuesto automotor":
+ *   https://www.arba.gov.ar/archivos/Publicaciones/determinacionimpuestoautomotor.pdf
+ * - RN ARBA 6/2026: 10 cuotas mensuales para vehículos automotores.
+ */
+
 export type VehicleType = "auto" | "moto";
 
 export type TaxBracket = {
@@ -10,6 +25,23 @@ export type TaxBracket = {
 
 export const TAX_YEAR = 2026;
 
+/** Ley 15.558, art. 33 inc. A: modelos-año 2026 a 2016 inclusive. */
+export const ARBA_MIN_MODEL_YEAR = 2016;
+/** Ley 15.558, art. 34: modelos-año 1990 a 2015 transferidos a los municipios. */
+export const MUNICIPAL_MIN_MODEL_YEAR = 1990;
+export const MUNICIPAL_MAX_MODEL_YEAR = 2015;
+
+/** Ley 15.558, art. 35: coeficiente sobre el valor ACARA/valuación fiscal de usados. */
+export const USED_BASE_COEFFICIENT = 0.95;
+
+/** Resolución 39/2026 (Min. Economía PBA), art. 1: pago anual hasta el vto. de la cuota 1. */
+export const ANNUAL_DISCOUNT_RATE = 0.15;
+/** Resolución 39/2026, art. 2: buen cumplimiento, sobre el monto de cada cuota. */
+export const COMPLIANCE_DISCOUNT_RATE = 0.1;
+/** RN ARBA 6/2026: 10 cuotas mensuales (marzo a diciembre 2026). */
+export const INSTALLMENTS = 10;
+
+/** Ley 15.558, art. 33 inc. A (autos, rurales, autoambulancias y autos fúnebres). */
 export const TAX_BRACKETS: TaxBracket[] = [
   { name: "Hasta $14.100.000", max: 14_100_000, base: 0, rate: 0.01, floor: 0 },
   {
@@ -60,14 +92,27 @@ export function formatNumber(value: number): string {
   return numberFormatter.format(value);
 }
 
-function clamp(n: number, min: number, max: number): number {
-  return Math.min(Math.max(n, min), max);
+/**
+ * Quién cobra / si esta herramienta puede calcular el impuesto.
+ * - "arba": modelos-año 2016 a 2026 de autos (escala art. 33 inc. A).
+ * - "municipal": modelos-año 1990 a 2015 (art. 34), los cobra el municipio.
+ * - "moto": el art. 33 no tiene categoría de motocicletas.
+ * - "out-of-range": modelos anteriores a 1990, la ley no los incluye en la escala.
+ */
+export type Jurisdiction = "arba" | "municipal" | "moto" | "out-of-range";
+
+export function classifyVehicle(type: VehicleType, year: number): Jurisdiction {
+  if (type === "moto") return "moto";
+  if (year >= ARBA_MIN_MODEL_YEAR) return "arba";
+  if (year >= MUNICIPAL_MIN_MODEL_YEAR && year <= MUNICIPAL_MAX_MODEL_YEAR) {
+    return "municipal";
+  }
+  return "out-of-range";
 }
 
-export function ageFactor(vehicleYear: number): { age: number; factor: number } {
-  const age = Math.max(0, TAX_YEAR - vehicleYear);
-  const factor = clamp(1 - 0.05 * age, 0.3, 1);
-  return { age, factor };
+/** Base imponible de un vehículo usado = valuación fiscal x 0,95 (art. 35). */
+export function taxableBase(fiscalValue: number): number {
+  return Math.round(fiscalValue * USED_BASE_COEFFICIENT);
 }
 
 export type TaxResult = {
@@ -76,34 +121,68 @@ export type TaxResult = {
   tax: number;
 };
 
-export function calculateTax(fiscalValue: number): TaxResult {
+/** Aplica la escala del art. 33 inc. A sobre la BASE IMPONIBLE. */
+export function calculateTax(taxBase: number): TaxResult {
   const bracket =
-    TAX_BRACKETS.find((item) => fiscalValue <= item.max) ??
+    TAX_BRACKETS.find((item) => taxBase <= item.max) ??
     TAX_BRACKETS[TAX_BRACKETS.length - 1];
-  const excess = Math.max(0, fiscalValue - bracket.floor);
+  const excess = Math.max(0, taxBase - bracket.floor);
   const tax = bracket.base + bracket.rate * excess;
   return { bracket, excess, tax };
 }
 
+export type PaymentOptions = {
+  /** Impuesto anual sin descuentos. */
+  annualTax: number;
+  /** Total pagando todo el año hasta el vto. de la cuota 1 (-15%). */
+  annualWithDiscount: number;
+  annualSaving: number;
+  /** Cuota mensual sin descuento (impuesto / 10). */
+  installment: number;
+  /** Cuota mensual pagada en término con buen cumplimiento (-10%). */
+  installmentWithBonus: number;
+  /** Total de las 10 cuotas con buen cumplimiento. */
+  installmentsTotalWithBonus: number;
+};
+
+/** Los descuentos de la Res. 39/2026 NO son acumulables entre sí (art. 3). */
+export function paymentOptions(annualTax: number): PaymentOptions {
+  const installment = annualTax / INSTALLMENTS;
+  const installmentWithBonus = installment * (1 - COMPLIANCE_DISCOUNT_RATE);
+  return {
+    annualTax,
+    annualWithDiscount: annualTax * (1 - ANNUAL_DISCOUNT_RATE),
+    annualSaving: annualTax * ANNUAL_DISCOUNT_RATE,
+    installment,
+    installmentWithBonus,
+    installmentsTotalWithBonus: installmentWithBonus * INSTALLMENTS,
+  };
+}
+
 export function describeCalculation(input: {
-  type: VehicleType;
   year: number;
   fiscalValue: number;
+  taxBase: number;
   result: TaxResult;
 }): string {
-  const typeLabel = input.type === "auto" ? "Automóvil" : "Motocicleta";
+  const rate = `${(input.result.bracket.rate * 100).toFixed(2)}%`;
+  const opts = paymentOptions(input.result.tax);
   return [
-    `Tipo: ${typeLabel} | Año: ${input.year}`,
+    `Automóvil | Modelo-año: ${input.year}`,
     `Valuación fiscal: ${moneyFormatter.format(input.fiscalValue)}`,
+    `Base imponible (valuación x ${USED_BASE_COEFFICIENT.toString().replace(".", ",")}): ${moneyFormatter.format(input.taxBase)}`,
     "",
     `Tramo aplicado: ${input.result.bracket.name}`,
-    `Base: ${moneyFormatter.format(input.result.bracket.base)}`,
-    `Tasa: ${(input.result.bracket.rate * 100).toFixed(2)}%`,
-    `Excedente: ${moneyFormatter.format(input.result.excess)}`,
+    `Cuota fija: ${moneyFormatter.format(input.result.bracket.base)}`,
+    `Alícuota sobre el excedente: ${rate}`,
+    `Excedente sobre ${moneyFormatter.format(input.result.bracket.floor)}: ${moneyFormatter.format(input.result.excess)}`,
     "",
-    `Cálculo: ${moneyFormatter.format(input.result.bracket.base)} + (${(input.result.bracket.rate * 100).toFixed(2)}% x ${moneyFormatter.format(input.result.excess)})`,
+    `Cálculo: ${moneyFormatter.format(input.result.bracket.base)} + (${rate} x ${moneyFormatter.format(input.result.excess)})`,
     "",
-    `Impuesto anual estimado: ${moneyFormatter.format(input.result.tax)}`,
-    `Valor por cuota (10 cuotas): ${moneyFormatter.format(input.result.tax / 10)}`,
+    `Impuesto anual (sin descuentos): ${moneyFormatter.format(input.result.tax)}`,
+    `Cuota (${INSTALLMENTS} cuotas): ${moneyFormatter.format(opts.installment)}`,
+    `Cuota con 10% por buen cumplimiento: ${moneyFormatter.format(opts.installmentWithBonus)}`,
+    `Pago anual con 15%: ${moneyFormatter.format(opts.annualWithDiscount)}`,
+    "(los descuentos de 15% y 10% no se acumulan)",
   ].join("\n");
 }

@@ -37,7 +37,7 @@ const faqItems = [
   {
     question: "Qué número cargo?",
     answer:
-      "La valuación fiscal. Si no la tenés, hay una estimación por antigüedad, menos precisa.",
+      "La valuación fiscal del auto que asigna ARBA, no el precio de venta. Si no la tenés, pedila en ARBA o fijate en la boleta: la calculadora no la estima por antigüedad.",
   },
   {
     question: "Puedo pagar acá?",
@@ -47,7 +47,7 @@ const faqItems = [
   {
     question: "Sirve para motos?",
     answer:
-      "Sí. Las motocicletas usan la misma escala de tramos. Cambiá el tipo de vehículo y cargá la valuación fiscal de la moto.",
+      "No. La escala del impuesto a los Automotores de ARBA (Ley 15.558, art. 33) no tiene categoría de motos; en general la patente de una moto la cobra el municipio de radicación. Si elegís Motocicleta, la calculadora te lo avisa en vez de calcular un monto.",
   },
 ];
 

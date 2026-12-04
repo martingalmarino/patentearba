@@ -16,7 +16,7 @@ export const guides: Guide[] = [
     seoTitle: "Cómo se calcula la patente ARBA 2026",
     description:
       "Explicación de la escala progresiva del impuesto automotor de ARBA 2026 y cómo leer cada tramo de la patente PBA.",
-    updated: "2026-01-15",
+    updated: "2026-12-04",
     intro:
       "La patente no es un porcentaje único sobre el valor del auto. ARBA usa tramos: cuanto más alta es la valuación fiscal, más alta es la alícuota que se aplica sobre el excedente.",
     sections: [
@@ -39,8 +39,8 @@ export const guides: Guide[] = [
       {
         heading: "Cuotas y pago anual",
         paragraphs: [
-          "ARBA suele permitir pagar el año completo o dividirlo en cuotas. En esta herramienta mostramos 10 cuotas iguales y un ahorro ilustrativo del 10% si se paga el año adelantado. Ese porcentaje no está garantizado: depende del calendario y de los beneficios que ARBA publique cada año.",
-          "Si necesitás el desglose, usá el detalle del cálculo en la calculadora. Ahí aparece la base, la alícuota, el excedente y el impuesto anual estimado.",
+          "ARBA suele permitir pagar el año completo o dividirlo en cuotas. En 2026 ARBA dispuso 10 cuotas mensuales para vehículos automotores (RN 6/2026). En esta herramienta mostramos 10 cuotas iguales y los dos descuentos oficiales de 2026 (Resolución 39/2026 del Ministerio de Economía): 15% si se paga el año completo hasta el vencimiento de la primera cuota, o 10% de cada cuota pagada en término con buen cumplimiento. No se acumulan entre sí. Los beneficios pueden cambiar cada año.",
+          "Si necesitás el desglose, usá el detalle del cálculo en la calculadora. Ahí aparece la valuación, la base imponible (valuación x 0,95 en vehículos usados, Ley 15.558 art. 35), la alícuota, el excedente y el impuesto anual estimado.",
         ],
       },
     ],
@@ -55,7 +55,7 @@ export const guides: Guide[] = [
     seoTitle: "Valuación fiscal para calcular la patente ARBA",
     description:
       "Pasos para encontrar la valuación fiscal 2026 que ARBA usa para liquidar la patente en Buenos Aires.",
-    updated: "2026-01-15",
+    updated: "2026-12-04",
     intro:
       "Si cargás el precio de Mercado Libre o el valor de reventa, el resultado va a estar mal. La patente se calcula con la valuación fiscal del año.",
     sections: [
@@ -76,7 +76,7 @@ export const guides: Guide[] = [
       {
         heading: "Si no encontrás el número",
         paragraphs: [
-          "La calculadora tiene una opción de estimar por antigüedad. Reduce un 5% por cada año desde 2026, con un piso del 30%. Sirve solo como orden de magnitud. No es el método de ARBA y no debería usarse para decidir un pago.",
+          "No hay una fórmula oficial para estimar la valuación fiscal a partir de la antigüedad, así que la calculadora no la inventa. Pedí el valor en ARBA (trámite de valuación fiscal) o mirá la boleta del impuesto.",
           "Para transferir, regularizar o impugnar una liquidación, necesitás el valor oficial. Un estimado de mercado no alcanza.",
         ],
       },
@@ -123,16 +123,16 @@ export const guides: Guide[] = [
     seoTitle: "Descuentos de la patente ARBA 2026",
     description:
       "Qué descuentos y beneficios suele ofrecer ARBA en la patente y por qué esta calculadora no los aplica en automático.",
-    updated: "2026-01-15",
+    updated: "2026-12-04",
     intro:
-      "El impuesto base no es siempre lo que termina pagando un contribuyente cumplidor. ARBA publica beneficios que cambian de un año a otro. Por eso la calculadora muestra el impuesto sin descuento, y un ahorro ilustrativo aparte.",
+      "El impuesto base no es siempre lo que termina pagando un contribuyente cumplidor. ARBA publica beneficios que cambian de un año a otro. Por eso la calculadora muestra el impuesto sin descuento y, aparte, el resultado con cada beneficio oficial de 2026.",
     sections: [
       {
         heading: "Beneficios que conviene revisar",
         paragraphs: [
-          "Pago anual anticipado: en varios períodos ARBA ofreció alrededor del 10% si se cancela el año al inicio del calendario. El porcentaje exacto y la fecha de vencimiento salen en la resolución o en la web oficial de ese año.",
-          "Buen cumplimiento: quienes no tienen deuda suelen acceder a una bonificación extra. No es automática si hay períodos impagos o un plan vigente.",
-          "Débito automático: a veces suma una bonificación menor. Vale la pena adherirlo si el CBU está a tu nombre y el vehículo no se va a transferir en el corto plazo.",
+          "Pago anual anticipado: en 2026 el descuento es del 15% si se cancela el total del año hasta el vencimiento de la primera cuota y no hay deudas exigibles de años no prescriptos (Resolución 39/2026, art. 1).",
+          "Buen cumplimiento: en 2026 es del 10% de cada cuota pagada en término, siempre que no haya deudas exigibles y estén canceladas las cuotas 2026 anteriores (Resolución 39/2026, art. 2). El 15% anual y el 10% por cuota no se acumulan (art. 3).",
+          "Débito automático: la bonificación por buen cumplimiento también alcanza a quienes pagan por débito automático o tarjeta. Vale la pena adherirlo si el CBU está a tu nombre y el vehículo no se va a transferir en el corto plazo.",
         ],
       },
       {
@@ -150,23 +150,23 @@ export const guides: Guide[] = [
     title: "Patente de motos en la Provincia de Buenos Aires",
     seoTitle: "Patente de motos ARBA en Buenos Aires",
     description:
-      "Las motocicletas también pagan impuesto automotor en PBA. Qué cambia y qué no respecto de los autos al calcular la patente.",
-    updated: "2026-01-15",
+      "Las motos no figuran en la escala del impuesto a los Automotores de ARBA 2026. Quién cobra la patente de una moto y por qué la calculadora no estima un monto.",
+    updated: "2026-12-04",
     intro:
-      "Las motos radicadas en la provincia pagan el mismo impuesto, con la misma escala de tramos. La diferencia está en la valuación fiscal, que suele ser más baja.",
+      "La escala del impuesto a los Automotores 2026 (Ley 15.558, art. 33) no tiene una categoría para motocicletas. En general la patente de una moto la define y la cobra el municipio de radicación.",
     sections: [
       {
         heading: "Misma escala, otra valuación",
         paragraphs: [
-          "No hay una tabla especial de alícuotas para motocicletas en esta estimación. Se usa el mismo sistema de cinco tramos. Lo que cambia es el valor fiscal que publica DNRPA para cada marca, modelo y año.",
-          "Una moto de baja cilindrada suele caer en el primer tramo (1%). Una moto importada o de alta cilindrada puede subir de tramo igual que un auto.",
-          "El dominio, la radicación y el título son los que definen si pagás en la provincia. Si la moto está radicada en CABA u otra provincia, esta escala de ARBA no aplica. Confirmá el asiento en el registro antes de usar el número que te da esta herramienta.",
+          "El art. 33 de la Ley 15.558 ordena las escalas por categorías (autos, camiones y camionetas, acoplados, transporte de pasajeros, entre otras) y ninguna es de motos. Por eso la calculadora no aplica la escala de autos a una moto ni inventa un monto.",
+          "La Ley Orgánica de las Municipalidades (Decreto-Ley 6769/58, art. 226 inc. 10) incluye entre los recursos municipales las patentes de vehículos de tracción mecánica, y cada partido fija en su ordenanza fiscal cómo se calcula, cuándo vence y qué exenciones da.",
+          "El dominio y la radicación definen quién cobra. Si la moto está radicada en CABA u otra provincia, tampoco aplica la escala de ARBA. Consultá en el municipio de radicación (o en el organismo de tu jurisdicción) cuánto y cuándo se paga.",
         ],
       },
       {
         heading: "Cómo usarla en la calculadora",
         paragraphs: [
-          "Elegí Motocicleta, cargá el año y la valuación fiscal. El tipo de vehículo se guarda en el detalle para que sepas qué simulaste, pero no altera la fórmula.",
+          "Si elegís Motocicleta, la calculadora te avisa que no corresponde la escala de ARBA y te remite al municipio, en lugar de mostrar un monto.",
           "Para transferir una moto también hace falta estar al día. La deuda viaja con el vehículo: el comprador puede exigir el libre de deuda antes de escriturar en el registro.",
         ],
       },
@@ -182,14 +182,14 @@ export const guides: Guide[] = [
     seoTitle: "Vencimientos de la patente ARBA y mora",
     description:
       "Cómo se organiza el calendario de vencimientos de ARBA y las consecuencias habituales de dejar la patente impaga.",
-    updated: "2026-01-15",
+    updated: "2026-12-04",
     intro:
       "Las fechas exactas las publica ARBA cada año. Acá explicamos la lógica del calendario y el costo de no pagar, sin inventar un cronograma que puede cambiar.",
     sections: [
       {
         heading: "Cómo se organiza el año",
         paragraphs: [
-          "Suele haber un vencimiento temprano para el pago anual, un esquema de cuotas bimestrales y otro de cuotas mensuales. El descuento más alto, cuando existe, está en el pago anual. Las cuotas mensuales normalmente no tienen esa bonificación.",
+          "En 2026 ARBA fijó 10 cuotas mensuales para vehículos automotores (RN 6/2026), con el pago anual junto a la cuota 1. El descuento por pago anual es del 15% y el de buen cumplimiento, del 10% por cuota en término; no se acumulan (Resolución 39/2026). Los vehículos modelo-año 1990 a 2015 los cobra el municipio y no siguen este calendario.",
           "No uses un calendario de un año anterior. Entrá a arba.gob.ar o a la boleta del período. El vencimiento está impreso en cada cuota.",
         ],
       },
