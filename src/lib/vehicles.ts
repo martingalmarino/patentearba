@@ -1,5 +1,4 @@
 import vehiclesData from "@/data/vehicles-top-sales-2025-2026.json";
-import vehicleMediaData from "@/data/vehicle-media.json";
 import { moneyFormatter, numberFormatter } from "@/lib/calc";
 
 export type VehiclePriceReference = {
@@ -52,30 +51,6 @@ export type Vehicle = {
   cta: string;
 };
 
-/**
- * Foto del vehículo. Se guarda en src/data/vehicle-media.json (clave = vehicle.id)
- * para no mezclarla con el dataset editorial de ventas/precios.
- * `credit` y `license` son obligatorios: si falta alguno, la foto no se muestra.
- */
-export type VehicleImage = {
-  /** Ruta pública de la versión grande (WebP, `width` x `height`). */
-  src: string;
-  /** Versión chica (600 px de ancho) para listados y miniaturas. */
-  srcSmall?: string;
-  width: number;
-  height: number;
-  alt: string;
-  /** Autor/a de la foto, tal como figura en la fuente. */
-  credit: string;
-  /** Nombre corto de la licencia, ej. "CC BY 4.0". */
-  license: string;
-  licenseUrl?: string;
-  /** Página de origen (ej. Wikimedia Commons). */
-  sourceUrl: string;
-  /** true si se recortó/recomprimió la foto original (obligatorio declararlo). */
-  modified?: boolean;
-};
-
 export type VehicleSource = {
   name: string;
   url: string;
@@ -108,8 +83,6 @@ const data = vehiclesData as {
   sources: VehicleSource[];
 };
 
-const media = vehicleMediaData as Record<string, VehicleImage>;
-
 export const vehiclesDataset = data.dataset;
 export const vehicleSources = data.sources;
 
@@ -123,12 +96,6 @@ export function getAllVehicles(): Vehicle[] {
 
 export function getVehicle(slug: string): Vehicle | undefined {
   return data.vehicles.find((vehicle) => vehicle.slug === slug);
-}
-
-export function getVehicleImage(vehicle: Vehicle): VehicleImage | undefined {
-  const image = media[vehicle.id];
-  if (!image || !image.src || !image.credit || !image.license) return undefined;
-  return image;
 }
 
 export type BodyFilterId = "suv" | "pickup" | "hatchback" | "sedan" | "utilitario" | "otro";
