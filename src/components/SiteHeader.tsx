@@ -13,7 +13,12 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-card">
-      <div className="border-b border-line bg-accent-soft">
+      {/*
+        AdSense agrega un chip al final de este párrafo. En <=421px el chip
+        baja a una segunda línea (el banner pasa de 35px a 54px). Desde 422px
+        cabe en la misma línea y solo suma 1px. La altura final queda reservada.
+      */}
+      <div className="min-h-[54px] border-b border-line bg-accent-soft min-[422px]:min-h-[36px]">
         <p className="mx-auto max-w-7xl px-4 py-2 text-center text-[13px] leading-snug text-ink-soft md:text-left">
           Simulador de Patente ARBA 2026
         </p>
