@@ -8,6 +8,7 @@ import {
   formatMeasure,
   formatMoney,
   getEntryVersion,
+  getListPriceSourceNotes,
   getV2Source,
   hasVerifiedTaxAmount,
   tractionLabel,
@@ -138,6 +139,8 @@ export function PriceSection({ vehicle }: { vehicle: VehicleV2 }) {
     ),
   ];
 
+  const sourceNotes = getListPriceSourceNotes(vehicle);
+
   return (
     <Section title="Precio sugerido de lista por versión" id="precio">
       <TableWrap>
@@ -202,6 +205,27 @@ export function PriceSection({ vehicle }: { vehicle: VehicleV2 }) {
           })}
         </tbody>
       </TableWrap>
+      {sourceNotes.length > 0 ? (
+        <ul className="mt-2 max-w-[68ch] list-none space-y-1 p-0">
+          {sourceNotes.map((note) => (
+            <li key={note.id} className="text-xs leading-relaxed text-muted">
+              {note.label}{" "}
+              {note.url ? (
+                <a
+                  href={note.url}
+                  target="_blank"
+                  rel="nofollow noopener"
+                  className="underline decoration-line underline-offset-2 hover:text-accent"
+                >
+                  {note.name}
+                </a>
+              ) : (
+                note.name
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : null}
       <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-ink-soft">
         {vehiclesV2Dataset.price_definition} El precio de lista no es la valuación fiscal ni
         el precio final de concesionario.
