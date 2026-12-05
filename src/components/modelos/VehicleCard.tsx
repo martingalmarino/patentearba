@@ -1,26 +1,27 @@
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { VehicleImage } from "@/components/modelos/VehicleImage";
+import { formatRank, formatRegistrations } from "@/lib/vehicles";
 import {
-  type Vehicle,
-  formatPriceRange,
-  formatRank,
-  formatRegistrations,
-  getVehicleImage,
-  vehicleDisplayName,
-} from "@/lib/vehicles";
+  currentSalesPeriod,
+  formatListPriceRange,
+  publishableImage,
+  vehicleV2Name,
+  type VehicleV2,
+} from "@/lib/vehicles-v2";
 
 type Props = {
-  vehicle: Vehicle;
+  vehicle: VehicleV2;
   /** Primeras tarjetas del listado: se cargan sin lazy. */
   priority?: boolean;
-  /** "full" para el listado, "compact" para "Otros modelos". */
+  /** "full" para el listado, "compact" para modelos relacionados. */
   variant?: "full" | "compact";
 };
 
 export function VehicleCard({ vehicle, priority = false, variant = "full" }: Props) {
-  const name = vehicleDisplayName(vehicle);
-  const image = getVehicleImage(vehicle);
+  const name = vehicleV2Name(vehicle);
+  const image = publishableImage(vehicle);
+  const period = currentSalesPeriod(vehicle);
   const full = variant === "full";
 
   return (
@@ -33,11 +34,10 @@ export function VehicleCard({ vehicle, priority = false, variant = "full" }: Pro
           image={image}
           name={name}
           priority={priority}
-          sizes="(min-width: 1024px) 320px, (min-width: 640px) 45vw, 92vw"
           className="rounded-none border-0 border-b"
         />
         <span className="absolute left-3 top-3 rounded-[8px] bg-card px-2 py-1 font-mono text-xs font-semibold text-accent shadow-sm">
-          {formatRank(vehicle.sales.rank_2026_ytd)}
+          {formatRank(period?.rank ?? null)}
         </span>
       </div>
       <div className="flex flex-1 flex-col p-4">
@@ -50,14 +50,14 @@ export function VehicleCard({ vehicle, priority = false, variant = "full" }: Pro
         {full ? (
           <dl className="mt-4 grid gap-2 border-t border-line pt-3 text-sm">
             <div className="flex items-baseline justify-between gap-3">
-              <dt className="text-muted">Patentamientos ene-ago 2026</dt>
+              <dt className="text-muted">{period?.period_label ?? "Patentamientos"}</dt>
               <dd className="font-semibold text-ink">
-                {formatRegistrations(vehicle.sales.registrations_2026_through_august)}
+                {formatRegistrations(period?.units ?? null)}
               </dd>
             </div>
             <div>
               <dt className="text-muted">Precio de lista</dt>
-              <dd className="font-semibold text-ink">{formatPriceRange(vehicle)}</dd>
+              <dd className="font-semibold text-ink">{formatListPriceRange(vehicle)}</dd>
             </div>
           </dl>
         ) : null}

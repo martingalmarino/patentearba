@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { getPopularVehicles, vehicleDisplayName } from "@/lib/vehicles";
+import { getSortedVehiclesV2, vehicleV2Name } from "@/lib/vehicles-v2";
 
 export function PopularModelPills() {
-  const vehicles = getPopularVehicles(6);
+  const vehicles = getSortedVehiclesV2().slice(0, 6);
 
   return (
     <div className="mt-6">
@@ -14,7 +14,7 @@ export function PopularModelPills() {
               href={`/modelos/${vehicle.slug}/`}
               className="inline-flex items-center rounded-[8px] border border-line bg-card px-3 py-1.5 text-[13px] font-semibold text-ink-soft transition-colors hover:border-accent hover:text-accent"
             >
-              {vehicleDisplayName(vehicle)}
+              {vehicleV2Name(vehicle)}
             </Link>
           </li>
         ))}

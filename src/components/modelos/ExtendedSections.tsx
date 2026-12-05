@@ -1,25 +1,20 @@
 import Link from "next/link";
 import { CheckCircle, MinusCircle, Warning } from "@phosphor-icons/react/dist/ssr";
+import { formatRegistrations } from "@/lib/vehicles";
 import {
   SITE_DISCLAIMER,
   VALUATION_CTA,
-  entryVersion,
-  formatArs,
   formatIsoDate,
   formatMeasure,
+  formatMoney,
+  getEntryVersion,
+  getV2Source,
   hasVerifiedTaxAmount,
-  sourceById,
   tractionLabel,
   verifiedAmount,
+  vehiclesV2Dataset,
   type VehicleV2,
-} from "@/lib/vehicle-extended";
-import {
-  type Vehicle,
-  formatPriceRange,
-  formatRank,
-  formatRegistrations,
-  vehiclesDataset,
-} from "@/lib/vehicles";
+} from "@/lib/vehicles-v2";
 
 function Section({
   title,
@@ -74,229 +69,157 @@ export function Disclaimer({ className = "" }: { className?: string }) {
   );
 }
 
-export function ExampleBanner() {
-  return (
-    <p className="mt-6 rounded-[8px] border border-dashed border-accent bg-card px-4 py-3 text-sm leading-relaxed text-ink-soft">
-      <strong className="text-accent">Vista previa del esquema v2.</strong> Los datos de
-      esta ficha están verificados al 4 de diciembre de 2026. El esquema pide
-      recontraverificar los precios en ford.com.ar antes de publicarlos: en producción
-      esta ficha sigue con el dataset anterior.
-    </p>
-  );
-}
-
-export function SalesSection({
-  vehicle,
-  profile,
-}: {
-  vehicle: Vehicle;
-  profile?: VehicleV2;
-}) {
-  const periods = profile?.sales_periods ?? [];
-  if (periods.length > 0) {
-    return (
-      <Section title="Patentamientos" id="patentamientos">
-        <TableWrap>
-          <thead className="border-b border-line bg-accent-soft text-xs uppercase tracking-wide text-muted">
-            <tr>
-              <th scope="col" className="px-4 py-3 font-semibold">Período</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Puesto</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Unidades</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Participación</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Fuente</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-line">
-            {periods.map((period) => {
-              const source = sourceById(profile?.sources ?? [], period.source_id);
-              return (
-                <tr key={period.period_label}>
-                  <th scope="row" className="px-4 py-3 align-top font-semibold text-ink">
-                    {period.period_label}
-                    <span className="mt-1 block text-xs font-normal text-muted">
-                      {period.universe}
-                    </span>
-                  </th>
-                  <td className="px-4 py-3 align-top text-ink">
-                    {period.rank == null ? "Sin dato" : `#${period.rank}`}
-                  </td>
-                  <td className="px-4 py-3 align-top text-ink">
-                    {period.units == null ? "Sin dato" : formatRegistrations(period.units)}
-                  </td>
-                  <td className="px-4 py-3 align-top text-ink">
-                    {period.market_share_pct == null ? "Sin dato" : `${period.market_share_pct}%`}
-                  </td>
-                  <td className="px-4 py-3 align-top text-ink-soft">
-                    {source ? (
-                      <a
-                        href={source.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline decoration-line underline-offset-2 hover:text-accent"
-                      >
-                        {source.name}
-                      </a>
-                    ) : (
-                      "Sin fuente"
-                    )}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </TableWrap>
-      </Section>
-    );
-  }
-
-  const stats = [
-    {
-      label: "Puesto ene–ago 2026",
-      value: formatRank(vehicle.sales.rank_2026_ytd),
-      hint: "Dataset vigente",
-    },
-    {
-      label: "Unidades ene–ago 2026",
-      value: formatRegistrations(vehicle.sales.registrations_2026_through_august),
-      hint: "Patentamientos",
-    },
-    {
-      label: "Puesto 2025",
-      value: formatRank(vehicle.sales.rank_2025),
-      hint: "Año completo",
-    },
-    {
-      label: "Unidades 2025",
-      value: formatRegistrations(vehicle.sales.registrations_2025),
-      hint: "Patentamientos",
-    },
-  ];
+export function SalesSection({ vehicle }: { vehicle: VehicleV2 }) {
+  const periods = vehicle.sales_periods;
+  if (periods.length === 0) return null;
 
   return (
     <Section title="Patentamientos" id="patentamientos">
-      <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        {stats.map((stat) => (
-          <div key={stat.label} className="rounded-[8px] border border-line bg-card p-4">
-            <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
-              {stat.label}
-            </dt>
-            <dd className="mt-2 text-2xl font-bold tracking-tight text-ink">{stat.value}</dd>
-            <p className="mt-1 text-xs text-muted">{stat.hint}</p>
-          </div>
-        ))}
-      </dl>
+      <TableWrap>
+        <thead className="border-b border-line bg-accent-soft text-xs uppercase tracking-wide text-muted">
+          <tr>
+            <th scope="col" className="px-4 py-3 font-semibold">Período</th>
+            <th scope="col" className="px-4 py-3 font-semibold">Puesto</th>
+            <th scope="col" className="px-4 py-3 font-semibold">Unidades</th>
+            <th scope="col" className="px-4 py-3 font-semibold">Participación</th>
+            <th scope="col" className="px-4 py-3 font-semibold">Fuente</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-line">
+          {periods.map((period) => {
+            const source = getV2Source(vehicle, period.source_id);
+            return (
+              <tr key={period.period_label}>
+                <th scope="row" className="px-4 py-3 align-top font-semibold text-ink">
+                  {period.period_label}
+                  <span className="mt-1 block text-xs font-normal text-muted">
+                    {period.universe}
+                  </span>
+                </th>
+                <td className="px-4 py-3 align-top text-ink">
+                  {period.rank == null ? "Sin dato" : `#${period.rank}`}
+                </td>
+                <td className="px-4 py-3 align-top text-ink">
+                  {period.units == null ? "Sin dato" : formatRegistrations(period.units)}
+                </td>
+                <td className="px-4 py-3 align-top text-ink">
+                  {period.market_share_pct == null ? "Sin dato" : `${period.market_share_pct}%`}
+                </td>
+                <td className="px-4 py-3 align-top text-ink-soft">
+                  {source ? (
+                    <a
+                      href={source.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-line underline-offset-2 hover:text-accent"
+                    >
+                      {source.name}
+                    </a>
+                  ) : (
+                    "Sin fuente"
+                  )}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </TableWrap>
     </Section>
   );
 }
 
-export function PriceSection({
-  vehicle,
-  profile,
-}: {
-  vehicle: Vehicle;
-  profile?: VehicleV2;
-}) {
-  if (profile && profile.versions.length > 0) {
-    return (
-      <Section title="Precio sugerido de lista por versión" id="precio">
-        <TableWrap>
-          <thead className="border-b border-line bg-accent-soft text-xs uppercase tracking-wide text-muted">
-            <tr>
-              <th scope="col" className="px-4 py-3 font-semibold">Versión</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Motor</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Transmisión</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Tracción</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Precio de lista</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Fecha</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Fuente</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-line">
-            {profile.versions.map((version) => {
-              const amount = verifiedAmount(version.list_price);
-              const source = sourceById(profile.sources, version.list_price.source_id);
-              return (
-                <tr key={version.id}>
-                  <th scope="row" className="px-4 py-3 align-top font-semibold text-ink">
-                    {version.name}
-                    {version.notes ? (
-                      <span className="mt-1 block text-xs font-normal text-muted">{version.notes}</span>
-                    ) : null}
-                  </th>
-                  <td className="px-4 py-3 align-top text-ink-soft">{version.engine ?? "—"}</td>
-                  <td className="px-4 py-3 align-top text-ink-soft">
-                    {version.transmission_label ?? "—"}
-                  </td>
-                  <td className="px-4 py-3 align-top text-ink-soft">
-                    {tractionLabel(version.traction) ?? "—"}
-                  </td>
-                  <td className="px-4 py-3 align-top font-semibold text-ink">
-                    {amount == null ? (
-                      <a href="#calcular" className="font-semibold text-accent hover:text-accent-hover">
-                        A verificar
-                      </a>
-                    ) : (
-                      formatArs(amount)
-                    )}
-                  </td>
-                  <td className="px-4 py-3 align-top text-ink-soft">
-                    {amount == null ? "—" : formatIsoDate(version.list_price.as_of) ?? "—"}
-                  </td>
-                  <td className="px-4 py-3 align-top text-ink-soft">
-                    {source ? (
-                      <a
-                        href={source.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline decoration-line underline-offset-2 hover:text-accent"
-                      >
-                        {source.name}
-                      </a>
-                    ) : (
-                      "—"
-                    )}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </TableWrap>
-        <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-ink-soft">
-          {vehiclesDataset.price_definition} El precio de lista no es la valuación fiscal ni
-          el precio final de concesionario.
-        </p>
-      </Section>
-    );
-  }
+export function PriceSection({ vehicle }: { vehicle: VehicleV2 }) {
+  if (vehicle.versions.length === 0) return null;
+  const notes = [
+    ...new Set(
+      vehicle.versions.flatMap((version) =>
+        version.list_price.verification_note ? [version.list_price.verification_note] : [],
+      ),
+    ),
+  ];
 
   return (
-    <Section title="Precio sugerido de lista" id="precio">
-      <div className="rounded-[8px] border border-line bg-card p-5">
-        <p className="text-2xl font-semibold tracking-tight text-ink">{formatPriceRange(vehicle)}</p>
-        <p className="mt-2 text-sm text-muted">
-          Versión de entrada: {vehicle.price_reference.entry_version}. Fecha de referencia:{" "}
-          {vehicle.price_reference.price_date}.
+    <Section title="Precio sugerido de lista por versión" id="precio">
+      <TableWrap>
+        <thead className="border-b border-line bg-accent-soft text-xs uppercase tracking-wide text-muted">
+          <tr>
+            <th scope="col" className="px-4 py-3 font-semibold">Versión</th>
+            <th scope="col" className="px-4 py-3 font-semibold">Motor</th>
+            <th scope="col" className="px-4 py-3 font-semibold">Transmisión</th>
+            <th scope="col" className="px-4 py-3 font-semibold">Tracción</th>
+            <th scope="col" className="px-4 py-3 font-semibold">Precio de lista</th>
+            <th scope="col" className="px-4 py-3 font-semibold">Fecha</th>
+            <th scope="col" className="px-4 py-3 font-semibold">Fuente</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-line">
+          {vehicle.versions.map((version) => {
+            const amount = verifiedAmount(version.list_price);
+            const source = getV2Source(vehicle, version.list_price.source_id);
+            return (
+              <tr key={version.id}>
+                <th scope="row" className="px-4 py-3 align-top font-semibold text-ink">
+                  {version.name}
+                  {version.notes ? (
+                    <span className="mt-1 block text-xs font-normal text-muted">{version.notes}</span>
+                  ) : null}
+                </th>
+                <td className="px-4 py-3 align-top text-ink-soft">{version.engine ?? "—"}</td>
+                <td className="px-4 py-3 align-top text-ink-soft">
+                  {version.transmission_label ?? "—"}
+                </td>
+                <td className="px-4 py-3 align-top text-ink-soft">
+                  {tractionLabel(version.traction) ?? "—"}
+                </td>
+                <td className="px-4 py-3 align-top font-semibold text-ink">
+                  {amount == null ? (
+                    <a href="#calcular" className="font-semibold text-accent hover:text-accent-hover">
+                      A verificar
+                    </a>
+                  ) : (
+                    formatMoney(amount, version.list_price.currency)
+                  )}
+                </td>
+                <td className="px-4 py-3 align-top text-ink-soft">
+                  {amount == null ? "—" : formatIsoDate(version.list_price.as_of) ?? "—"}
+                </td>
+                <td className="px-4 py-3 align-top text-ink-soft">
+                  {source ? (
+                    <a
+                      href={source.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-line underline-offset-2 hover:text-accent"
+                    >
+                      {source.name}
+                    </a>
+                  ) : (
+                    "—"
+                  )}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </TableWrap>
+      <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-ink-soft">
+        {vehiclesV2Dataset.price_definition} El precio de lista no es la valuación fiscal ni
+        el precio final de concesionario.
+      </p>
+      {notes.map((note) => (
+        <p key={note} className="mt-2 max-w-[68ch] text-sm leading-relaxed text-muted">
+          {note}
         </p>
-        <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-          {vehiclesDataset.price_definition} Para estimar la patente necesitás la valuación
-          fiscal, no este rango.
-        </p>
-      </div>
+      ))}
     </Section>
   );
 }
 
-export function ValuationSection({
-  vehicle,
-  profile,
-}: {
-  vehicle: Vehicle;
-  profile?: VehicleV2;
-}) {
-  const verified = profile ? hasVerifiedTaxAmount(profile) : false;
-  const tax = profile?.estimated_annual_taxes[0];
-  const showEconomic = profile?.tax_profile.eligible_for_economic_use_1_5 === true;
-  const pickupFallback = !profile && vehicle.body_type.toLowerCase().includes("pick-up");
+export function ValuationSection({ vehicle }: { vehicle: VehicleV2 }) {
+  const verified = hasVerifiedTaxAmount(vehicle);
+  const tax = vehicle.estimated_annual_taxes[0];
+  // El aviso del 1,5% sale del perfil fiscal v2, no de la carrocería.
+  const showEconomic = vehicle.tax_profile.eligible_for_economic_use_1_5 === true;
 
   return (
     <Section title="Valuación fiscal y patente estimada" id="valuacion">
@@ -304,15 +227,15 @@ export function ValuationSection({
         PatenteArba no es ARBA. Sin una valuación fiscal verificada no publicamos un monto
         de patente. El precio de lista de arriba no se usa para calcularla.
       </p>
-      {profile?.tax_profile.legal_basis ? (
+      {vehicle.tax_profile.legal_basis ? (
         <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-ink-soft">
-          {profile.tax_profile.legal_basis}
+          {vehicle.tax_profile.legal_basis}
         </p>
       ) : null}
-      {profile?.tax_profile.warning ? (
+      {vehicle.tax_profile.warning ? (
         <p className="mt-3 flex gap-2 rounded-[8px] border border-line bg-accent-soft px-4 py-3 text-sm leading-relaxed text-ink-soft">
           <Warning size={18} className="mt-0.5 shrink-0 text-accent" aria-hidden />
-          <span>{profile.tax_profile.warning}</span>
+          <span>{vehicle.tax_profile.warning}</span>
         </p>
       ) : null}
       {showEconomic ? (
@@ -321,18 +244,12 @@ export function ValuationSection({
             Beneficio del 1,5% (art. 33 inc. B)
           </h3>
           <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-            {profile?.tax_profile.economic_use_rule_summary}
+            {vehicle.tax_profile.economic_use_rule_summary}
           </p>
         </div>
       ) : null}
-      {pickupFallback ? (
-        <p className="mt-4 flex gap-2 rounded-[8px] border border-line bg-accent-soft px-4 py-3 text-sm leading-relaxed text-ink-soft">
-          <Warning size={18} className="mt-0.5 shrink-0 text-accent" aria-hidden />
-          <span>{vehiclesDataset.arba_2026.warning}</span>
-        </p>
-      ) : null}
 
-      {verified && profile ? (
+      {verified ? (
         <div className="mt-4">
           <TableWrap>
             <thead className="border-b border-line bg-accent-soft text-xs uppercase tracking-wide text-muted">
@@ -344,19 +261,21 @@ export function ValuationSection({
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
-              {profile.fiscal_valuations.map((item) => {
+              {vehicle.fiscal_valuations.map((item) => {
                 const amount = verifiedAmount(item.value);
                 if (amount == null) return null;
                 return (
                   <tr key={`${item.fiscal_year}-${item.version_id ?? "base"}`}>
                     <th scope="row" className="px-4 py-3 text-ink">{item.fiscal_year}</th>
-                    <td className="px-4 py-3 font-semibold text-ink">{formatArs(amount)}</td>
+                    <td className="px-4 py-3 font-semibold text-ink">
+                      {formatMoney(amount, item.value.currency)}
+                    </td>
                     <td className="px-4 py-3 text-muted">—</td>
                     <td className="px-4 py-3 text-muted">—</td>
                   </tr>
                 );
               })}
-              {profile.estimated_annual_taxes.map((item) => {
+              {vehicle.estimated_annual_taxes.map((item) => {
                 const annual = verifiedAmount(item.annual_tax);
                 const base = verifiedAmount(item.taxable_base);
                 const installment = verifiedAmount(item.installment_amount);
@@ -364,12 +283,16 @@ export function ValuationSection({
                 return (
                   <tr key={`tax-${item.fiscal_year}-${item.version_id ?? "base"}`}>
                     <th scope="row" className="px-4 py-3 text-ink">{item.fiscal_year}</th>
-                    <td className="px-4 py-3 text-ink">{base == null ? "—" : formatArs(base)}</td>
+                    <td className="px-4 py-3 text-ink">
+                      {base == null ? "—" : formatMoney(base, item.taxable_base.currency)}
+                    </td>
                     <td className="px-4 py-3 font-semibold text-ink">
-                      {annual == null ? "—" : formatArs(annual)}
+                      {annual == null ? "—" : formatMoney(annual, item.annual_tax.currency)}
                     </td>
                     <td className="px-4 py-3 text-ink">
-                      {installment == null ? "—" : formatArs(installment)}
+                      {installment == null
+                        ? "—"
+                        : formatMoney(installment, item.installment_amount.currency)}
                     </td>
                   </tr>
                 );
@@ -400,40 +323,9 @@ export function ValuationSection({
   );
 }
 
-export function TechSection({
-  vehicle,
-  profile,
-}: {
-  vehicle: Vehicle;
-  profile?: VehicleV2;
-}) {
-  if (!profile) {
-    const rows = [
-      ["Motor", vehicle.technical_specs.engine],
-      ["Cilindrada", vehicle.technical_specs.displacement_cc == null ? null : `${vehicle.technical_specs.displacement_cc} cc`],
-      ["Potencia", vehicle.technical_specs.power_cv == null || vehicle.technical_specs.power_cv === "" ? null : `${vehicle.technical_specs.power_cv} CV`],
-      ["Torque", vehicle.technical_specs.torque_nm == null || vehicle.technical_specs.torque_nm === "" ? null : `${vehicle.technical_specs.torque_nm} Nm`],
-      ["Combustible", vehicle.technical_specs.fuel],
-      ["Transmisión", vehicle.technical_specs.transmission],
-      ["Tracción", vehicle.technical_specs.traction],
-      ["Largo", vehicle.technical_specs.length_mm == null || vehicle.technical_specs.length_mm === "" ? null : `${vehicle.technical_specs.length_mm} mm`],
-      ["Baúl", vehicle.technical_specs.trunk_l == null ? null : `${vehicle.technical_specs.trunk_l} L`],
-      ["Carga", vehicle.technical_specs.cargo_capacity_kg == null ? null : `${vehicle.technical_specs.cargo_capacity_kg} kg`],
-      ["Airbags", vehicle.technical_specs.airbags == null || vehicle.technical_specs.airbags === "" ? null : String(vehicle.technical_specs.airbags)],
-    ].flatMap(([label, value]) =>
-      value == null || value === "" ? [] : [{ label: String(label), value: String(value) }],
-    );
-    return (
-      <Section title="Ficha técnica" id="ficha-tecnica">
-        <div className="rounded-[8px] border border-line bg-card px-5">
-          <SpecTable rows={rows} />
-        </div>
-      </Section>
-    );
-  }
-
-  const version = entryVersion(profile);
-  const dimensions = profile.dimensions;
+export function TechSection({ vehicle }: { vehicle: VehicleV2 }) {
+  const version = getEntryVersion(vehicle);
+  const dimensions = vehicle.dimensions;
   const rows = [
     ["Motor", version?.engine],
     ["Potencia", formatMeasure(version?.power_cv, " CV")],
@@ -458,11 +350,15 @@ export function TechSection({
     ["Pasajeros", formatMeasure(dimensions.passengers)],
   ].flatMap(([label, value]) => (value ? [{ label: String(label), value }] : []));
 
+  if (rows.length === 0 && !dimensions.verification_note) return null;
+
   return (
     <Section title="Ficha técnica y dimensiones" id="ficha-tecnica">
-      <div className="rounded-[8px] border border-line bg-card px-5">
-        <SpecTable rows={rows} />
-      </div>
+      {rows.length > 0 ? (
+        <div className="rounded-[8px] border border-line bg-card px-5">
+          <SpecTable rows={rows} />
+        </div>
+      ) : null}
       {version ? (
         <p className="mt-3 text-xs text-muted">
           Motor y potencia de la versión de entrada ({version.name}).
@@ -477,8 +373,8 @@ export function TechSection({
   );
 }
 
-export function EquipmentSection({ profile }: { profile?: VehicleV2 }) {
-  const items = profile?.featured_equipment.items ?? [];
+export function EquipmentSection({ vehicle }: { vehicle: VehicleV2 }) {
+  const items = vehicle.featured_equipment.items;
   if (items.length === 0) return null;
   return (
     <Section title="Equipamiento destacado" id="equipamiento">
@@ -494,9 +390,8 @@ export function EquipmentSection({ profile }: { profile?: VehicleV2 }) {
   );
 }
 
-export function ConsumptionSection({ profile }: { profile?: VehicleV2 }) {
-  if (!profile) return null;
-  const consumption = profile.consumption;
+export function ConsumptionSection({ vehicle }: { vehicle: VehicleV2 }) {
+  const consumption = vehicle.consumption;
   const rows = [
     ["Ciclo", consumption.standard],
     ["Urbano", formatMeasure(consumption.urban_l_100km, " L/100 km")],
@@ -522,9 +417,9 @@ export function ConsumptionSection({ profile }: { profile?: VehicleV2 }) {
   );
 }
 
-export function ProsConsSection({ profile }: { profile?: VehicleV2 }) {
-  const pros = profile?.pros ?? [];
-  const cons = profile?.cons ?? [];
+export function ProsConsSection({ vehicle }: { vehicle: VehicleV2 }) {
+  const pros = vehicle.pros;
+  const cons = vehicle.cons;
   if (pros.length === 0 && cons.length === 0) return null;
   return (
     <Section title="Puntos a favor y a tener en cuenta" id="pros-contras">
@@ -560,8 +455,8 @@ export function ProsConsSection({ profile }: { profile?: VehicleV2 }) {
   );
 }
 
-export function FaqSection({ profile }: { profile?: VehicleV2 }) {
-  const faqs = profile?.faq ?? [];
+export function FaqSection({ vehicle }: { vehicle: VehicleV2 }) {
+  const faqs = vehicle.faq;
   if (faqs.length === 0) return null;
   return (
     <Section title="Preguntas frecuentes" id="preguntas">
@@ -584,8 +479,8 @@ export function FaqSection({ profile }: { profile?: VehicleV2 }) {
   );
 }
 
-export function SourcesSection({ profile }: { profile?: VehicleV2 }) {
-  const sources = profile?.sources ?? [];
+export function SourcesSection({ vehicle }: { vehicle: VehicleV2 }) {
+  const sources = vehicle.sources;
   if (sources.length === 0) return null;
   return (
     <Section title="Fuentes" id="fuentes">
@@ -613,12 +508,12 @@ export function SourcesSection({ profile }: { profile?: VehicleV2 }) {
   );
 }
 
-export function UpdatedLine({ profile }: { profile?: VehicleV2 }) {
-  if (!profile?.updated) return null;
+export function UpdatedLine({ vehicle }: { vehicle: VehicleV2 }) {
+  if (!vehicle.updated) return null;
   return (
     <p className="mt-10 text-sm text-muted">
-      Ficha actualizada el {formatIsoDate(profile.updated)}
-      {profile.updated_by ? ` · ${profile.updated_by}` : ""}.
+      Ficha actualizada el {formatIsoDate(vehicle.updated)}
+      {vehicle.updated_by ? ` · ${vehicle.updated_by}` : ""}.
     </p>
   );
 }

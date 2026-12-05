@@ -1,5 +1,5 @@
 import { Car } from "@phosphor-icons/react/dist/ssr";
-import type { VehicleImage as VehicleImageData } from "@/lib/vehicles";
+import { RESERVED_IMAGE, type VehicleImage as VehicleImageData } from "@/lib/vehicles-v2";
 
 type Props = {
   image?: VehicleImageData;
@@ -7,42 +7,35 @@ type Props = {
   name: string;
   /** Primera imagen visible de la página: carga eager y con prioridad alta. */
   priority?: boolean;
-  /** Atributo `sizes` para que el navegador elija entre 600w y 1200w. */
-  sizes: string;
   className?: string;
 };
 
 /**
  * Foto del modelo con el espacio reservado por CSS (`aspect-[3/2]`) y por
- * atributos width/height: no genera CLS aunque la imagen tarde en cargar.
- * Sin foto muestra un placeholder del mismo tamaño.
+ * atributos width/height: no genera CLS aunque la imagen tarde o no exista.
+ * Sin foto (Yaris Cross) muestra un placeholder del mismo tamaño.
  */
 export function VehicleImage({
   image,
   name,
   priority = false,
-  sizes,
   className = "",
 }: Props) {
+  const url = image?.url ?? null;
+
   return (
     <div
       className={`relative aspect-[3/2] w-full overflow-hidden rounded-[8px] border border-line bg-accent-soft ${className}`}
     >
-      {image ? (
-        // Export estático con images.unoptimized: las variantes WebP se
-        // pre-generan en /public/images/modelos, por eso va <img> y no next/image.
+      {url ? (
+        // Export estático: la foto vive en la URL de la ficha v2 (Commons).
+        // El marco 3:2 ya reserva el alto, así que la carga no mueve el layout.
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={image.src}
-          srcSet={
-            image.srcSmall
-              ? `${image.srcSmall} 600w, ${image.src} ${image.width}w`
-              : undefined
-          }
-          sizes={image.srcSmall ? sizes : undefined}
-          alt={image.alt}
-          width={image.width}
-          height={image.height}
+          src={url}
+          alt={image?.alt ?? name}
+          width={RESERVED_IMAGE.width}
+          height={RESERVED_IMAGE.height}
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : "auto"}
           decoding="async"

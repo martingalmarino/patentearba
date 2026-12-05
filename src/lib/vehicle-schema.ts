@@ -1,26 +1,11 @@
 import { SITE_URL } from "@/lib/site";
 import {
-  entryVersion,
+  getEntryVersion,
   tractionLabel,
   verifiedListPrices,
-  type VehicleV2,
-} from "@/lib/vehicle-extended";
-import {
-  type Vehicle,
   type VehicleImage,
-  vehicleDisplayName,
-} from "@/lib/vehicles";
-
-/** "2393-2755" -> { min: 2393, max: 2755 }; "1498" o 1498 -> { min: 1498, max: 1498 }. */
-function parseRange(value: string | number | null): { min: number; max: number } | null {
-  if (value == null || value === "") return null;
-  if (typeof value === "number") return { min: value, max: value };
-  const match = value.trim().match(/^(\d+(?:[.,]\d+)?)(?:\s*-\s*(\d+(?:[.,]\d+)?))?$/);
-  if (!match) return null;
-  const min = Number(match[1].replace(",", "."));
-  const max = Number((match[2] ?? match[1]).replace(",", "."));
-  return Number.isFinite(min) && Number.isFinite(max) ? { min, max } : null;
-}
+  type VehicleV2,
+} from "@/lib/vehicles-v2";
 
 function quantitative(
   range: { min: number; max: number },
@@ -38,41 +23,47 @@ function defined<T extends Record<string, unknown>>(value: T): T {
 }
 
 export function imageObjectJsonLd(image: VehicleImage, name: string) {
+  if (!image.url) return undefined;
   return defined({
     "@type": "ImageObject",
-    url: `${SITE_URL}${image.src}`,
-    contentUrl: `${SITE_URL}${image.src}`,
-    width: image.width,
-    height: image.height,
+    url: image.url,
+    contentUrl: image.url,
     caption: image.alt,
     name: `Foto de ${name}`,
-    creator: image.credit ? { "@type": "Person", name: image.credit } : undefined,
-    creditText: image.credit && image.license ? `${image.credit} / ${image.license}` : undefined,
-    copyrightNotice: image.credit,
-    license: image.licenseUrl ?? image.sourceUrl,
-    acquireLicensePage: image.sourceUrl,
+    creator: image.author ? { "@type": "Person", name: image.author } : undefined,
+    creditText: image.author ? `${image.author} / ${image.license}` : undefined,
+    copyrightNotice: image.author ?? undefined,
+    license: image.license_url ?? undefined,
+    acquireLicensePage: image.page_url ?? undefined,
   });
 }
 
 const LIST_PRICE_DESCRIPTION = "Precio sugerido de lista, no valuación fiscal.";
 
-function listOffer(vehicle: Vehicle, profile?: VehicleV2) {
-  const verified = profile ? verifiedListPrices(profile) : [];
-  const low = verified.length > 0 ? Math.min(...verified) : vehicle.price_reference.from;
-  const high = verified.length > 0 ? Math.max(...verified) : vehicle.price_reference.to;
-  if (low == null || high == null) return undefined;
-  return {
+/**
+ * AggregateOffer solo con precios de lista verificados.
+ * Sin precio (amount null o a verificar) no hay `offers`: nunca se emite un precio null.
+ */
+function listOffer(vehicle: VehicleV2) {
+  const prices = verifiedListPrices(vehicle);
+  if (prices.length === 0) return undefined;
+  const currency = prices[0].currency;
+  if (prices.some((price) => price.currency !== currency)) return undefined;
+  const amounts = prices.map((price) => price.amount);
+  const low = Math.min(...amounts);
+  const high = Math.max(...amounts);
+  return defined({
     "@type": "AggregateOffer",
-    priceCurrency: "ARS",
+    priceCurrency: currency,
     lowPrice: low,
-    highPrice: high,
-    offerCount: verified.length > 0 ? verified.length : 2,
+    highPrice: high === low ? undefined : high,
+    offerCount: prices.length,
     description: LIST_PRICE_DESCRIPTION,
-  };
+  });
 }
 
-function engineFromProfile(profile: VehicleV2) {
-  const version = entryVersion(profile);
+function engineFromVehicle(vehicle: VehicleV2) {
+  const version = getEntryVersion(vehicle);
   if (!version) return undefined;
   const power = version.combined_power_cv ?? version.power_cv;
   const torque = version.combined_torque_nm ?? version.torque_nm;
@@ -81,7 +72,10 @@ function engineFromProfile(profile: VehicleV2) {
     name: version.engine,
     engineDisplacement:
       version.displacement_cc != null
-        ? quantitative({ min: version.displacement_cc, max: version.displacement_cc }, { unitCode: "CMQ" })
+        ? quantitative(
+            { min: version.displacement_cc, max: version.displacement_cc },
+            { unitCode: "CMQ" },
+          )
         : undefined,
     enginePower:
       power != null ? quantitative({ min: power, max: power }, { unitText: "CV" }) : undefined,
@@ -92,77 +86,52 @@ function engineFromProfile(profile: VehicleV2) {
   return engine.name || engine.enginePower || engine.fuelType ? engine : undefined;
 }
 
-function engineFromLegacy(vehicle: Vehicle) {
-  const specs = vehicle.technical_specs;
-  const displacement = parseRange(specs.displacement_cc);
-  const power = parseRange(specs.power_cv);
-  const engine = defined({
-    "@type": "EngineSpecification",
-    name: specs.engine,
-    engineDisplacement: displacement
-      ? quantitative(displacement, { unitCode: "CMQ" })
-      : undefined,
-    enginePower: power ? quantitative(power, { unitText: "CV" }) : undefined,
-    fuelType: specs.fuel,
-  });
-  return Object.keys(engine).length > 1 ? engine : undefined;
-}
-
 /**
  * `Car` sin offers: la patente estimada no es un precio de schema.org.
- * No se emiten propiedades null. El precio de lista va en `productJsonLd`.
+ * No se emiten propiedades null.
  */
-export function carJsonLd(vehicle: Vehicle, image?: VehicleImage, profile?: VehicleV2) {
-  const name = vehicleDisplayName(vehicle);
-  const description = profile?.short_description ?? vehicle.short_description;
-  const bodyType = profile?.body_type ?? vehicle.body_type;
-  const specs = vehicle.technical_specs;
-  const version = profile ? entryVersion(profile) : undefined;
-  const airbags = profile ? null : parseRange(specs.airbags);
-  const engine = profile ? engineFromProfile(profile) : engineFromLegacy(vehicle);
-  const trunk = profile?.dimensions.trunk_l;
+export function carJsonLd(vehicle: VehicleV2, image?: VehicleImage) {
+  const name = `${vehicle.brand} ${vehicle.model}`;
+  const version = getEntryVersion(vehicle);
+  const trunk = vehicle.dimensions.trunk_l;
+  const imageLd = image ? imageObjectJsonLd(image, name) : undefined;
 
   return defined({
     "@context": "https://schema.org",
     "@type": "Car",
     name,
-    brand: { "@type": "Brand", name: profile?.brand ?? vehicle.brand },
-    model: profile?.model ?? vehicle.model,
-    manufacturer: { "@type": "Organization", name: profile?.brand ?? vehicle.brand },
-    bodyType,
-    vehicleConfiguration: bodyType,
-    description,
+    brand: { "@type": "Brand", name: vehicle.brand },
+    model: vehicle.model,
+    manufacturer: { "@type": "Organization", name: vehicle.brand },
+    bodyType: vehicle.body_type,
+    vehicleConfiguration: vehicle.body_type,
+    description: vehicle.short_description,
     url: `${SITE_URL}/modelos/${vehicle.slug}/`,
-    countryOfAssembly: profile?.origin ?? vehicle.origin,
-    fuelType: profile ? version?.fuel_label : specs.fuel,
-    vehicleTransmission: profile ? version?.transmission_label : specs.transmission,
-    driveWheelConfiguration: profile
-      ? tractionLabel(version?.traction ?? null)
-      : specs.traction,
-    numberOfAirbags: airbags && airbags.min === airbags.max ? airbags.min : undefined,
+    countryOfAssembly: vehicle.origin,
+    fuelType: version?.fuel_label,
+    vehicleTransmission: version?.transmission_label,
+    driveWheelConfiguration: tractionLabel(version?.traction ?? null),
     cargoVolume:
       typeof trunk === "number"
         ? { "@type": "QuantitativeValue", value: trunk, unitCode: "LTR" }
-        : !profile && typeof specs.trunk_l === "number"
-          ? { "@type": "QuantitativeValue", value: specs.trunk_l, unitCode: "LTR" }
-          : undefined,
-    vehicleEngine: engine,
-    image: image ? imageObjectJsonLd(image, name) : undefined,
+        : undefined,
+    vehicleEngine: engineFromVehicle(vehicle),
+    image: imageLd,
   });
 }
 
-/** Product + AggregateOffer solo del precio de lista verificado. */
-export function productJsonLd(vehicle: Vehicle, image?: VehicleImage, profile?: VehicleV2) {
-  const name = vehicleDisplayName(vehicle);
-  const offers = listOffer(vehicle, profile);
+/** Product. `offers` solo si hay precio de lista verificado. */
+export function productJsonLd(vehicle: VehicleV2, image?: VehicleImage) {
+  const name = `${vehicle.brand} ${vehicle.model}`;
+  const imageLd = image ? imageObjectJsonLd(image, name) : undefined;
   return defined({
     "@context": "https://schema.org",
     "@type": "Product",
     name,
-    brand: { "@type": "Brand", name: profile?.brand ?? vehicle.brand },
-    description: `${profile?.short_description ?? vehicle.short_description} ${LIST_PRICE_DESCRIPTION}`,
+    brand: { "@type": "Brand", name: vehicle.brand },
+    description: `${vehicle.short_description} ${LIST_PRICE_DESCRIPTION}`,
     url: `${SITE_URL}/modelos/${vehicle.slug}/`,
-    image: image ? imageObjectJsonLd(image, name) : undefined,
-    offers,
+    image: imageLd,
+    offers: listOffer(vehicle),
   });
 }

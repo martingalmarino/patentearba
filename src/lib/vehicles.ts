@@ -1,37 +1,39 @@
 import vehiclesData from "@/data/vehicles-top-sales-2025-2026.json";
-import vehicleExtendedData from "@/data/vehicle-extended.json";
-import vehicleExtendedExample from "@/data/vehicle-extended.example.json";
 import vehicleMediaData from "@/data/vehicle-media.json";
 import { moneyFormatter, numberFormatter } from "@/lib/calc";
-import type { VehicleExtendedFile, VehicleV2 } from "@/lib/vehicle-extended";
 
 export type VehiclePriceReference = {
-  from: number;
-  to: number;
+  /** null = a verificar (sin lista oficial fechada). */
+  from: number | null;
+  /** null = solo hay precio "desde" o una única versión con precio verificado. */
+  to: number | null;
   entry_version: string;
   price_date: string;
   type: string;
+  /** Por defecto ARS. USD solo si la terminal publica el precio en dólares (no se convierte). */
+  currency?: "ARS" | "USD";
 };
 
+/** null = dato no verificado en fuente oficial (la ficha no lo muestra). */
 export type VehicleTechnicalSpecs = {
-  engine: string;
-  displacement_cc: number | string;
-  power_cv: number | string;
-  torque_nm: number | string;
-  fuel: string;
-  transmission: string;
-  traction: string;
-  length_mm: number | string;
+  engine: string | null;
+  displacement_cc: number | string | null;
+  power_cv: number | string | null;
+  torque_nm: number | string | null;
+  fuel: string | null;
+  transmission: string | null;
+  traction: string | null;
+  length_mm: number | string | null;
   trunk_l: number | null;
   cargo_capacity_kg: string | null;
-  airbags: number | string;
+  airbags: number | string | null;
 };
 
 export type VehicleSales = {
   rank_2025: number | null;
   registrations_2025: number | null;
   rank_2026_ytd: number | null;
-  registrations_2026_through_august: number | null;
+  registrations_2026_ytd: number | null;
 };
 
 export type Vehicle = {
@@ -92,6 +94,12 @@ export type VehiclesDatasetMeta = {
   arba_2026: {
     warning: string;
   };
+  sales_updated_at?: string;
+  sales_2025_label?: string;
+  sales_2026_label?: string;
+  sales_note?: string;
+  prices_updated_at?: string;
+  v2_data_file?: string;
 };
 
 const data = vehiclesData as {
@@ -101,15 +109,6 @@ const data = vehiclesData as {
 };
 
 const media = vehicleMediaData as Record<string, VehicleImage>;
-const publishedExtended = (vehicleExtendedData as VehicleExtendedFile).vehicles;
-const exampleExtended = (vehicleExtendedExample as VehicleExtendedFile).vehicles;
-
-/**
- * El ejemplo del esquema (hoy, Ford Territory) solo se fusiona en previews de
- * Vercel o con EXTENDED_SAMPLE=1. vehicle-extended.json es lo que se publica.
- */
-const useExtendedExample =
-  process.env.EXTENDED_SAMPLE === "1" || process.env.VERCEL_ENV === "preview";
 
 export const vehiclesDataset = data.dataset;
 export const vehicleSources = data.sources;
@@ -130,18 +129,6 @@ export function getVehicleImage(vehicle: Vehicle): VehicleImage | undefined {
   const image = media[vehicle.id];
   if (!image || !image.src || !image.credit || !image.license) return undefined;
   return image;
-}
-
-export function getVehicleProfile(
-  vehicle: Vehicle,
-): { data: VehicleV2; isExample: boolean } | undefined {
-  const published = publishedExtended[vehicle.id];
-  if (published) return { data: published, isExample: false };
-  if (useExtendedExample) {
-    const example = exampleExtended[vehicle.id];
-    if (example) return { data: example, isExample: true };
-  }
-  return undefined;
 }
 
 export type BodyFilterId = "suv" | "pickup" | "hatchback" | "sedan" | "utilitario" | "otro";
@@ -195,15 +182,32 @@ export function isPickup(vehicle: Vehicle): boolean {
   return vehicle.body_type.toLowerCase().includes("pick-up");
 }
 
+export function priceFormatter(currency: "ARS" | "USD" = "ARS"): Intl.NumberFormat {
+  if (currency === "USD") {
+    return new Intl.NumberFormat("es-AR", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 0,
+    });
+  }
+  return moneyFormatter;
+}
+
 export function formatPriceRange(vehicle: Vehicle): string {
-  const { from, to } = vehicle.price_reference;
-  return `${moneyFormatter.format(from)} a ${moneyFormatter.format(to)}`;
+  const { from, to, currency = "ARS" } = vehicle.price_reference;
+  const fmt = priceFormatter(currency);
+  if (from == null) return "A verificar";
+  if (to == null || to === from) return `Desde ${fmt.format(from)}`;
+  return `${fmt.format(from)} a ${fmt.format(to)}`;
 }
 
 export function formatRegistrations(value: number | null): string {
   if (value == null) return "Sin dato";
   return numberFormatter.format(value);
 }
+
+export const sales2026Label =
+  data.dataset.sales_2026_label ?? "acumulado 2026";
 
 export function formatRank(value: number | null): string {
   if (value == null) return "Sin ranking";

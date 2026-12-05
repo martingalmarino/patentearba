@@ -8,15 +8,13 @@ import {
 } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { imageObjectJsonLd } from "@/lib/vehicle-schema";
+import { bodyFilterId, bodyFilterLabel, type BodyFilterId } from "@/lib/vehicles";
 import {
-  bodyFilterId,
-  bodyFilterLabel,
-  getAllVehicles,
-  getVehicleImage,
-  vehicleDisplayName,
-  vehiclesDataset,
-  type BodyFilterId,
-} from "@/lib/vehicles";
+  getSortedVehiclesV2,
+  publishableImage,
+  vehicleV2Name,
+  vehiclesV2Dataset,
+} from "@/lib/vehicles-v2";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Autos más vendidos y patente ARBA 2026",
@@ -31,7 +29,7 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-const vehicles = getAllVehicles();
+const vehicles = getSortedVehiclesV2();
 
 const collectionLd = {
   "@context": "https://schema.org",
@@ -45,15 +43,14 @@ const collectionLd = {
     numberOfItems: vehicles.length,
     itemListOrder: "https://schema.org/ItemListOrderAscending",
     itemListElement: vehicles.map((vehicle, index) => {
-      const image = getVehicleImage(vehicle);
+      const image = publishableImage(vehicle);
+      const imageLd = image ? imageObjectJsonLd(image, vehicleV2Name(vehicle)) : undefined;
       return {
         "@type": "ListItem",
         position: index + 1,
         url: `${SITE_URL}/modelos/${vehicle.slug}/`,
-        name: vehicleDisplayName(vehicle),
-        ...(image
-          ? { image: imageObjectJsonLd(image, vehicleDisplayName(vehicle)) }
-          : {}),
+        name: vehicleV2Name(vehicle),
+        ...(imageLd ? { image: imageLd } : {}),
       };
     }),
   },
@@ -77,7 +74,7 @@ const filterCounts = vehicles.reduce<Partial<Record<BodyFilterId, number>>>((cou
 const activeFilters = FILTER_ORDER.filter((id) => (filterCounts[id] ?? 0) > 0);
 
 const credited = vehicles.flatMap((vehicle) => {
-  const image = getVehicleImage(vehicle);
+  const image = publishableImage(vehicle);
   return image ? [{ vehicle, image }] : [];
 });
 
@@ -99,7 +96,7 @@ export default function ModelosIndexPage() {
         </h1>
         <p className="mt-4 max-w-[62ch] text-muted">
           Ranking editorial de los modelos con más patentamientos en 2025 y en el
-          acumulado 2026. En cada ficha podés estimar el impuesto automotor de la
+          acumulado enero-noviembre 2026. En cada ficha podés estimar el impuesto automotor de la
           Provincia de Buenos Aires.
         </p>
         <p className="mt-3 max-w-[62ch] text-sm text-muted">
@@ -134,8 +131,8 @@ export default function ModelosIndexPage() {
       </div>
 
       <p className="mt-8 max-w-3xl text-sm leading-relaxed text-muted">
-        {vehiclesDataset.selection_method} Actualizado{" "}
-        {vehiclesDataset.generated_at}.
+        {vehiclesV2Dataset.selection_method} Actualizado{" "}
+        {vehiclesV2Dataset.generated_at}.
       </p>
 
       {credited.length > 0 ? (
@@ -148,7 +145,7 @@ export default function ModelosIndexPage() {
           <ul className="mt-3 grid gap-1.5">
             {credited.map(({ vehicle, image }) => (
               <li key={vehicle.slug} className="text-xs text-muted">
-                <span className="font-medium text-ink-soft">{vehicleDisplayName(vehicle)}.</span>{" "}
+                <span className="font-medium text-ink-soft">{vehicleV2Name(vehicle)}.</span>{" "}
                 <ImageCredit image={image} className="inline" />
               </li>
             ))}
