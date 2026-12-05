@@ -2,25 +2,28 @@ import vehiclesData from "@/data/vehicles-top-sales-2025-2026.json";
 import { moneyFormatter, numberFormatter } from "@/lib/calc";
 
 export type VehiclePriceReference = {
-  from: number;
-  to: number;
+  /** null = a verificar (sin lista oficial fechada). */
+  from: number | null;
+  /** null = solo hay precio "desde" o una única versión con precio verificado. */
+  to: number | null;
   entry_version: string;
   price_date: string;
   type: string;
 };
 
+/** null = dato no verificado en fuente oficial (la ficha no lo muestra). */
 export type VehicleTechnicalSpecs = {
-  engine: string;
-  displacement_cc: number | string;
-  power_cv: number | string;
-  torque_nm: number | string;
-  fuel: string;
-  transmission: string;
-  traction: string;
-  length_mm: number | string;
+  engine: string | null;
+  displacement_cc: number | string | null;
+  power_cv: number | string | null;
+  torque_nm: number | string | null;
+  fuel: string | null;
+  transmission: string | null;
+  traction: string | null;
+  length_mm: number | string | null;
   trunk_l: number | null;
   cargo_capacity_kg: string | null;
-  airbags: number | string;
+  airbags: number | string | null;
 };
 
 export type VehicleSales = {
@@ -68,6 +71,8 @@ export type VehiclesDatasetMeta = {
   sales_2025_label?: string;
   sales_2026_label?: string;
   sales_note?: string;
+  prices_updated_at?: string;
+  v2_data_file?: string;
 };
 
 const data = vehiclesData as {
@@ -118,6 +123,8 @@ export function isPickup(vehicle: Vehicle): boolean {
 
 export function formatPriceRange(vehicle: Vehicle): string {
   const { from, to } = vehicle.price_reference;
+  if (from == null) return "A verificar";
+  if (to == null || to === from) return `Desde ${moneyFormatter.format(from)}`;
   return `${moneyFormatter.format(from)} a ${moneyFormatter.format(to)}`;
 }
 

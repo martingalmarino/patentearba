@@ -111,14 +111,20 @@ export default async function ModeloPage({
     vehicleConfiguration: vehicle.body_type,
     description: vehicle.short_description,
     url: pageUrl,
-    offers: {
-      "@type": "AggregateOffer",
-      priceCurrency: "ARS",
-      lowPrice: vehicle.price_reference.from,
-      highPrice: vehicle.price_reference.to,
-      offerCount: 2,
-      description: vehicle.price_reference.type,
-    },
+    ...(vehicle.price_reference.from != null
+      ? {
+          offers: {
+            "@type": "AggregateOffer",
+            priceCurrency: "ARS",
+            lowPrice: vehicle.price_reference.from,
+            ...(vehicle.price_reference.to != null
+              ? { highPrice: vehicle.price_reference.to }
+              : {}),
+            offerCount: 2,
+            description: vehicle.price_reference.type,
+          },
+        }
+      : {}),
   };
 
   return (

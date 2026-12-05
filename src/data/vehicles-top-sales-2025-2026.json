@@ -5,8 +5,8 @@
     "currency": "ARS",
     "market": "Argentina",
     "tax_jurisdiction": "Provincia de Buenos Aires - ARBA",
-    "selection_method": "Unión editorial de los 10 modelos más patentados durante 2025 y los modelos de mayor volumen en el acumulado 2026 (actualizado a enero-noviembre 2026, SIOMAA/ACARA).",
-    "price_definition": "Precio sugerido de lista 0 km de la gama vigente. No equivale a la valuación fiscal de ARBA ni necesariamente al precio final de concesionario.",
+    "selection_method": "Unión editorial de los modelos más patentados durante 2025 y en el acumulado 2026 (enero-noviembre 2026, SIOMAA/ACARA), más Renault Kwid, Renault Kardian, Jeep Compass, Renault Kangoo II y BAIC BJ30, sumados por volumen y relevancia fiscal (utilitario e híbrido).",
+    "price_definition": "Precio sugerido de lista 0 km publicado por la terminal (lista oficial o página de precios, con fecha). No equivale a la valuación fiscal de ARBA ni al precio final de concesionario. Si no hay fuente oficial fechada, el precio figura 'a verificar'.",
     "implementation_note": "Usar price_reference únicamente como referencia editorial. Para estimar el impuesto, solicitar año y versión y aplicar la valuación fiscal y la escala ARBA vigente.",
     "arba_2026": {
       "new_vehicle_taxable_base_factor": 1,
@@ -51,7 +51,9 @@
     "sales_updated_at": "2026-12-04",
     "sales_2025_label": "2025 (enero-diciembre)",
     "sales_2026_label": "ene-nov 2026",
-    "sales_note": "Patentamientos 0 km de livianos (automóviles + comerciales livianos) según SIOMAA/ACARA. 2025: acumulado anual del Informe de Mercado de diciembre 2025 (Tabla 3). 2026: acumulado enero-noviembre del Informe de Mercado de noviembre 2026 (Tabla 3). Los puestos se calcularon ordenando la Tabla 3 (top 50 del mes) por la columna de acumulado; no son el puesto del mes. Volkswagen Tera 2025 (4.776 u., lanzamiento a mitad de año) queda sin puesto anual porque está fuera del top 30 por acumulado. Toyota Yaris Cross no registró patentamientos en 2025."
+    "sales_note": "Patentamientos 0 km de livianos (automóviles + comerciales livianos) según SIOMAA/ACARA. 2025: acumulado anual del Informe de Mercado de diciembre 2025 (Tabla 3). 2026: acumulado enero-noviembre del Informe de Mercado de noviembre 2026 (Tabla 3). Los puestos se calcularon ordenando la Tabla 3 (top 50 del mes) por la columna de acumulado; no son el puesto del mes. Volkswagen Tera 2025 (4.776 u., lanzamiento a mitad de año) queda sin puesto anual porque está fuera del top 30 por acumulado. Toyota Yaris Cross no registró patentamientos en 2025.",
+    "prices_updated_at": "2026-12-04",
+    "v2_data_file": "src/data/vehicles-v2.json"
   },
   "vehicles": [
     {
@@ -63,25 +65,25 @@
       "origin": "Argentina",
       "seo_title": "Patente Toyota Hilux 2026: precio y cálculo ARBA",
       "meta_description": "Consultá el precio de la Toyota Hilux, sus datos técnicos y estimá cuánto puede pagar de patente ARBA en Provincia de Buenos Aires.",
-      "short_description": "La Toyota Hilux es la pick-up de referencia del mercado argentino y fue el vehículo más patentado de 2025. Su amplia gama combina versiones de trabajo y alternativas 4x4 de alto equipamiento.",
+      "short_description": "La Toyota Hilux, fabricada en Zárate, fue el vehículo más patentado de la Argentina en 2025 y sigue primera en el acumulado 2026. Para la patente de ARBA es una pick-up: por defecto tributa con la escala de los autos y solo accede al 1,5% si se acredita su uso económico.",
       "price_reference": {
-        "from": 40589000,
-        "to": 89327000,
-        "entry_version": "DX 4x2 Cabina y Chasis MT",
-        "price_date": "2026-09-02",
+        "from": 44188000,
+        "to": 90178000,
+        "entry_version": "Cabina Simple DX 4x2 MT",
+        "price_date": "2026-12-04",
         "type": "precio sugerido de lista"
       },
       "technical_specs": {
-        "engine": "2.4 y 2.8 turbodiésel",
+        "engine": "Toyota 2GD 2.4 turbodiésel / Toyota 1GD 2.8 turbodiésel",
         "displacement_cc": "2393-2755",
         "power_cv": "150-224",
         "torque_nm": "400-550",
         "fuel": "Diésel",
-        "transmission": "Manual o automática de 6 marchas",
-        "traction": "4x2 o 4x4",
-        "length_mm": "5075-5325",
+        "transmission": "Manual de 6 velocidades o Automática de 6 velocidades",
+        "traction": "Trasera (4x2) o 4x4",
+        "length_mm": 5325,
         "trunk_l": null,
-        "cargo_capacity_kg": "865-1060",
+        "cargo_capacity_kg": null,
         "airbags": 7
       },
       "sales": {
@@ -101,26 +103,26 @@
       "origin": "Argentina",
       "seo_title": "Patente Fiat Cronos 2026: precio y cálculo ARBA",
       "meta_description": "Conocé el precio y la ficha técnica del Fiat Cronos y estimá su patente ARBA en la Provincia de Buenos Aires.",
-      "short_description": "El Fiat Cronos es uno de los sedanes más elegidos del país por su fabricación nacional, gran baúl y costos de uso competitivos. Mantiene una oferta simple con motor 1.3 y cajas manual o CVT.",
+      "short_description": "El Fiat Cronos se fabrica en Córdoba y es el auto más patentado del acumulado enero-noviembre 2026 entre los de pasajeros (2.° del ranking general). Toda la gama usa el motor 1.3 de 99 CV. Para ARBA es un automóvil: tributa por la escala progresiva del inciso A.",
       "price_reference": {
-        "from": 35100000,
-        "to": 43520000,
+        "from": 40400000,
+        "to": 49020000,
         "entry_version": "Like 1.3 MT",
-        "price_date": "2026-09-03",
+        "price_date": "2026-12-01",
         "type": "precio sugerido de lista"
       },
       "technical_specs": {
-        "engine": "1.3 Firefly nafta",
+        "engine": "1.3 Firefly",
         "displacement_cc": 1332,
         "power_cv": 99,
-        "torque_nm": 127,
+        "torque_nm": null,
         "fuel": "Nafta",
-        "transmission": "Manual de 5 marchas o CVT",
+        "transmission": "Manual de 5 velocidades o CVT con 7 marchas simuladas",
         "traction": "Delantera",
         "length_mm": 4364,
         "trunk_l": 525,
         "cargo_capacity_kg": null,
-        "airbags": "2-4 según versión"
+        "airbags": 2
       },
       "sales": {
         "rank_2025": 3,
@@ -139,26 +141,26 @@
       "origin": "Argentina",
       "seo_title": "Patente Ford Ranger 2026: precio y cálculo ARBA",
       "meta_description": "Revisá precios y ficha técnica de Ford Ranger y obtené una estimación orientativa de patente ARBA para Buenos Aires.",
-      "short_description": "La Ford Ranger se consolidó como la segunda pick-up más vendida del país. Se produce en General Pacheco y ofrece motores turbodiésel de cuatro cilindros y V6, con versiones 4x2 y 4x4.",
+      "short_description": "La Ford Ranger se fabrica en General Pacheco y fue la 3.ª más patentada del acumulado enero-noviembre 2026. Su gama va de la XL Cabina Simple de trabajo a la Limited+ V6. Como pick-up, para ARBA tributa por la escala de los autos salvo que se acredite su uso económico.",
       "price_reference": {
-        "from": 45701100,
-        "to": 83355090,
+        "from": 44247110,
+        "to": 87101380,
         "entry_version": "XL Cabina Simple 4x2",
-        "price_date": "2026-08-26",
+        "price_date": "2026-12-04",
         "type": "precio sugerido de lista"
       },
       "technical_specs": {
-        "engine": "2.0 turbodiésel, 2.0 biturbodiésel y 3.0 V6 turbodiésel",
-        "displacement_cc": "1996-2993",
+        "engine": "2.0 Turbo diésel / 2.0 Bi-Turbo diésel / 3.0 V6 turbodiésel",
+        "displacement_cc": null,
         "power_cv": "170-250",
         "torque_nm": "405-600",
         "fuel": "Diésel",
-        "transmission": "Manual de 6 o automática de 6/10 marchas",
-        "traction": "4x2 o 4x4",
-        "length_mm": 5370,
+        "transmission": "Manual o Automática",
+        "traction": "Trasera (4x2) o 4x4",
+        "length_mm": null,
         "trunk_l": null,
-        "cargo_capacity_kg": "aprox. 987-1010",
-        "airbags": 7
+        "cargo_capacity_kg": null,
+        "airbags": null
       },
       "sales": {
         "rank_2025": 5,
@@ -177,26 +179,26 @@
       "origin": "Argentina",
       "seo_title": "Patente Peugeot 208 2026: precio y cálculo ARBA",
       "meta_description": "Consultá cuánto cuesta un Peugeot 208, su ficha técnica y una estimación de patente ARBA para Provincia de Buenos Aires.",
-      "short_description": "El Peugeot 208 es uno de los hatchbacks de mayor volumen en Argentina. Fabricado en El Palomar, combina diseño distintivo con motores 1.6 aspirado y 1.0 turbo T200.",
+      "short_description": "El Peugeot 208 se fabrica en El Palomar y fue el 4.° más patentado de 2025. La lista de diciembre 2026 combina el 1.3 manual de entrada con versiones turbo T200 de 120 CV y caja CVT. Para ARBA es un automóvil y tributa por el inciso A.",
       "price_reference": {
-        "from": 34960000,
-        "to": 48120000,
-        "entry_version": "Active 1.6 MT",
-        "price_date": "2026-09-02",
+        "from": 44590000,
+        "to": 51350000,
+        "entry_version": "Like MT (AM27)",
+        "price_date": "2026-12-01",
         "type": "precio sugerido de lista"
       },
       "technical_specs": {
-        "engine": "1.6 nafta o 1.0 turbo T200",
-        "displacement_cc": "999-1587",
-        "power_cv": "115-120",
-        "torque_nm": "150-200",
+        "engine": "1.3 GSE / 1.0 Turbo 200 (T200)",
+        "displacement_cc": null,
+        "power_cv": "96-120",
+        "torque_nm": "125-200",
         "fuel": "Nafta",
-        "transmission": "Manual de 5, automática de 6 o CVT",
+        "transmission": "Manual de 5 velocidades o CVT de 7 marchas",
         "traction": "Delantera",
-        "length_mm": 4055,
-        "trunk_l": 311,
+        "length_mm": 4053,
+        "trunk_l": null,
         "cargo_capacity_kg": null,
-        "airbags": "4-6 según versión"
+        "airbags": "Hasta 6 (según versión)"
       },
       "sales": {
         "rank_2025": 4,
@@ -215,25 +217,25 @@
       "origin": "China",
       "seo_title": "Patente Ford Territory 2026: precio y cálculo ARBA",
       "meta_description": "Conocé precios y características de Ford Territory y calculá una estimación de su patente ARBA en Buenos Aires.",
-      "short_description": "La Ford Territory se convirtió en uno de los SUV más patentados de 2026. Sobresale por espacio, tecnología y una gama que suma versiones nafteras e híbridas.",
+      "short_description": "La Ford Territory es un SUV mediano de origen chino y fue el cuarto modelo más patentado de la Argentina entre enero y noviembre de 2026, según el informe SIOMAA/ACARA. La gama combina versiones nafteras 1.8 EcoBoost y una Trend híbrida 1.5. El precio de lista no es la valuación fiscal que usa ARBA.",
       "price_reference": {
-        "from": 48861930,
-        "to": 60850000,
-        "entry_version": "SEL 1.8 EcoBoost",
-        "price_date": "2026-08-31",
+        "from": 49864230,
+        "to": 63471200,
+        "entry_version": "Territory SEL",
+        "price_date": "2026-12-04",
         "type": "precio sugerido de lista"
       },
       "technical_specs": {
-        "engine": "1.8 EcoBoost turbo o 1.5 GTDI híbrido",
-        "displacement_cc": "1498-1764",
+        "engine": "1.8L EcoBoost / 1.5L GTDI Híbrido (ciclo Miller)",
+        "displacement_cc": null,
         "power_cv": "185-245",
         "torque_nm": "320-545",
-        "fuel": "Nafta o híbrido",
-        "transmission": "Automática DCT de 7 o automática 2DHT",
+        "fuel": "Nafta o Híbrido (nafta + eléctrico)",
+        "transmission": "Automática doble embrague de 7 velocidades o Automática 2DHT",
         "traction": "Delantera",
-        "length_mm": "4630-4685",
+        "length_mm": 4685,
         "trunk_l": 448,
-        "cargo_capacity_kg": null,
+        "cargo_capacity_kg": "320-350",
         "airbags": 6
       },
       "sales": {
@@ -253,25 +255,25 @@
       "origin": "Argentina",
       "seo_title": "Patente Volkswagen Amarok 2026: precio y cálculo ARBA",
       "meta_description": "Mirá el precio y ficha técnica de Volkswagen Amarok y estimá su patente ARBA en Provincia de Buenos Aires.",
-      "short_description": "La Volkswagen Amarok continúa entre las pick-ups preferidas de Argentina. Su gama incluye motores 2.0 turbodiésel y un potente V6 3.0, con configuraciones 4x2 y 4x4.",
+      "short_description": "La Amarok se fabrica en Pacheco y fue la 6.ª más patentada en 2025 y en el acumulado 2026. Hay versiones 2.0 TDI de 140 y 180 CV y versiones V6 de 258 CV con tracción integral permanente. Como pick-up, para ARBA tributa por el inciso A salvo que se acredite uso económico.",
       "price_reference": {
-        "from": 51929800,
-        "to": 93430750,
-        "entry_version": "2.0 TDI Trendline 4x2 MT",
-        "price_date": "2026-07-21",
-        "type": "precio sugerido de lista"
+        "from": null,
+        "to": null,
+        "entry_version": "a verificar",
+        "price_date": "a verificar",
+        "type": "precio sugerido de lista (a verificar: sin lista oficial fechada)"
       },
       "technical_specs": {
-        "engine": "2.0 TDI/Bi-TDI y 3.0 V6 TDI",
+        "engine": "2.0 TDI / 3.0 V6 TDI",
         "displacement_cc": "1968-2967",
         "power_cv": "140-258",
         "torque_nm": "340-580",
         "fuel": "Diésel",
-        "transmission": "Manual de 6 o automática de 8 marchas",
-        "traction": "4x2 o 4x4",
+        "transmission": "Manual o Automática",
+        "traction": "Trasera (4x2) o 4x4",
         "length_mm": 5350,
         "trunk_l": null,
-        "cargo_capacity_kg": "aprox. 916-1046",
+        "cargo_capacity_kg": "656-1046",
         "airbags": 6
       },
       "sales": {
@@ -291,24 +293,24 @@
       "origin": "Brasil",
       "seo_title": "Patente Volkswagen Tera 2026: precio y cálculo ARBA",
       "meta_description": "Consultá precio, versiones y ficha técnica del Volkswagen Tera y estimá cuánto pagaría de patente ARBA.",
-      "short_description": "El Volkswagen Tera es una de las novedades de mayor crecimiento en 2026. Este crossover compacto ofrece motor 1.6 manual o 1.0 TSI automático y seis airbags en toda la gama.",
+      "short_description": "El Tera es el crossover compacto de Volkswagen y ya es el 7.° modelo más patentado del acumulado enero-noviembre 2026. Tiene una versión de entrada 1.6 MSI manual y versiones 1.0 TSI con caja automática. Para ARBA es un automóvil o rural y tributa por el inciso A.",
       "price_reference": {
-        "from": 37865250,
-        "to": 48159550,
-        "entry_version": "1.6 MSI Trend MT",
-        "price_date": "2026-08-07",
-        "type": "precio sugerido de lista"
+        "from": null,
+        "to": null,
+        "entry_version": "a verificar",
+        "price_date": "a verificar",
+        "type": "precio sugerido de lista (a verificar: sin lista oficial fechada)"
       },
       "technical_specs": {
-        "engine": "1.6 MSI o 1.0 TSI turbo",
+        "engine": "1.6 MSI / 1.0 170 TSI",
         "displacement_cc": "999-1598",
         "power_cv": "101-110",
         "torque_nm": "155-170",
         "fuel": "Nafta",
-        "transmission": "Manual de 5 o automática Tiptronic de 6",
+        "transmission": "Manual de 5 velocidades o Tiptronic de 6 velocidades",
         "traction": "Delantera",
         "length_mm": 4151,
-        "trunk_l": 350,
+        "trunk_l": null,
         "cargo_capacity_kg": null,
         "airbags": 6
       },
@@ -329,21 +331,21 @@
       "origin": "Argentina",
       "seo_title": "Patente Chevrolet Tracker 2026: precio y cálculo ARBA",
       "meta_description": "Conocé precio y ficha técnica de Chevrolet Tracker y obtené una estimación de patente ARBA en Buenos Aires.",
-      "short_description": "La Chevrolet Tracker es uno de los SUV compactos de producción nacional más vendidos. Toda la gama utiliza un motor 1.2 turbo con caja automática y seis airbags.",
+      "short_description": "La Tracker se fabrica en Alvear, Santa Fe, y es el 8.° modelo más patentado del acumulado enero-noviembre 2026. Toda la gama MY27 usa un 1.2 turbo de 132 CV con caja automática de 6 marchas. Para ARBA es un automóvil o rural y tributa por el inciso A.",
       "price_reference": {
-        "from": 40540900,
-        "to": 50540900,
-        "entry_version": "1.2T LT AT",
-        "price_date": "2026-08-26",
+        "from": 42182900,
+        "to": null,
+        "entry_version": "Precio 'desde' publicado por Chevrolet (versión no especificada)",
+        "price_date": "2026-12-04",
         "type": "precio sugerido de lista"
       },
       "technical_specs": {
-        "engine": "1.2 turbo nafta",
-        "displacement_cc": 1199,
+        "engine": "1.2 Turbo",
+        "displacement_cc": null,
         "power_cv": 132,
         "torque_nm": 190,
         "fuel": "Nafta",
-        "transmission": "Automática de 6 marchas",
+        "transmission": "Automática de 6 velocidades",
         "traction": "Delantera",
         "length_mm": 4304,
         "trunk_l": 393,
@@ -367,26 +369,26 @@
       "origin": "Brasil",
       "seo_title": "Patente Chevrolet Onix 2026: precio y cálculo ARBA",
       "meta_description": "Consultá el precio del Chevrolet Onix, su ficha técnica y una estimación de patente ARBA para Provincia de Buenos Aires.",
-      "short_description": "El Chevrolet Onix sigue entre los hatchbacks de mayor volumen del mercado. Combina motorización turbo eficiente con una gama accesible orientada al uso urbano y familiar.",
+      "short_description": "El Onix es el hatchback de Chevrolet y el 9.° modelo más patentado del acumulado enero-noviembre 2026. La gama MY27 usa un 1.0 turbo de 115 CV con caja manual de 5 marchas o automática de 6. Para ARBA es un automóvil y tributa por el inciso A.",
       "price_reference": {
-        "from": 32990000,
-        "to": 42990000,
-        "entry_version": "1.0T LT MT",
-        "price_date": "2026-08-26",
+        "from": 34279900,
+        "to": null,
+        "entry_version": "Precio 'desde' publicado por Chevrolet (versión no especificada)",
+        "price_date": "2026-12-04",
         "type": "precio sugerido de lista"
       },
       "technical_specs": {
-        "engine": "1.0 turbo nafta",
-        "displacement_cc": 999,
-        "power_cv": 116,
-        "torque_nm": 165,
+        "engine": "1.0 Turbo",
+        "displacement_cc": null,
+        "power_cv": 115,
+        "torque_nm": 160,
         "fuel": "Nafta",
-        "transmission": "Manual de 6 o automática de 6 marchas",
+        "transmission": "Manual de 5 velocidades o Automática de 6 velocidades",
         "traction": "Delantera",
-        "length_mm": 4164,
-        "trunk_l": 280,
+        "length_mm": 4169,
+        "trunk_l": 303,
         "cargo_capacity_kg": null,
-        "airbags": "4-6 según versión"
+        "airbags": 6
       },
       "sales": {
         "rank_2025": 13,
@@ -405,24 +407,24 @@
       "origin": "Brasil",
       "seo_title": "Patente Toyota Yaris 2026: precio y cálculo ARBA",
       "meta_description": "Revisá precios y ficha técnica del Toyota Yaris y estimá su patente ARBA en Buenos Aires.",
-      "short_description": "El Toyota Yaris fue el segundo modelo más patentado de 2025 y sigue fuerte en 2026. Destaca por confiabilidad, bajo consumo y una oferta hatchback con versiones híbridas en la gama.",
+      "short_description": "El Toyota Yaris fue el segundo auto más patentado de 2025 en la Argentina. La gama hatchback que publica Toyota en diciembre de 2026 usa un motor 1.5 de 107 CV con caja CVT; para ARBA es un automóvil y tributa por la escala progresiva del inciso A.",
       "price_reference": {
-        "from": 36850000,
-        "to": 49890000,
-        "entry_version": "XS 1.5 CVT",
-        "price_date": "2026-09-01",
+        "from": 36315000,
+        "to": 43255000,
+        "entry_version": "Hatchback XS 1.5 CVT",
+        "price_date": "2026-12-04",
         "type": "precio sugerido de lista"
       },
       "technical_specs": {
-        "engine": "1.5 nafta o híbrido",
+        "engine": "2NR-FE 1.5 naftero",
         "displacement_cc": 1496,
-        "power_cv": "107-116",
-        "torque_nm": "140-141",
-        "fuel": "Nafta o híbrido",
-        "transmission": "CVT",
+        "power_cv": 107,
+        "torque_nm": 140,
+        "fuel": "Nafta",
+        "transmission": "CVT con 7 marchas simuladas",
         "traction": "Delantera",
-        "length_mm": 3940,
-        "trunk_l": 286,
+        "length_mm": 4145,
+        "trunk_l": 310,
         "cargo_capacity_kg": null,
         "airbags": 7
       },
@@ -443,26 +445,26 @@
       "origin": "Argentina",
       "seo_title": "Patente Peugeot 2008 2026: precio y cálculo ARBA",
       "meta_description": "Conocé precio y ficha técnica del Peugeot 2008 y calculá una estimación de patente ARBA.",
-      "short_description": "El Peugeot 2008 es el SUV compacto fabricado en El Palomar que acompaña el volumen del 208. Ofrece estilo distintivo, motor turbo y una posición de manejo elevada.",
+      "short_description": "El Peugeot 2008 es el SUV compacto de la marca fabricado en El Palomar. Toda la lista de diciembre 2026 usa el motor turbo T200 de 120 CV con caja CVT. Para ARBA es un automóvil o rural: tributa por la escala progresiva del inciso A.",
       "price_reference": {
-        "from": 42980000,
-        "to": 53980000,
-        "entry_version": "Active 1.0 T200",
-        "price_date": "2026-09-02",
+        "from": 55230000,
+        "to": 62610000,
+        "entry_version": "Like T200 (AM27)",
+        "price_date": "2026-12-01",
         "type": "precio sugerido de lista"
       },
       "technical_specs": {
-        "engine": "1.0 turbo T200",
-        "displacement_cc": 999,
+        "engine": "1.0 Turbo 200 (T200)",
+        "displacement_cc": null,
         "power_cv": 120,
         "torque_nm": 200,
         "fuel": "Nafta",
-        "transmission": "Automática CVT",
+        "transmission": "CVT de 7 marchas",
         "traction": "Delantera",
-        "length_mm": 4300,
-        "trunk_l": 405,
+        "length_mm": 4309,
+        "trunk_l": 419,
         "cargo_capacity_kg": null,
-        "airbags": 6
+        "airbags": "Hasta 6 (según versión)"
       },
       "sales": {
         "rank_2025": 11,
@@ -481,21 +483,21 @@
       "origin": "Brasil",
       "seo_title": "Patente Toyota Corolla Cross 2026: precio y cálculo ARBA",
       "meta_description": "Consultá precios del Toyota Corolla Cross, su ficha técnica y una estimación de patente ARBA en PBA.",
-      "short_description": "El Toyota Corolla Cross combina la base del Corolla con carrocería SUV. Es una de las opciones híbridas más demandadas del segmento y mantiene alto volumen de patentamientos.",
+      "short_description": "El Corolla Cross combina versiones nafteras 2.0 de 171 CV, una GR-Sport y versiones híbridas 1.8 de 122 CV combinados. Fue el 8.° más patentado de 2025. Para ARBA es un automóvil o rural, así que tributa por la escala progresiva del inciso A.",
       "price_reference": {
-        "from": 48990000,
-        "to": 62990000,
-        "entry_version": "XEi 2.0 CVT",
-        "price_date": "2026-09-01",
+        "from": 51918000,
+        "to": 64083000,
+        "entry_version": "XLI 2.0 CVT",
+        "price_date": "2026-12-04",
         "type": "precio sugerido de lista"
       },
       "technical_specs": {
-        "engine": "2.0 nafta o híbrido",
-        "displacement_cc": 1987,
-        "power_cv": "170-196",
-        "torque_nm": "190-202",
-        "fuel": "Nafta o híbrido",
-        "transmission": "CVT",
+        "engine": "2.0 naftero / 1.8 naftero + motor eléctrico (híbrido autorrecargable)",
+        "displacement_cc": "1798-1987",
+        "power_cv": "122-171",
+        "torque_nm": "142-203",
+        "fuel": "Nafta o Híbrido (nafta + eléctrico)",
+        "transmission": "CVT con modo secuencial de 10 marchas o e-CVT",
         "traction": "Delantera",
         "length_mm": 4460,
         "trunk_l": 440,
@@ -519,26 +521,26 @@
       "origin": "Brasil",
       "seo_title": "Patente Toyota Yaris Cross 2026: precio y cálculo ARBA",
       "meta_description": "Mirá el precio del Toyota Yaris Cross y estimá su patente ARBA en la Provincia de Buenos Aires.",
-      "short_description": "El Toyota Yaris Cross es el SUV compacto basado en el Yaris. Creció con fuerza en 2026 entre quienes buscan altura de manejo y la red de postventa Toyota.",
+      "short_description": "El Yaris Cross es el SUV compacto de Toyota, con versiones nafteras 1.5 y versiones híbridas autorrecargables. En el acumulado enero-noviembre 2026 fue el 10.° modelo más patentado. Para ARBA es un automóvil o rural: tributa por el inciso A, sin diferencias por ser híbrido.",
       "price_reference": {
-        "from": 41990000,
-        "to": 54990000,
-        "entry_version": "XLS 1.5 CVT",
-        "price_date": "2026-09-01",
+        "from": 41962000,
+        "to": 54528000,
+        "entry_version": "XLI 1.5 CVT",
+        "price_date": "2026-12-04",
         "type": "precio sugerido de lista"
       },
       "technical_specs": {
-        "engine": "1.5 nafta o híbrido",
+        "engine": "1.5 naftero / 1.5 naftero + motor eléctrico (híbrido autorrecargable)",
         "displacement_cc": 1496,
-        "power_cv": "107-116",
-        "torque_nm": "140-141",
-        "fuel": "Nafta o híbrido",
-        "transmission": "CVT",
+        "power_cv": "106-111",
+        "torque_nm": "121-138",
+        "fuel": "Nafta o Híbrido (nafta + eléctrico)",
+        "transmission": "CVT con 7 marchas simuladas o e-CVT",
         "traction": "Delantera",
         "length_mm": 4310,
-        "trunk_l": 390,
+        "trunk_l": 400,
         "cargo_capacity_kg": null,
-        "airbags": 7
+        "airbags": 6
       },
       "sales": {
         "rank_2025": null,
@@ -557,26 +559,26 @@
       "origin": "Brasil",
       "seo_title": "Patente Volkswagen Polo 2026: precio y cálculo ARBA",
       "meta_description": "Conocé precio y ficha técnica del Volkswagen Polo y obtené una estimación de patente ARBA.",
-      "short_description": "El Volkswagen Polo se mantiene entre los hatchbacks más patentados. Ofrece motorizaciones MSI y TSI, con una imagen de producto sólida en el segmento B.",
+      "short_description": "El Polo fue el 7.° auto más patentado de 2025. La gama MY27 va de las versiones Robust y Track con motor 1.6 MSI manual a Comfortline y Highline con 1.0 TSI automático. Para ARBA es un automóvil: tributa por la escala progresiva del inciso A.",
       "price_reference": {
-        "from": 35590000,
-        "to": 46590000,
-        "entry_version": "1.6 MSI Trendline MT",
-        "price_date": "2026-08-07",
-        "type": "precio sugerido de lista"
+        "from": null,
+        "to": null,
+        "entry_version": "a verificar",
+        "price_date": "a verificar",
+        "type": "precio sugerido de lista (a verificar: sin lista oficial fechada)"
       },
       "technical_specs": {
-        "engine": "1.6 MSI o 1.0 TSI",
+        "engine": "1.6 MSI / 1.0 170 TSI",
         "displacement_cc": "999-1598",
-        "power_cv": "101-116",
-        "torque_nm": "155-200",
+        "power_cv": "101-110",
+        "torque_nm": "155-170",
         "fuel": "Nafta",
-        "transmission": "Manual de 5 o automática de 6 marchas",
+        "transmission": "Manual de 5 velocidades o Tiptronic de 6 velocidades",
         "traction": "Delantera",
-        "length_mm": 4053,
-        "trunk_l": 300,
+        "length_mm": 4079,
+        "trunk_l": null,
         "cargo_capacity_kg": null,
-        "airbags": 6
+        "airbags": 4
       },
       "sales": {
         "rank_2025": 7,
@@ -595,24 +597,24 @@
       "origin": "Argentina",
       "seo_title": "Patente Volkswagen Taos 2026: precio y cálculo ARBA",
       "meta_description": "Consultá precios de Volkswagen Taos, ficha técnica y estimación de patente ARBA en Buenos Aires.",
-      "short_description": "La Volkswagen Taos se produce en General Pacheco y cierra el top de SUV medianos más patentados. Combina motor turbo, caja DSG y un paquete tecnológico completo.",
+      "short_description": "El Taos se fabrica en Pacheco y en su versión MY26 usa un 1.4 TSI de 150 CV con caja Tiptronic de 8 marchas. Fue el 10.° más patentado de 2025. Para ARBA es un automóvil o rural, así que tributa por la escala progresiva del inciso A.",
       "price_reference": {
-        "from": 52990000,
-        "to": 64990000,
-        "entry_version": "Comfortline 250 TSI",
-        "price_date": "2026-08-07",
-        "type": "precio sugerido de lista"
+        "from": null,
+        "to": null,
+        "entry_version": "a verificar",
+        "price_date": "a verificar",
+        "type": "precio sugerido de lista (a verificar: sin lista oficial fechada)"
       },
       "technical_specs": {
-        "engine": "1.4 TSI turbo",
+        "engine": "1.4 250 TSI",
         "displacement_cc": 1395,
         "power_cv": 150,
         "torque_nm": 250,
         "fuel": "Nafta",
-        "transmission": "Automática DSG de 6 marchas",
+        "transmission": "Tiptronic de 8 velocidades",
         "traction": "Delantera",
-        "length_mm": 4466,
-        "trunk_l": 498,
+        "length_mm": 4467,
+        "trunk_l": null,
         "cargo_capacity_kg": null,
         "airbags": 6
       },
@@ -623,6 +625,196 @@
         "registrations_2026_ytd": 7937
       },
       "cta": "Calcular patente ARBA de Volkswagen Taos"
+    },
+    {
+      "id": "renault-kwid",
+      "brand": "Renault",
+      "model": "Kwid",
+      "slug": "renault-kwid-patente-arba",
+      "body_type": "Hatchback chico",
+      "origin": "Brasil",
+      "seo_title": "Patente Renault Kwid 2026 en ARBA: precio, ficha y cálculo",
+      "meta_description": "Nuevo Renault Kwid (diciembre 2026): versiones, precio de lista oficial, ficha técnica, consumo y cómo se calcula su patente en ARBA.",
+      "short_description": "El Kwid es el 0 km más accesible de Renault y se renovó en diciembre de 2026. Usa un motor 1.0 SCe de 66 CV con caja manual de 5 marchas y fue el 14.° más patentado de 2025. Para ARBA es un automóvil y tributa por la escala progresiva del inciso A.",
+      "price_reference": {
+        "from": 26950000,
+        "to": null,
+        "entry_version": "Techno 1.0 SCe",
+        "price_date": "2026-12-04",
+        "type": "precio sugerido de lista"
+      },
+      "technical_specs": {
+        "engine": "1.0 SCe 12v (3 cilindros)",
+        "displacement_cc": null,
+        "power_cv": 66,
+        "torque_nm": 94,
+        "fuel": "Nafta",
+        "transmission": "Manual de 5 velocidades",
+        "traction": "Delantera",
+        "length_mm": 3720,
+        "trunk_l": 290,
+        "cargo_capacity_kg": null,
+        "airbags": 4
+      },
+      "sales": {
+        "rank_2025": 14,
+        "registrations_2025": 12276,
+        "rank_2026_ytd": 15,
+        "registrations_2026_ytd": 8914
+      },
+      "cta": "Calcular patente ARBA de Renault Kwid"
+    },
+    {
+      "id": "renault-kardian",
+      "brand": "Renault",
+      "model": "Kardian",
+      "slug": "renault-kardian-patente-arba",
+      "body_type": "SUV compacto",
+      "origin": "Brasil",
+      "seo_title": "Patente Renault Kardian 2026 en ARBA: precio, versiones y ficha",
+      "meta_description": "Renault Kardian: versiones Evolution e Iconic, motores 1.6 y 1.0 turbo, precios oficiales y cómo se calcula su patente en ARBA.",
+      "short_description": "El Kardian es el SUV compacto de Renault fabricado en Brasil. Ofrece un 1.6 de 115 CV con caja manual y un 1.0 turbo de 120 CV con caja de doble embrague EDC. Fue el 15.° más patentado de 2025. Para ARBA es un automóvil o rural y tributa por el inciso A.",
+      "price_reference": {
+        "from": 42140000,
+        "to": 50660000,
+        "entry_version": "Evolution 156 MT",
+        "price_date": "2026-11-01 y 2026-12-04",
+        "type": "precio sugerido de lista"
+      },
+      "technical_specs": {
+        "engine": "1.6 SCe 16v / 1.0 TCe 12v turbo",
+        "displacement_cc": null,
+        "power_cv": "115-120",
+        "torque_nm": "156-200",
+        "fuel": "Nafta",
+        "transmission": "Manual de 5 velocidades o Automática de doble embrague EDC de 6 velocidades",
+        "traction": "Delantera",
+        "length_mm": 4120,
+        "trunk_l": 410,
+        "cargo_capacity_kg": null,
+        "airbags": 6
+      },
+      "sales": {
+        "rank_2025": 15,
+        "registrations_2025": 11343,
+        "rank_2026_ytd": 17,
+        "registrations_2026_ytd": 7332
+      },
+      "cta": "Calcular patente ARBA de Renault Kardian"
+    },
+    {
+      "id": "jeep-compass",
+      "brand": "Jeep",
+      "model": "Compass",
+      "slug": "jeep-compass-patente-arba",
+      "body_type": "SUV mediano",
+      "origin": "Brasil",
+      "seo_title": "Patente Jeep Compass 2026 en ARBA: precio, versiones y cálculo",
+      "meta_description": "Jeep Compass: versiones Sport, Limited Plus, Serie-S y Blackhawk, precios de diciembre 2026, ficha técnica y cómo se calcula su patente en ARBA.",
+      "short_description": "El Jeep Compass es un SUV mediano fabricado en Brasil, con versiones T270 1.3 turbo de 175 CV y una Blackhawk 2.0 de 272 CV con tracción 4x4. Fue el 18.° más patentado de 2025. Aunque sea un Jeep, para ARBA es un vehículo de pasajeros y tributa por el inciso A.",
+      "price_reference": {
+        "from": 72500000,
+        "to": 88480000,
+        "entry_version": "Sport T270 AT6 4x2",
+        "price_date": "2026-12-01",
+        "type": "precio sugerido de lista"
+      },
+      "technical_specs": {
+        "engine": "1.3 T270 turbo / 2.0 turbo",
+        "displacement_cc": "1332-1995",
+        "power_cv": "175-272",
+        "torque_nm": "270-400",
+        "fuel": "Nafta",
+        "transmission": "Automática de 6 velocidades o Automática de 9 velocidades",
+        "traction": "Delantera o 4x4",
+        "length_mm": 4404,
+        "trunk_l": 390,
+        "cargo_capacity_kg": null,
+        "airbags": 7
+      },
+      "sales": {
+        "rank_2025": 18,
+        "registrations_2025": 10686,
+        "rank_2026_ytd": 19,
+        "registrations_2026_ytd": 6497
+      },
+      "cta": "Calcular patente ARBA de Jeep Compass"
+    },
+    {
+      "id": "renault-kangoo",
+      "brand": "Renault",
+      "model": "Kangoo",
+      "slug": "renault-kangoo-patente-arba",
+      "body_type": "Utilitario / furgón liviano",
+      "origin": "Argentina",
+      "seo_title": "Patente Renault Kangoo 2026 en ARBA: furgón, Stepway y 1,5%",
+      "meta_description": "Renault Kangoo II Express y Stepway: precios oficiales, ficha técnica y cómo se calcula su patente en ARBA (inciso A o 1,5% para furgones con uso económico).",
+      "short_description": "La Kangoo II se fabrica en Córdoba en dos variantes: Express (furgón de carga) y Stepway (pasajeros). Para ARBA la diferencia importa: el furgón puede acceder a la alícuota del 1,5% del inciso B si se acredita uso económico, mientras que la versión de pasajeros tributa por la escala de los autos.",
+      "price_reference": {
+        "from": 47990000,
+        "to": 50940000,
+        "entry_version": "Stepway 1.6 SCe (pasajeros)",
+        "price_date": "2026-12-04",
+        "type": "precio sugerido de lista"
+      },
+      "technical_specs": {
+        "engine": "1.6 SCe",
+        "displacement_cc": null,
+        "power_cv": 114,
+        "torque_nm": 156,
+        "fuel": "Nafta",
+        "transmission": "Manual",
+        "traction": "Delantera",
+        "length_mm": 4409,
+        "trunk_l": null,
+        "cargo_capacity_kg": "750",
+        "airbags": null
+      },
+      "sales": {
+        "rank_2025": 16,
+        "registrations_2025": 11122,
+        "rank_2026_ytd": 18,
+        "registrations_2026_ytd": 6658
+      },
+      "cta": "Calcular patente ARBA de Renault Kangoo"
+    },
+    {
+      "id": "baic-bj30",
+      "brand": "BAIC",
+      "model": "BJ30",
+      "slug": "baic-bj30-patente-arba",
+      "body_type": "SUV mediano híbrido",
+      "origin": "China",
+      "seo_title": "Patente BAIC BJ30 2026 en ARBA: versiones híbridas y cálculo",
+      "meta_description": "BAIC BJ30 híbrido 4x2 y 4x4: ficha técnica oficial, equipamiento, consumo declarado y cómo se calcula su patente en ARBA.",
+      "short_description": "El BAIC BJ30 es un SUV híbrido de origen chino con estética todoterreno. Tiene una versión 4x2 de 330 HP combinados y una 4x4 con dos motores eléctricos y 404 HP. Es el 20.° modelo más patentado del acumulado enero-noviembre 2026. Para ARBA tributa por el inciso A, sin beneficio por ser híbrido.",
+      "price_reference": {
+        "from": null,
+        "to": null,
+        "entry_version": "a verificar",
+        "price_date": "a verificar",
+        "type": "precio sugerido de lista (a verificar: sin lista oficial fechada)"
+      },
+      "technical_specs": {
+        "engine": "1.5 turbo naftero híbrido, con uno (4x2) o dos (4x4) motores eléctricos: 330 a 404 HP y 550 a 685 Nm combinados (datos en HP de BAIC)",
+        "displacement_cc": 1498,
+        "power_cv": null,
+        "torque_nm": null,
+        "fuel": "Híbrido (nafta + eléctrico)",
+        "transmission": "Híbrida DHT de 2 velocidades",
+        "traction": "Delantera o Integral (AWD)",
+        "length_mm": 4730,
+        "trunk_l": null,
+        "cargo_capacity_kg": null,
+        "airbags": 6
+      },
+      "sales": {
+        "rank_2025": null,
+        "registrations_2025": 2246,
+        "rank_2026_ytd": 20,
+        "registrations_2026_ytd": 6158
+      },
+      "cta": "Calcular patente ARBA de BAIC BJ30"
     }
   ],
   "sources": [
@@ -654,27 +846,37 @@
     {
       "name": "Toyota Argentina",
       "url": "https://www.toyota.com.ar",
-      "used_for": "precios de lista Hilux, Yaris, Corolla Cross, Yaris Cross"
-    },
-    {
-      "name": "Fiat Argentina",
-      "url": "https://www.fiat.com.ar",
-      "used_for": "precios de lista Cronos"
+      "used_for": "precios de lista (diciembre 2026) y fichas técnicas de Hilux, Yaris, Yaris Cross y Corolla Cross"
     },
     {
       "name": "Ford Argentina",
-      "url": "https://www.ford.com.ar",
-      "used_for": "precios de lista Ranger y Territory"
+      "url": "https://www.ford.com.ar/cotizacion/ranger/",
+      "used_for": "precios de Ranger y Territory (cotización, legales 01/12/2026 al 31/12/2026)"
     },
     {
-      "name": "Stellantis / Peugeot Argentina",
-      "url": "https://www.peugeot.com.ar",
-      "used_for": "precios de lista 208 y 2008"
+      "name": "Fiat, Peugeot y Jeep (Stellantis) - listas de precios diciembre 2026",
+      "url": "https://www.media.stellantis.com/uploads/ar/attachment/12diciembre2026fiatlistadepreciosexterna-6b0f36ea7f3f2.pdf",
+      "used_for": "precios de Cronos, 208, 2008 y Compass (listas oficiales con vigencia desde el 01/12/2026)"
     },
     {
       "name": "Volkswagen Argentina",
       "url": "https://www.volkswagen.com.ar",
-      "used_for": "precios de lista Amarok, Tera, Polo y Taos"
+      "used_for": "fichas técnicas de Amarok, Tera, Polo y Taos (sin lista de precios oficial fechada)"
+    },
+    {
+      "name": "Chevrolet Argentina",
+      "url": "https://www.chevrolet.com.ar",
+      "used_for": "precios 'desde' y fichas técnicas MY27 de Onix y Tracker"
+    },
+    {
+      "name": "Renault Argentina",
+      "url": "https://www.renault.com.ar/legales-oportunidades.html",
+      "used_for": "precios y fichas de Kwid, Kardian y Kangoo"
+    },
+    {
+      "name": "BAIC Argentina (concesionario oficial Grupo Autossan)",
+      "url": "https://baic.grupoautossan.com.ar/modelos/bj30-4x2/",
+      "used_for": "ficha técnica del BJ30"
     }
   ]
 }
