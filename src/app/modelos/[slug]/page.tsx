@@ -30,6 +30,7 @@ import { carJsonLd, productJsonLd } from "@/lib/vehicle-schema";
 import { RESERVED_IMAGE } from "@/lib/vehicles-v2";
 import {
   currentSalesPeriod,
+  getFichaRelated,
   getSortedVehiclesV2,
   getVehicleV2,
   publishableImage,
@@ -88,10 +89,7 @@ export default async function ModeloPage({
   const latest = currentSalesPeriod(vehicle);
   const visibleFaqs = vehicle.faq;
 
-  const related = vehicle.related_models.flatMap((item) => {
-    const match = getVehicleV2(item.slug);
-    return match ? [{ vehicle: match, reason: item.reason }] : [];
-  });
+  const related = getFichaRelated(vehicle);
 
   return (
     <article className="mx-auto max-w-5xl px-4 py-10 md:py-14">
@@ -201,7 +199,9 @@ export default async function ModeloPage({
             {related.map((item) => (
               <li key={item.vehicle.slug}>
                 <VehicleCard vehicle={item.vehicle} variant="compact" />
-                <p className="mt-2 text-xs leading-relaxed text-muted">{item.reason}</p>
+                {item.reason ? (
+                  <p className="mt-2 text-xs leading-relaxed text-muted">{item.reason}</p>
+                ) : null}
               </li>
             ))}
           </ul>

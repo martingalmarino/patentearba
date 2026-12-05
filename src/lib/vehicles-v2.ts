@@ -7,6 +7,12 @@
  * Un precio de lista en USD no se convierte a pesos.
  */
 import vehiclesV2Data from "@/data/vehicles-v2.json";
+import {
+  RELATED_BLOCK_SIZE,
+  listPriceSourceNotes,
+  resolveFichaRelated,
+  type ListPriceSourceNote,
+} from "@/lib/ficha-blocks";
 
 /** schema_version del archivo de vehículos */
 export const VEHICLE_SCHEMA_VERSION = "2.0.0";
@@ -468,6 +474,36 @@ export function hasVerifiedTaxAmount(vehicle: VehicleV2): boolean {
       verifiedAmount(item.installment_amount) != null,
   );
   return fiscal || tax;
+}
+
+export type { ListPriceSourceNote };
+export { RELATED_BLOCK_SIZE };
+
+/** Nota corta junto al precio. Vacía si no hay un monto verificado con fuente. */
+export function getListPriceSourceNotes(vehicle: VehicleV2): ListPriceSourceNote[] {
+  return listPriceSourceNotes(vehicle.versions, (sourceId) => {
+    const source = getV2Source(vehicle, sourceId);
+    if (!source) return undefined;
+    return { id: source.id, name: source.name, url: source.url };
+  });
+}
+
+export type FichaRelated = {
+  vehicle: VehicleV2;
+  reason: string | null;
+};
+
+/**
+ * related_models resueltos contra las fichas publicadas.
+ * Si quedan menos de RELATED_BLOCK_SIZE, completa con vecinos por puesto.
+ */
+export function getFichaRelated(vehicle: VehicleV2): FichaRelated[] {
+  return resolveFichaRelated(
+    vehicle.slug,
+    vehicle.related_models,
+    getSortedVehiclesV2(),
+    RELATED_BLOCK_SIZE,
+  ).map(({ item, reason }) => ({ vehicle: item, reason }));
 }
 
 /** Foto publicable. Sin URL (Yaris Cross) o sin licencia clara: no hay imagen. */
