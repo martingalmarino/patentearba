@@ -149,3 +149,57 @@ body {
 .cta:hover svg {
   transform: translateX(3px);
 }
+
+/* Filtro del listado: radios nativos, sin JS. Un tipo nuevo aparece solo con datos. */
+.tipo-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.tipo-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.tipo-input:focus-visible + .tipo-label {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.modelos-browser:has(#tipo-todos:checked) label[for="tipo-todos"],
+.modelos-browser:has(#tipo-suv:checked) label[for="tipo-suv"],
+.modelos-browser:has(#tipo-pickup:checked) label[for="tipo-pickup"],
+.modelos-browser:has(#tipo-hatchback:checked) label[for="tipo-hatchback"],
+.modelos-browser:has(#tipo-sedan:checked) label[for="tipo-sedan"],
+.modelos-browser:has(#tipo-utilitario:checked) label[for="tipo-utilitario"],
+.modelos-browser:has(#tipo-otro:checked) label[for="tipo-otro"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.modelos-browser:has(#tipo-suv:checked) [data-tipo]:not([data-tipo="suv"]),
+.modelos-browser:has(#tipo-pickup:checked) [data-tipo]:not([data-tipo="pickup"]),
+.modelos-browser:has(#tipo-hatchback:checked) [data-tipo]:not([data-tipo="hatchback"]),
+.modelos-browser:has(#tipo-sedan:checked) [data-tipo]:not([data-tipo="sedan"]),
+.modelos-browser:has(#tipo-utilitario:checked) [data-tipo]:not([data-tipo="utilitario"]),
+.modelos-browser:has(#tipo-otro:checked) [data-tipo]:not([data-tipo="otro"]) {
+  display: none;
+}

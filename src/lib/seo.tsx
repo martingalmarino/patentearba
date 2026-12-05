@@ -27,6 +27,8 @@ type PageSeoInput = {
   modifiedTime?: string;
   keywords?: string[];
   noIndex?: boolean;
+  /** Imagen para redes (Open Graph / Twitter). Ruta pública o URL absoluta. */
+  image?: { src: string; width: number; height: number; alt: string };
 };
 
 export function buildPageMetadata({
@@ -39,8 +41,14 @@ export function buildPageMetadata({
   modifiedTime,
   keywords,
   noIndex = false,
+  image,
 }: PageSeoInput): Metadata {
   const url = `${SITE_URL}${path}`;
+  const imageUrl = image
+    ? image.src.startsWith("http")
+      ? image.src
+      : `${SITE_URL}${image.src}`
+    : undefined;
   const ogTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
 
   return {
@@ -60,6 +68,18 @@ export function buildPageMetadata({
       siteName: SITE_NAME,
       locale: "es_AR",
       type,
+      ...(image && imageUrl
+        ? {
+            images: [
+              {
+                url: imageUrl,
+                width: image.width,
+                height: image.height,
+                alt: image.alt,
+              },
+            ],
+          }
+        : {}),
       ...(type === "article"
         ? {
             publishedTime,
@@ -69,9 +89,10 @@ export function buildPageMetadata({
         : {}),
     },
     twitter: {
-      card: "summary",
+      card: image ? "summary_large_image" : "summary",
       title: ogTitle,
       description,
+      ...(image && imageUrl ? { images: [imageUrl] } : {}),
     },
     robots: noIndex
       ? { index: false, follow: false }
