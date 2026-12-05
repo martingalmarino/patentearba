@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AUTHOR_NAME, CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
+import { ARBA_URL, AUTHOR_NAME, CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
 import { JsonLd, breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -73,12 +73,12 @@ export default function AboutPage() {
         representa a la Agencia de Recaudación de la Provincia de Buenos Aires. Para
         trámites, deudas y planes de pago, usá{" "}
         <a
-          href="https://www.arba.gob.ar"
+          href={ARBA_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="text-accent hover:text-accent-hover"
         >
-          arba.gob.ar
+          arba.gov.ar
         </a>
         .
       </p>

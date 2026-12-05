@@ -1,13 +1,13 @@
 import type { MetadataRoute } from "next";
 import { guides } from "@/lib/guides";
 import { SITE_URL } from "@/lib/site";
-import { getAllVehicles } from "@/lib/vehicles";
+import { getSortedVehiclesV2 } from "@/lib/vehicles-v2";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date("2026-09-03");
-  const vehicles = getAllVehicles();
+  const vehicles = getSortedVehiclesV2();
 
   return [
     {
@@ -24,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...vehicles.map((vehicle) => ({
       url: `${SITE_URL}/modelos/${vehicle.slug}/`,
-      lastModified: now,
+      lastModified: new Date(vehicle.updated),
       changeFrequency: "monthly" as const,
       priority: 0.85,
     })),

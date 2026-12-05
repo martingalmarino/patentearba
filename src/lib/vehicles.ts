@@ -2,32 +2,37 @@ import vehiclesData from "@/data/vehicles-top-sales-2025-2026.json";
 import { moneyFormatter, numberFormatter } from "@/lib/calc";
 
 export type VehiclePriceReference = {
-  from: number;
-  to: number;
+  /** null = a verificar (sin lista oficial fechada). */
+  from: number | null;
+  /** null = solo hay precio "desde" o una única versión con precio verificado. */
+  to: number | null;
   entry_version: string;
   price_date: string;
   type: string;
+  /** Por defecto ARS. USD solo si la terminal publica el precio en dólares (no se convierte). */
+  currency?: "ARS" | "USD";
 };
 
+/** null = dato no verificado en fuente oficial (la ficha no lo muestra). */
 export type VehicleTechnicalSpecs = {
-  engine: string;
-  displacement_cc: number | string;
-  power_cv: number | string;
-  torque_nm: number | string;
-  fuel: string;
-  transmission: string;
-  traction: string;
-  length_mm: number | string;
+  engine: string | null;
+  displacement_cc: number | string | null;
+  power_cv: number | string | null;
+  torque_nm: number | string | null;
+  fuel: string | null;
+  transmission: string | null;
+  traction: string | null;
+  length_mm: number | string | null;
   trunk_l: number | null;
   cargo_capacity_kg: string | null;
-  airbags: number | string;
+  airbags: number | string | null;
 };
 
 export type VehicleSales = {
   rank_2025: number | null;
   registrations_2025: number | null;
   rank_2026_ytd: number | null;
-  registrations_2026_through_august: number | null;
+  registrations_2026_ytd: number | null;
 };
 
 export type Vehicle = {
@@ -64,6 +69,12 @@ export type VehiclesDatasetMeta = {
   arba_2026: {
     warning: string;
   };
+  sales_updated_at?: string;
+  sales_2025_label?: string;
+  sales_2026_label?: string;
+  sales_note?: string;
+  prices_updated_at?: string;
+  v2_data_file?: string;
 };
 
 const data = vehiclesData as {
@@ -85,6 +96,32 @@ export function getAllVehicles(): Vehicle[] {
 
 export function getVehicle(slug: string): Vehicle | undefined {
   return data.vehicles.find((vehicle) => vehicle.slug === slug);
+}
+
+export type BodyFilterId = "suv" | "pickup" | "hatchback" | "sedan" | "utilitario" | "otro";
+
+const BODY_FILTER_LABEL: Record<BodyFilterId, string> = {
+  suv: "SUV",
+  pickup: "Pick-up",
+  hatchback: "Hatchback",
+  sedan: "Sedán",
+  utilitario: "Utilitario",
+  otro: "Otros",
+};
+
+/** Grupo de filtro derivado de body_type. Un modelo nuevo no requiere código nuevo. */
+export function bodyFilterId(bodyType: string): BodyFilterId {
+  const value = bodyType.toLowerCase();
+  if (value.includes("pick-up") || value.includes("pickup")) return "pickup";
+  if (value.includes("furg") || value.includes("utilitario")) return "utilitario";
+  if (value.includes("suv") || value.includes("crossover")) return "suv";
+  if (value.includes("hatch")) return "hatchback";
+  if (value.includes("sedán") || value.includes("sedan")) return "sedan";
+  return "otro";
+}
+
+export function bodyFilterLabel(id: BodyFilterId): string {
+  return BODY_FILTER_LABEL[id];
 }
 
 export function getPopularVehicles(limit = 6): Vehicle[] {
@@ -112,15 +149,32 @@ export function isPickup(vehicle: Vehicle): boolean {
   return vehicle.body_type.toLowerCase().includes("pick-up");
 }
 
+export function priceFormatter(currency: "ARS" | "USD" = "ARS"): Intl.NumberFormat {
+  if (currency === "USD") {
+    return new Intl.NumberFormat("es-AR", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 0,
+    });
+  }
+  return moneyFormatter;
+}
+
 export function formatPriceRange(vehicle: Vehicle): string {
-  const { from, to } = vehicle.price_reference;
-  return `${moneyFormatter.format(from)} a ${moneyFormatter.format(to)}`;
+  const { from, to, currency = "ARS" } = vehicle.price_reference;
+  const fmt = priceFormatter(currency);
+  if (from == null) return "A verificar";
+  if (to == null || to === from) return `Desde ${fmt.format(from)}`;
+  return `${fmt.format(from)} a ${fmt.format(to)}`;
 }
 
 export function formatRegistrations(value: number | null): string {
   if (value == null) return "Sin dato";
   return numberFormatter.format(value);
 }
+
+export const sales2026Label =
+  data.dataset.sales_2026_label ?? "acumulado 2026";
 
 export function formatRank(value: number | null): string {
   if (value == null) return "Sin ranking";

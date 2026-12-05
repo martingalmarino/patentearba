@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AUTHOR_NAME, SITE_NAME } from "@/lib/site";
+import { ARBA_URL, AUTHOR_NAME, SITE_NAME } from "@/lib/site";
 import { JsonLd, breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -26,26 +26,28 @@ export default function LegalPage() {
       </p>
       <h2 className="mt-10 heading">Naturaleza de la información</h2>
       <p className="mt-4 leading-relaxed text-ink-soft">
-        Los tramos, alícuotas y el factor de antigüedad se documentan en el propio
-        cálculo para que puedas auditarlos. El factor de antigüedad (5% por año
-        desde 2026, con un mínimo del 30%) es un atajo de esta herramienta cuando
-        no conocés la valuación fiscal. No es el método de valuación de DNRPA ni
-        de ARBA.
+        Los tramos, las alícuotas y el coeficiente de 0,95 sobre la valuación
+        fiscal (Ley 15.558, arts. 33 y 35) se documentan en el propio cálculo para
+        que puedas auditarlos. La herramienta no estima la valuación fiscal por
+        antigüedad: tenés que cargar la que asigna ARBA. No calcula motocicletas
+        ni los modelos-año 1990 a 2015, que cobra el municipio (art. 34).
       </p>
       <p className="mt-4 leading-relaxed text-ink-soft">
-        El ahorro por pago anual que se muestra es ilustrativo. Los beneficios
-        vigentes, las fechas y los porcentajes los define ARBA cada período.
+        Los descuentos que se muestran (15% por pago anual y 10% por cuota en
+        término con buen cumplimiento, no acumulables) surgen de la Resolución
+        39/2026 del Ministerio de Economía de la Provincia. Sus condiciones, fechas
+        y porcentajes pueden cambiar cada período y los aplica ARBA en la boleta.
       </p>
       <h2 className="mt-10 heading">Fuentes</h2>
       <p className="mt-4 leading-relaxed text-ink-soft">
         Para información oficial consultá{" "}
         <a
-          href="https://www.arba.gob.ar"
+          href={ARBA_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="text-accent hover:text-accent-hover"
         >
-          arba.gob.ar
+          arba.gov.ar
         </a>{" "}
         y las valuaciones de{" "}
         <a
