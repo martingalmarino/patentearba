@@ -12,7 +12,7 @@ export const HOME_TITLE =
   "Simulador de Patente ARBA 2026 | Calculadora de Patente PBA";
 
 export const HOME_DESCRIPTION =
-  "Simulá la patente ARBA 2026 con la escala progresiva de la Provincia de Buenos Aires. Calculadora gratuita e independiente de Patente PBA para autos y motos.";
+  "Simulá la patente ARBA 2026 con la escala progresiva de la Provincia de Buenos Aires. Calculadora gratuita e independiente de Patente PBA para autos.";
 
 export const DEFAULT_DESCRIPTION =
   "Calculá una estimación del impuesto automotor en la Provincia de Buenos Aires con la escala 2026. Sitio independiente, no oficial de ARBA.";
