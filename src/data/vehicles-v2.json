@@ -7266,17 +7266,17 @@
         }
       ],
       "image": {
-        "url": null,
-        "page_url": null,
-        "author": null,
-        "license": "a_verificar",
-        "license_url": null,
-        "attribution_html": null,
-        "source_name": null,
-        "alt": "Toyota Yaris Cross (imagen ilustrativa pendiente).",
-        "represents_argentine_market_spec": null,
-        "notes": "Sin imagen por decisión editorial: no se encontró una foto con licencia libre del modelo del mercado argentino. El diseño usa un placeholder.",
-        "verification_status": "a_verificar"
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/2024_Toyota_Yaris_Cross_1.5_G_in_Greenish_Gun_Metal%2C_front_left.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:2024_Toyota_Yaris_Cross_1.5_G_in_Greenish_Gun_Metal,_front_left.jpg",
+        "author": "Ethan Llamas",
+        "license": "cc-by-sa-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution_html": "Foto: Ethan Llamas, Toyota Yaris Cross 1.5 G 2024 en Filipinas, Wikimedia Commons, CC BY-SA 4.0.",
+        "source_name": "Wikimedia Commons",
+        "alt": "Toyota Yaris Cross 1.5 G, vista delantera tres cuartos.",
+        "represents_argentine_market_spec": false,
+        "notes": "Es el Yaris Cross AC200, la misma generación y el mismo diseño de carrocería que se fabrica en Sorocaba (Brasil) y se vende en Argentina. La foto es de una unidad 1.5 G tomada en Filipinas: no es una unidad argentina y puede diferir en llantas o detalles. No encontramos una foto con licencia libre tomada en Argentina o Brasil. Imagen CC BY-SA: las modificaciones deben mantener la misma licencia.",
+        "verification_status": "verified"
       },
       "related_models": [
         {
