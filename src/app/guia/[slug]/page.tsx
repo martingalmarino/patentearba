@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { GuideBody } from "@/components/GuideBody";
 import { LinkedText } from "@/components/LinkedText";
 import { RelatedGuides } from "@/components/RelatedGuides";
+import { collectGuideFaqs, formatGuideUpdated } from "@/lib/guide-types";
 import { getGuide, guides } from "@/lib/guides";
 import { AUTHOR_NAME, SITE_NAME, SITE_URL } from "@/lib/site";
 import {
   JsonLd,
   breadcrumbJsonLd,
   buildPageMetadata,
+  faqPageJsonLd,
 } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -51,6 +54,7 @@ export default async function GuidePage({
   if (!guide) notFound();
   const usedLinks = new Set<string>();
   const pageUrl = `${SITE_URL}/guia/${guide.slug}/`;
+  const faqs = collectGuideFaqs(guide.sections);
 
   const articleLd = {
     "@context": "https://schema.org",
@@ -86,26 +90,26 @@ export default async function GuidePage({
           { name: guide.title, path: `/guia/${guide.slug}/` },
         ])}
       />
+      {faqs.length > 0 ? <JsonLd data={faqPageJsonLd(faqs)} /> : null}
       <p className="text-sm text-muted">
         <Link href="/guia/" className="text-accent hover:text-accent-hover">
           Guías
         </Link>
       </p>
       <h1 className="title title-page mt-3">{guide.title}</h1>
+      <p className="mt-3 text-sm text-muted">
+        Actualizado el{" "}
+        <time dateTime={guide.updated}>{formatGuideUpdated(guide.updated)}</time>
+      </p>
       <p className="mt-5 text-lg leading-relaxed text-muted">
         <LinkedText text={guide.intro} currentSlug={guide.slug} used={usedLinks} />
       </p>
 
-      {guide.sections.map((section) => (
-        <section key={section.heading} className="mt-10">
-          <h2 className="heading">{section.heading}</h2>
-          {section.paragraphs.map((paragraph) => (
-            <p key={paragraph.slice(0, 40)} className="mt-4 leading-relaxed text-ink-soft">
-              <LinkedText text={paragraph} currentSlug={guide.slug} used={usedLinks} />
-            </p>
-          ))}
-        </section>
-      ))}
+      <GuideBody
+        sections={guide.sections}
+        currentSlug={guide.slug}
+        used={usedLinks}
+      />
 
       <section className="mt-10">
         <h2 className="heading">Fuentes</h2>

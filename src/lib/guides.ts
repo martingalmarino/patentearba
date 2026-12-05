@@ -1,13 +1,6 @@
-export type Guide = {
-  slug: string;
-  title: string;
-  seoTitle: string;
-  description: string;
-  updated: string;
-  intro: string;
-  sections: { heading: string; paragraphs: string[] }[];
-  sources: { label: string; href: string }[];
-};
+import type { Guide } from "./guide-types";
+
+export type { Guide };
 
 export const guides: Guide[] = [
   {
@@ -29,18 +22,79 @@ export const guides: Guide[] = [
       },
       {
         heading: "Cómo leer un tramo",
-        paragraphs: [
-          "Cada tramo tiene un piso, una base fija y una alícuota. Si tu valuación cae en el primer tramo, se aplica el 1% sobre el valor total. En los tramos siguientes se suma una base y un porcentaje solo sobre lo que supera el piso.",
-          "Ejemplo: una valuación de $20.000.000 cae en el tramo que va de $18.700.001 a $26.100.000. La base es $233.000 y se suma el 3% de $1.300.000 (el excedente sobre $18.700.000). El impuesto estimado queda en $272.000.",
-          "Por eso dos autos con valuaciones parecidas pueden pagar montos distintos si cruzan el límite de un tramo. Conviene mirar el tramo, no solo el porcentaje más alto de la tabla.",
-          "La tabla completa está en la calculadora. Los montos de piso ($14.100.000, $18.700.000, $26.100.000 y $53.900.000) y las bases ($141.000, $233.000, $455.000 y $1.567.000) son los que usa esta herramienta para 2026. Si ARBA publica una escala nueva, hay que actualizar esos números. El porcentaje de cada tramo (1%, 2%, 3%, 4% y 4,5%) se aplica solo sobre el excedente, salvo el primer tramo, que se aplica sobre el valor entero.",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "Cada tramo tiene un piso, una base fija y una alícuota. Si tu valuación cae en el primer tramo, se aplica el 1% sobre el valor total. En los tramos siguientes se suma una base y un porcentaje solo sobre lo que supera el piso.",
+          },
+          {
+            type: "heading",
+            text: "Ejemplo",
+          },
+          {
+            type: "list",
+            ordered: true,
+            items: [
+              "Una valuación de $20.000.000 cae en el tramo que va de $18.700.001 a $26.100.000.",
+              "La base es $233.000.",
+              "Se suma el 3% de $1.300.000 (el excedente sobre $18.700.000).",
+              "El impuesto estimado queda en $272.000.",
+            ],
+          },
+          {
+            type: "paragraph",
+            text: "La tabla completa está en la calculadora. Los montos de piso ($14.100.000, $18.700.000, $26.100.000 y $53.900.000) y las bases ($141.000, $233.000, $455.000 y $1.567.000) son los que usa esta herramienta para 2026.",
+          },
+          {
+            type: "table",
+            caption:
+              "Pisos, bases y porcentajes sobre el excedente que usa esta herramienta para 2026",
+            headers: ["Piso", "Base", "Porcentaje"],
+            rows: [
+              ["$14.100.000", "$141.000", "2% sobre el excedente"],
+              ["$18.700.000", "$233.000", "3% sobre el excedente"],
+              ["$26.100.000", "$455.000", "4% sobre el excedente"],
+              ["$53.900.000", "$1.567.000", "4,5% sobre el excedente"],
+            ],
+          },
+          {
+            type: "note",
+            text: "Si ARBA publica una escala nueva, hay que actualizar esos números. El porcentaje de cada tramo (1%, 2%, 3%, 4% y 4,5%) se aplica solo sobre el excedente, salvo el primer tramo, que se aplica sobre el valor entero.",
+          },
         ],
       },
       {
         heading: "Cuotas y pago anual",
         paragraphs: [
-          "ARBA suele permitir pagar el año completo o dividirlo en cuotas. En esta herramienta mostramos 10 cuotas iguales y un ahorro ilustrativo del 10% si se paga el año adelantado. Ese porcentaje no está garantizado: depende del calendario y de los beneficios que ARBA publique cada año.",
+          "ARBA suele permitir pagar el año completo o dividirlo en cuotas.",
           "Si necesitás el desglose, usá el detalle del cálculo en la calculadora. Ahí aparece la base, la alícuota, el excedente y el impuesto anual estimado.",
+        ],
+        blocks: [
+          {
+            type: "heading",
+            text: "Preguntas frecuentes",
+          },
+          {
+            type: "faq",
+            items: [
+              {
+                question:
+                  "¿Por qué dos autos con valuaciones parecidas pueden pagar montos distintos?",
+                answer:
+                  "Dos autos con valuaciones parecidas pueden pagar montos distintos si cruzan el límite de un tramo. Conviene mirar el tramo, no solo el porcentaje más alto de la tabla.",
+              },
+              {
+                question: "¿Cuántas cuotas muestra esta herramienta?",
+                answer:
+                  "En esta herramienta mostramos 10 cuotas iguales y un ahorro ilustrativo del 10% si se paga el año adelantado.",
+              },
+              {
+                question: "¿Ese 10% de ahorro está garantizado?",
+                answer:
+                  "Ese porcentaje no está garantizado: depende del calendario y de los beneficios que ARBA publique cada año.",
+              },
+            ],
+          },
         ],
       },
     ],
