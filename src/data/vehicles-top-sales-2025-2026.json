@@ -806,7 +806,7 @@
       "origin": "China",
       "seo_title": "Patente BAIC BJ30 2026 en ARBA: versiones híbridas y cálculo",
       "meta_description": "BAIC BJ30 híbrido 4x2 y 4x4: ficha técnica oficial, equipamiento, consumo declarado y cómo se calcula su patente en ARBA.",
-      "short_description": "El BAIC BJ30 es un SUV híbrido de origen chino con estética todoterreno. Tiene una versión 4x2 de 330 HP combinados y una 4x4 con dos motores eléctricos y 404 HP. Es el 20.° modelo más patentado del acumulado enero-noviembre 2026. Para ARBA tributa por el inciso A, sin beneficio por ser híbrido.",
+      "short_description": "El BAIC BJ30 es un SUV híbrido de origen chino con estética todoterreno. Tiene una versión 4x2 de 330 HP combinados y una 4x4 con dos motores eléctricos y 404 HP. Es el 20.° modelo más patentado del acumulado enero-noviembre 2026. Para ARBA tributa por el inciso A, sin bonificación reglamentada para 2026 (ARBA, trámite 344).",
       "price_reference": {
         "from": null,
         "to": null,
@@ -1043,10 +1043,10 @@
       "short_description": "La Chevrolet S10 es una pick-up mediana de origen brasileño con un único motor: el 2.8 turbodiésel de 207 CV, con caja manual de 6 o automática de 8 marchas. Se patentaron 5.549 unidades de enero a noviembre de 2026 (24.° puesto). Como pick-up, para ARBA tributa por la escala de los autos salvo que se acredite su uso económico.",
       "price_reference": {
         "from": 46023900,
-        "to": 73255900,
+        "to": 77380900,
         "entry_version": "Cabina Simple WT MT",
         "price_date": "2026-12-04",
-        "type": "precio sugerido «Desde» por versión publicado por Chevrolet (la Z71 y la High Country quedan a verificar por valores contradictorios en la web)",
+        "type": "precio sugerido «Desde» por versión publicado por Chevrolet al 04/12/2026 (Z71 $67.717.900 y High Country $77.380.900; las leyendas de financiación no se toman)",
         "currency": "ARS"
       },
       "technical_specs": {
@@ -1198,11 +1198,11 @@
       "meta_description": "BYD Atto 2 DM-i: SUV híbrido enchufable, ficha técnica oficial, autonomía, patentamientos 2026 y cómo se calcula su patente en ARBA.",
       "short_description": "El BYD Atto 2 DM-i es un SUV compacto híbrido enchufable de origen chino, lanzado en Argentina el 18 de febrero de 2026. Combina un motor naftero con un eléctrico y una batería de 18,03 kWh (110 km de autonomía eléctrica NEDC). Se patentaron 4.214 unidades en enero-noviembre 2026. Para ARBA es un automóvil o rural: va por el inciso A.",
       "price_reference": {
-        "from": null,
+        "from": 33990,
         "to": null,
-        "entry_version": "a verificar",
-        "price_date": "a verificar",
-        "type": "precio de lista en USD (a verificar: las fuentes oficiales difieren, USD 31.990 de lanzamiento contra USD 33.990 en concesionarios; no se convierte a pesos)",
+        "entry_version": "DM-i GS",
+        "price_date": "2026-12-04",
+        "type": "precio publicado por concesionario oficial en USD al 04/12/2026 (dólares billete, sin impuestos ni gastos administrativos; no se convierte a pesos). En el lanzamiento (18/02/2026) BYD anunció USD 31.990.",
         "currency": "USD"
       },
       "technical_specs": {
@@ -1316,7 +1316,7 @@
     {
       "name": "BYD Argentina - Atto 2 DM-i",
       "url": "https://www.byd.com/ar/news-list/byd-atto-dm-i-llega-a-la-argentina",
-      "used_for": "ficha técnica y lanzamiento del Atto 2 (precio en USD, a verificar)"
+      "used_for": "ficha técnica y lanzamiento del Atto 2 (18/02/2026, USD 31.990). El precio de la ficha es el del concesionario oficial: USD 33.990 al 04/12/2026, sin convertir a pesos."
     }
   ]
 }

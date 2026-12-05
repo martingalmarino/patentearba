@@ -10213,7 +10213,7 @@
       "origin": "China",
       "seo_title": "Patente BAIC BJ30 2026 en ARBA: versiones híbridas y cálculo",
       "meta_description": "BAIC BJ30 híbrido 4x2 y 4x4: ficha técnica oficial, equipamiento, consumo declarado y cómo se calcula su patente en ARBA.",
-      "short_description": "El BAIC BJ30 es un SUV híbrido de origen chino con estética todoterreno. Tiene una versión 4x2 de 330 HP combinados y una 4x4 con dos motores eléctricos y 404 HP. Es el 20.° modelo más patentado del acumulado enero-noviembre 2026. Para ARBA tributa por el inciso A, sin beneficio por ser híbrido.",
+      "short_description": "El BAIC BJ30 es un SUV híbrido de origen chino con estética todoterreno. Tiene una versión 4x2 de 330 HP combinados y una 4x4 con dos motores eléctricos y 404 HP. Es el 20.° modelo más patentado del acumulado enero-noviembre 2026. Para ARBA tributa por el inciso A, sin bonificación reglamentada para 2026 (ARBA, trámite 344).",
       "cta": "Calcular patente ARBA de BAIC BJ30",
       "versions": [
         {
@@ -13273,12 +13273,12 @@
           "gears": 8,
           "traction": "4x4",
           "list_price": {
-            "amount": null,
+            "amount": 67717900,
             "currency": "ARS",
-            "as_of": null,
+            "as_of": "2026-12-04",
             "source_id": "chevrolet-s10-web-2026-12",
-            "verification_status": "a_verificar",
-            "verification_note": "a verificar: la web de Chevrolet muestra «Desde $67.717.900» para la Z71, pero las leyendas de financiación de la misma página toman como precio contado de referencia de la Z71 4x4 AT $65.929.900. No hay una fuente fechada que resuelva la diferencia."
+            "verification_status": "verified",
+            "verification_note": "Precio «Desde» publicado en la web oficial de Chevrolet al 04/12/2026. Las leyendas de financiación usan un valor promocional distinto, que no se toma."
           },
           "notes": "Despeje de 250 mm. Datos técnicos de la ficha oficial MY27."
         },
@@ -13372,12 +13372,12 @@
           "gears": 8,
           "traction": "4x4",
           "list_price": {
-            "amount": null,
+            "amount": 77380900,
             "currency": "ARS",
-            "as_of": null,
+            "as_of": "2026-12-04",
             "source_id": "chevrolet-s10-web-2026-12",
-            "verification_status": "a_verificar",
-            "verification_note": "a verificar: la web de Chevrolet muestra «Desde $77.380.900» para la High Country, pero las leyendas de financiación de la misma página toman como precio contado de referencia de la HC 4x4 AT $75.337.900. No hay una fuente fechada que resuelva la diferencia."
+            "verification_status": "verified",
+            "verification_note": "Precio «Desde» publicado en la web oficial de Chevrolet al 04/12/2026. Las leyendas de financiación usan un valor promocional distinto, que no se toma."
           },
           "notes": "Versión tope: tapizado de cuero High Country y apoyabrazos trasero. Datos técnicos de la ficha oficial MY27."
         }
@@ -13518,7 +13518,7 @@
           "source_id": "chevrolet-s10-ficha-my27"
         },
         {
-          "text": "Los precios de la Z71 y la High Country no se pueden fijar: la web de Chevrolet publica dos valores distintos para cada una.",
+          "text": "Los precios de la Z71 y la High Country que usa esta ficha son los «Desde» de la web oficial de Chevrolet al 04/12/2026: $67.717.900 y $77.380.900. Las leyendas de financiación usan un valor promocional distinto, que no se toma.",
           "source_id": "chevrolet-s10-web-2026-12"
         }
       ],
@@ -13653,7 +13653,7 @@
           "used_for": "Precios sugeridos «Desde» por versión y equipamiento destacado.",
           "accessed_at": "2026-12-04",
           "published_at": null,
-          "notes": "Valores publicados en la web el 04/12/2026. Las leyendas de financiación de la misma página usan referencias de precio distintas para la Z71 4x4 AT ($65.929.900) y la High Country 4x4 AT ($75.337.900): por eso esas dos versiones quedan en «a verificar»."
+          "notes": "Valores publicados en la web el 04/12/2026. La Z71 4x4 AT y la High Country 4x4 AT usan el precio «Desde» de esa página ($67.717.900 y $77.380.900). Las leyendas de financiación usan un valor promocional distinto ($65.929.900 y $75.337.900), que no se toma."
         },
         {
           "id": "chevrolet-s10-consumo-2026",
@@ -15382,12 +15382,12 @@
           "gears": null,
           "traction": "4x2_delantera",
           "list_price": {
-            "amount": null,
+            "amount": 33990,
             "currency": "USD",
-            "as_of": null,
-            "source_id": "byd-atto2-lanzamiento-2026-02",
-            "verification_status": "a_verificar",
-            "verification_note": "a verificar: BYD Argentina informó USD 31.990 como precio oficial en el lanzamiento (18/02/2026, «o su equivalente en pesos»), mientras que concesionarios oficiales muestran hoy «precio especial USD 33.990» (dólares billete, sin impuestos ni gastos administrativos). No hay una fuente oficial fechada que resuelva la diferencia; no se convierte a pesos."
+            "as_of": "2026-12-04",
+            "source_id": "byd-atto2-simone",
+            "verification_status": "verified",
+            "verification_note": "Precio publicado por concesionario oficial al 04/12/2026 (dólares billete, sin impuestos ni gastos administrativos). En el lanzamiento (18/02/2026) BYD anunció USD 31.990."
           },
           "notes": "La ficha oficial informa las potencias en kW (72 kW y 145 kW) y no declara cilindrada ni potencia combinada en CV, por eso esos campos quedan en null. Batería Blade de 18,03 kWh; carga AC de 6,6 kW; Euro 5. Aceleración 0-100 km/h: 7,5 s; velocidad máxima 180 km/h."
         }
@@ -15510,8 +15510,8 @@
       ],
       "cons": [
         {
-          "text": "El precio no está cerrado: BYD informó USD 31.990 en el lanzamiento y concesionarios oficiales muestran USD 33.990, siempre en dólares.",
-          "source_id": "byd-atto2-lanzamiento-2026-02"
+          "text": "Los concesionarios oficiales publican USD 33.990 al 04/12/2026 (dólares billete, sin impuestos ni gastos administrativos). En el lanzamiento (18/02/2026) BYD anunció USD 31.990. Confirmalo con un concesionario.",
+          "source_id": "byd-atto2-simone"
         },
         {
           "text": "Sin una escala propia para híbridos, tributa por la misma escala del inciso A que un auto naftero.",
@@ -15545,7 +15545,7 @@
         },
         {
           "question": "¿Cuál es el precio del BYD Atto 2 en Argentina?",
-          "answer": "BYD lo lanzó el 18 de febrero de 2026 con un precio oficial de USD 31.990 («o su equivalente en pesos»), y concesionarios oficiales muestran hoy USD 33.990 en dólares billete, sin impuestos ni gastos administrativos. Como las fuentes no coinciden, esta ficha no fija un monto: confirmalo con un concesionario oficial.",
+          "answer": "Los concesionarios oficiales publican USD 33.990 al 04/12/2026 (dólares billete, sin impuestos ni gastos administrativos). En el lanzamiento, el 18 de febrero de 2026, BYD anunció USD 31.990. Confirmalo con un concesionario oficial.",
           "source_ids": [
             "byd-atto2-lanzamiento-2026-02",
             "byd-atto2-simone"
@@ -16491,7 +16491,7 @@
       "used_for": "Precios sugeridos «Desde» por versión y equipamiento destacado.",
       "accessed_at": "2026-12-04",
       "published_at": null,
-      "notes": "Valores publicados en la web el 04/12/2026. Las leyendas de financiación de la misma página usan referencias de precio distintas para la Z71 4x4 AT ($65.929.900) y la High Country 4x4 AT ($75.337.900): por eso esas dos versiones quedan en «a verificar»."
+      "notes": "Valores publicados en la web el 04/12/2026. La Z71 4x4 AT y la High Country 4x4 AT usan el precio «Desde» de esa página ($67.717.900 y $77.380.900). Las leyendas de financiación usan un valor promocional distinto ($65.929.900 y $75.337.900), que no se toma."
     },
     {
       "id": "chevrolet-s10-consumo-2026",
