@@ -5,7 +5,7 @@
     "currency": "ARS",
     "market": "Argentina",
     "tax_jurisdiction": "Provincia de Buenos Aires - ARBA",
-    "selection_method": "Unión editorial de los 10 modelos más patentados durante 2025 y los modelos de mayor relevancia en el acumulado enero-agosto de 2026.",
+    "selection_method": "Unión editorial de los 10 modelos más patentados durante 2025 y los modelos de mayor volumen en el acumulado 2026 (actualizado a enero-noviembre 2026, SIOMAA/ACARA).",
     "price_definition": "Precio sugerido de lista 0 km de la gama vigente. No equivale a la valuación fiscal de ARBA ni necesariamente al precio final de concesionario.",
     "implementation_note": "Usar price_reference únicamente como referencia editorial. Para estimar el impuesto, solicitar año y versión y aplicar la valuación fiscal y la escala ARBA vigente.",
     "arba_2026": {
@@ -47,7 +47,11 @@
         }
       ],
       "warning": "Las pick-ups pueden tributar bajo reglas diferentes según su clasificación y afectación a actividades económicas. No calcularlas automáticamente como automóviles sin validar el inciso aplicable."
-    }
+    },
+    "sales_updated_at": "2026-12-04",
+    "sales_2025_label": "2025 (enero-diciembre)",
+    "sales_2026_label": "ene-nov 2026",
+    "sales_note": "Patentamientos 0 km de livianos (automóviles + comerciales livianos) según SIOMAA/ACARA. 2025: acumulado anual del Informe de Mercado de diciembre 2025 (Tabla 3). 2026: acumulado enero-noviembre del Informe de Mercado de noviembre 2026 (Tabla 3). Los puestos se calcularon ordenando la Tabla 3 (top 50 del mes) por la columna de acumulado; no son el puesto del mes. Volkswagen Tera 2025 (4.776 u., lanzamiento a mitad de año) queda sin puesto anual porque está fuera del top 30 por acumulado. Toyota Yaris Cross no registró patentamientos en 2025."
   },
   "vehicles": [
     {
@@ -84,7 +88,7 @@
         "rank_2025": 1,
         "registrations_2025": 30768,
         "rank_2026_ytd": 1,
-        "registrations_2026_through_august": 21116
+        "registrations_2026_ytd": 29314
       },
       "cta": "Calcular patente ARBA de Toyota Hilux"
     },
@@ -122,7 +126,7 @@
         "rank_2025": 3,
         "registrations_2025": 29905,
         "rank_2026_ytd": 2,
-        "registrations_2026_through_august": 15894
+        "registrations_2026_ytd": 21296
       },
       "cta": "Calcular patente ARBA de Fiat Cronos"
     },
@@ -160,7 +164,7 @@
         "rank_2025": 5,
         "registrations_2025": 24976,
         "rank_2026_ytd": 3,
-        "registrations_2026_through_august": 14052
+        "registrations_2026_ytd": 19866
       },
       "cta": "Calcular patente ARBA de Ford Ranger"
     },
@@ -197,8 +201,8 @@
       "sales": {
         "rank_2025": 4,
         "registrations_2025": 29092,
-        "rank_2026_ytd": 4,
-        "registrations_2026_through_august": 13975
+        "rank_2026_ytd": 5,
+        "registrations_2026_ytd": 17484
       },
       "cta": "Calcular patente ARBA de Peugeot 208"
     },
@@ -233,10 +237,10 @@
         "airbags": 6
       },
       "sales": {
-        "rank_2025": null,
-        "registrations_2025": null,
-        "rank_2026_ytd": 5,
-        "registrations_2026_through_august": 13830
+        "rank_2025": 12,
+        "registrations_2025": 14063,
+        "rank_2026_ytd": 4,
+        "registrations_2026_ytd": 19079
       },
       "cta": "Calcular patente ARBA de Ford Territory"
     },
@@ -274,7 +278,7 @@
         "rank_2025": 6,
         "registrations_2025": 23612,
         "rank_2026_ytd": 6,
-        "registrations_2026_through_august": 10728
+        "registrations_2026_ytd": 16397
       },
       "cta": "Calcular patente ARBA de Volkswagen Amarok"
     },
@@ -310,9 +314,9 @@
       },
       "sales": {
         "rank_2025": null,
-        "registrations_2025": null,
+        "registrations_2025": 4776,
         "rank_2026_ytd": 7,
-        "registrations_2026_through_august": 10658
+        "registrations_2026_ytd": 13716
       },
       "cta": "Calcular patente ARBA de Volkswagen Tera"
     },
@@ -350,7 +354,7 @@
         "rank_2025": 9,
         "registrations_2025": 17647,
         "rank_2026_ytd": 8,
-        "registrations_2026_through_august": 9619
+        "registrations_2026_ytd": 12397
       },
       "cta": "Calcular patente ARBA de Chevrolet Tracker"
     },
@@ -385,10 +389,10 @@
         "airbags": "4-6 según versión"
       },
       "sales": {
-        "rank_2025": null,
-        "registrations_2025": null,
+        "rank_2025": 13,
+        "registrations_2025": 13696,
         "rank_2026_ytd": 9,
-        "registrations_2026_through_august": 9279
+        "registrations_2026_ytd": 12261
       },
       "cta": "Calcular patente ARBA de Chevrolet Onix"
     },
@@ -424,9 +428,9 @@
       },
       "sales": {
         "rank_2025": 2,
-        "registrations_2025": 30050,
-        "rank_2026_ytd": 10,
-        "registrations_2026_through_august": 8310
+        "registrations_2025": 30150,
+        "rank_2026_ytd": 11,
+        "registrations_2026_ytd": 10881
       },
       "cta": "Calcular patente ARBA de Toyota Yaris"
     },
@@ -461,10 +465,10 @@
         "airbags": 6
       },
       "sales": {
-        "rank_2025": null,
-        "registrations_2025": null,
-        "rank_2026_ytd": 11,
-        "registrations_2026_through_august": 7867
+        "rank_2025": 11,
+        "registrations_2025": 15347,
+        "rank_2026_ytd": 13,
+        "registrations_2026_ytd": 9868
       },
       "cta": "Calcular patente ARBA de Peugeot 2008"
     },
@@ -500,9 +504,9 @@
       },
       "sales": {
         "rank_2025": 8,
-        "registrations_2025": 18500,
+        "registrations_2025": 18151,
         "rank_2026_ytd": 12,
-        "registrations_2026_through_august": 7503
+        "registrations_2026_ytd": 10557
       },
       "cta": "Calcular patente ARBA de Toyota Corolla Cross"
     },
@@ -539,8 +543,8 @@
       "sales": {
         "rank_2025": null,
         "registrations_2025": null,
-        "rank_2026_ytd": 13,
-        "registrations_2026_through_august": 7474
+        "rank_2026_ytd": 10,
+        "registrations_2026_ytd": 11394
       },
       "cta": "Calcular patente ARBA de Toyota Yaris Cross"
     },
@@ -576,9 +580,9 @@
       },
       "sales": {
         "rank_2025": 7,
-        "registrations_2025": 21000,
+        "registrations_2025": 21324,
         "rank_2026_ytd": 14,
-        "registrations_2026_through_august": 7217
+        "registrations_2026_ytd": 9357
       },
       "cta": "Calcular patente ARBA de Volkswagen Polo"
     },
@@ -614,9 +618,9 @@
       },
       "sales": {
         "rank_2025": 10,
-        "registrations_2025": 16000,
-        "rank_2026_ytd": 15,
-        "registrations_2026_through_august": 6888
+        "registrations_2025": 16523,
+        "rank_2026_ytd": 16,
+        "registrations_2026_ytd": 7937
       },
       "cta": "Calcular patente ARBA de Volkswagen Taos"
     }
@@ -625,12 +629,17 @@
     {
       "name": "ACARA/SIOMAA - Informe diciembre 2025",
       "url": "https://api.acara.org.ar/storage/documents/bd41e97b-7974-4ae1-a35f-badf79dceeb3.pdf",
-      "used_for": "ranking anual 2025"
+      "used_for": "Patentamientos y ranking anual 2025 (acumulado enero-diciembre, Tabla 3)"
     },
     {
-      "name": "ACARA patentamientos 2026",
-      "url": "https://www.acara.org.ar",
-      "used_for": "ranking acumulado enero-agosto 2026"
+      "name": "SIOMAA/ACARA - Informe de Mercado 4W diciembre 2025 (copia pública)",
+      "url": "https://autoblog.com.ar/wp-content/uploads/2025/12/2025.12.-SIOMAA.-Informe-de-Mercado-4W.pdf",
+      "used_for": "Copia pública del informe anual 2025 usado para verificar las cifras exactas"
+    },
+    {
+      "name": "SIOMAA/ACARA - Informe de Mercado noviembre 2026",
+      "url": "https://fedebossio.com.ar/informes/informe-mercado-2026-11.pdf",
+      "used_for": "Patentamientos y ranking acumulado enero-noviembre 2026 (Tabla 3, livianos). PDF oficial de SIOMAA (creado el 30/11/2026) en hosting de terceros."
     },
     {
       "name": "ARBA",

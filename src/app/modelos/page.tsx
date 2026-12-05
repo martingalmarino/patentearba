@@ -12,6 +12,7 @@ import {
   formatRegistrations,
   getAllVehicles,
   vehicleDisplayName,
+  sales2026Label,
   vehiclesDataset,
 } from "@/lib/vehicles";
 
@@ -91,9 +92,9 @@ export default function ModelosIndexPage() {
                   {vehicle.body_type} · Origen {vehicle.origin}
                 </span>
                 <span className="mt-2 block text-sm text-ink-soft">
-                  Patentamientos ene-ago 2026:{" "}
+                  Patentamientos {sales2026Label}:{" "}
                   {formatRegistrations(
-                    vehicle.sales.registrations_2026_through_august,
+                    vehicle.sales.registrations_2026_ytd,
                   )}
                 </span>
                 <span className="mt-1 block text-sm text-muted">

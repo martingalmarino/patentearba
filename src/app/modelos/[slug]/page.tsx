@@ -18,6 +18,7 @@ import {
   getVehicle,
   isPickup,
   vehicleDisplayName,
+  sales2026Label,
   vehiclesDataset,
 } from "@/lib/vehicles";
 
@@ -147,7 +148,7 @@ export default async function ModeloPage({
       <dl className="mt-8 grid gap-4 border-y border-line py-6 sm:grid-cols-2">
         <div>
           <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
-            Ranking 2026 YTD
+            Ranking {sales2026Label}
           </dt>
           <dd className="mt-1 font-semibold text-ink">
             {formatRank(vehicle.sales.rank_2026_ytd)}
@@ -155,10 +156,10 @@ export default async function ModeloPage({
         </div>
         <div>
           <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
-            Patentamientos ene-ago 2026
+            Patentamientos {sales2026Label}
           </dt>
           <dd className="mt-1 font-semibold text-ink">
-            {formatRegistrations(vehicle.sales.registrations_2026_through_august)}
+            {formatRegistrations(vehicle.sales.registrations_2026_ytd)}
           </dd>
         </div>
         <div>

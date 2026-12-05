@@ -27,7 +27,7 @@ export type VehicleSales = {
   rank_2025: number | null;
   registrations_2025: number | null;
   rank_2026_ytd: number | null;
-  registrations_2026_through_august: number | null;
+  registrations_2026_ytd: number | null;
 };
 
 export type Vehicle = {
@@ -64,6 +64,10 @@ export type VehiclesDatasetMeta = {
   arba_2026: {
     warning: string;
   };
+  sales_updated_at?: string;
+  sales_2025_label?: string;
+  sales_2026_label?: string;
+  sales_note?: string;
 };
 
 const data = vehiclesData as {
@@ -121,6 +125,9 @@ export function formatRegistrations(value: number | null): string {
   if (value == null) return "Sin dato";
   return numberFormatter.format(value);
 }
+
+export const sales2026Label =
+  data.dataset.sales_2026_label ?? "acumulado 2026";
 
 export function formatRank(value: number | null): string {
   if (value == null) return "Sin ranking";
