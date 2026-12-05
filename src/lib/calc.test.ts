@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  USED_BASE_COEFFICIENT,
   calculateTax,
   classifyVehicle,
   paymentOptions,
@@ -26,9 +27,24 @@ describe("clasificación (Ley 15.558, arts. 33 y 34)", () => {
   });
 });
 
-describe("base imponible (art. 35: usados x 0,95)", () => {
+describe("base imponible (art. 35: valuación × 0,95)", () => {
   it("aplica 0,95 a la valuación", () => {
     assert.equal(taxableBase(20_000_000), 19_000_000);
+    assert.equal(taxableBase(16_000_000, false), 15_200_000);
+  });
+  it("si el monto cargado ya es la base imponible, no aplica el 0,95", () => {
+    assert.equal(taxableBase(16_000_000, true), 16_000_000);
+    assert.equal(calculateTax(taxableBase(16_000_000, true)).tax, 179_000);
+    assert.equal(calculateTax(taxableBase(16_000_000, false)).tax, 163_000);
+  });
+});
+
+describe("0 km", () => {
+  it("no aplica coeficiente 0,80: la Ley 15.558 no lo fija", () => {
+    const fiscal = 10_000_000;
+    assert.equal(USED_BASE_COEFFICIENT, 0.95);
+    assert.equal(taxableBase(fiscal), 9_500_000);
+    assert.notEqual(taxableBase(fiscal), Math.round(fiscal * 0.8));
   });
 });
 

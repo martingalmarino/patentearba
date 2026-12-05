@@ -37,7 +37,7 @@ const faqItems = [
   {
     question: "Qué número cargo?",
     answer:
-      "La valuación fiscal del auto que asigna ARBA, no el precio de venta. Si no la tenés, pedila en ARBA o fijate en la boleta: la calculadora no la estima por antigüedad.",
+      "La valuación fiscal de ARBA (la constancia del trámite 294) o el valor ACARA de la versión y el modelo-año. No es el precio de lista ni el de mercado. La calculadora no la estima por antigüedad.",
   },
   {
     question: "Puedo pagar acá?",

@@ -4,7 +4,9 @@
  * Fuentes normativas (ejercicio fiscal 2026):
  * - Ley 15.558 (Impositiva 2026), Boletín Oficial PBA 15/12/2025:
  *   art. 33 inc. A (escala), art. 34 (municipalización 1990-2015),
- *   art. 35 (coeficiente 0,95 sobre valores ACARA para usados),
+ *   art. 35 (base imponible = valuación fiscal o valor ACARA × 0,95).
+ *   No hay coeficiente 0,80 para 0 km. El primer año se toma la factura
+ *   de venta (Código Fiscal, art. 228).
  *   art. 37 (bonificaciones).
  * - Resolución 39/2026 del Ministerio de Economía de la PBA (30/01/2026):
  *   15% por pago anual / 10% por buen cumplimiento, no acumulables.
@@ -31,22 +33,12 @@ export const ARBA_MIN_MODEL_YEAR = 2016;
 export const MUNICIPAL_MIN_MODEL_YEAR = 1990;
 export const MUNICIPAL_MAX_MODEL_YEAR = 2015;
 
-/** Ley 15.558, art. 35: coeficiente sobre el valor ACARA/valuación fiscal de usados. */
-export const USED_BASE_COEFFICIENT = 0.95;
-
 /**
- * Pendiente de confirmar con una boleta real qué número publica ARBA.
- * true: el valor cargado es la valuación fiscal y se aplica el art. 35
- * (× USED_BASE_COEFFICIENT). El resultado avisa que, si la boleta ya muestra
- * la base imponible, el monto real puede ser mayor.
- * false: el valor cargado ya es la base imponible. No se aplica el coeficiente
- * y no se muestra el aviso. Para confirmar lo contrario, cambiá solo esta constante.
+ * Ley 15.558, art. 35: la base imponible es la valuación fiscal (o el valor
+ * ACARA de la versión y el modelo-año) × 0,95. No es el precio de lista ni el
+ * de mercado. La ley no fija un coeficiente 0,80 para 0 km.
  */
-export const TREAT_INPUT_AS_FISCAL_VALUE = true;
-
-export const BASE_INPUT_NOTICE = `Este cálculo aplica el art. 35 (valuación fiscal × ${USED_BASE_COEFFICIENT
-  .toString()
-  .replace(".", ",")}). Si la boleta o la consulta de ARBA ya muestra la base imponible, el monto real puede ser algo mayor.`;
+export const USED_BASE_COEFFICIENT = 0.95;
 
 /** Resolución 39/2026 (Min. Economía PBA), art. 1: pago anual hasta el vto. de la cuota 1. */
 export const ANNUAL_DISCOUNT_RATE = 0.15;
@@ -124,10 +116,15 @@ export function classifyVehicle(type: VehicleType, year: number): Jurisdiction {
   return "out-of-range";
 }
 
-/** Base imponible. Con el flag activo: valuación fiscal × 0,95 (art. 35). */
-export function taxableBase(fiscalValue: number): number {
-  const factor = TREAT_INPUT_AS_FISCAL_VALUE ? USED_BASE_COEFFICIENT : 1;
-  return Math.round(fiscalValue * factor);
+/**
+ * Base imponible (art. 35).
+ * Por defecto el monto es valuación fiscal o valor ACARA y se multiplica por 0,95.
+ * Si inputIsTaxBase, el monto cargado ya es la base y no se aplica el coeficiente.
+ * El año del vehículo no cambia el factor: un 0 km tampoco usa 0,80.
+ */
+export function taxableBase(amount: number, inputIsTaxBase = false): number {
+  const factor = inputIsTaxBase ? 1 : USED_BASE_COEFFICIENT;
+  return Math.round(amount * factor);
 }
 
 export type TaxResult = {
@@ -178,18 +175,21 @@ export function describeCalculation(input: {
   year: number;
   fiscalValue: number;
   taxBase: number;
+  inputIsTaxBase: boolean;
   result: TaxResult;
 }): string {
   const rate = `${(input.result.bracket.rate * 100).toFixed(2)}%`;
   const opts = paymentOptions(input.result.tax);
+  const coefficient = USED_BASE_COEFFICIENT.toString().replace(".", ",");
+  const baseLine = input.inputIsTaxBase
+    ? `Base imponible = ${moneyFormatter.format(input.fiscalValue)} (el monto cargado ya es la base imponible)`
+    : `Base imponible = ${moneyFormatter.format(input.fiscalValue)} × ${coefficient} = ${moneyFormatter.format(input.taxBase)}`;
   return [
     `Automóvil | Modelo-año: ${input.year}`,
-    TREAT_INPUT_AS_FISCAL_VALUE
-      ? `Valuación fiscal: ${moneyFormatter.format(input.fiscalValue)}`
-      : `Valor cargado (ya es la base imponible): ${moneyFormatter.format(input.fiscalValue)}`,
-    TREAT_INPUT_AS_FISCAL_VALUE
-      ? `Base imponible (valuación x ${USED_BASE_COEFFICIENT.toString().replace(".", ",")}): ${moneyFormatter.format(input.taxBase)}`
-      : `Base imponible: ${moneyFormatter.format(input.taxBase)}`,
+    input.inputIsTaxBase
+      ? `Monto cargado (ya es la base imponible): ${moneyFormatter.format(input.fiscalValue)}`
+      : `Valuación fiscal o valor ACARA: ${moneyFormatter.format(input.fiscalValue)}`,
+    baseLine,
     "",
     `Tramo aplicado: ${input.result.bracket.name}`,
     `Cuota fija: ${moneyFormatter.format(input.result.bracket.base)}`,

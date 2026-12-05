@@ -5,14 +5,12 @@ import { motion, useReducedMotion } from "motion/react";
 import { FormEvent, ReactNode, useState } from "react";
 import {
   ANNUAL_DISCOUNT_RATE,
-  BASE_INPUT_NOTICE,
   COMPLIANCE_DISCOUNT_RATE,
   INSTALLMENTS,
   MUNICIPAL_MAX_MODEL_YEAR,
   MUNICIPAL_MIN_MODEL_YEAR,
   TAX_BRACKETS,
   TAX_YEAR,
-  TREAT_INPUT_AS_FISCAL_VALUE,
   USED_BASE_COEFFICIENT,
   VehicleType,
   calculateTax,
@@ -24,6 +22,10 @@ import {
   paymentOptions,
   taxableBase,
 } from "@/lib/calc";
+
+const OFFICIAL_NOTE =
+  "Es una estimación. El importe oficial es el de la boleta de ARBA y este sitio no es ARBA.";
+const COEFFICIENT_LABEL = String(USED_BASE_COEFFICIENT).replace(".", ",");
 
 type FieldErrors = {
   valuacion?: string;
@@ -37,6 +39,7 @@ type ResultState =
       kind: "tax";
       year: number;
       fiscalValue: number;
+      inputIsTaxBase: boolean;
       taxBase: number;
       tax: number;
       bracketName: string;
@@ -56,15 +59,41 @@ export function Calculator({
   defaultYear = "2022",
   heading,
   submitLabel = "Calcular patente",
-  footnote = "Estimación orientativa para autos (escala del art. 33 inc. A, Ley 15.558). La boleta de ARBA puede diferir por la valuación asignada, recargos o deudas.",
+  footnote,
   contextLabel,
 }: CalculatorProps = {}) {
   const reduceMotion = useReducedMotion();
   const [type, setType] = useState<VehicleType>("auto");
   const [year, setYear] = useState(defaultYear);
   const [valuacion, setValuacion] = useState("");
+  const [inputIsTaxBase, setInputIsTaxBase] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [result, setResult] = useState<ResultState | null>(null);
+
+  function taxResult(
+    yearNumber: number,
+    fiscalInput: number,
+    alreadyBase: boolean,
+  ): Extract<ResultState, { kind: "tax" }> {
+    const taxBase = taxableBase(fiscalInput, alreadyBase);
+    const calc = calculateTax(taxBase);
+    return {
+      kind: "tax",
+      year: yearNumber,
+      fiscalValue: fiscalInput,
+      inputIsTaxBase: alreadyBase,
+      taxBase,
+      tax: calc.tax,
+      bracketName: calc.bracket.name,
+      detail: describeCalculation({
+        year: yearNumber,
+        fiscalValue: fiscalInput,
+        taxBase,
+        inputIsTaxBase: alreadyBase,
+        result: calc,
+      }),
+    };
+  }
 
   function onMoneyInput(
     value: string,
@@ -99,7 +128,8 @@ export function Calculator({
       jurisdiction === "arba" &&
       (!Number.isFinite(fiscalInput) || fiscalInput <= 0)
     ) {
-      nextErrors.valuacion = "Ingresá la valuación fiscal oficial del vehículo.";
+      nextErrors.valuacion =
+        "Ingresá la valuación fiscal de ARBA o el valor ACARA.";
     }
 
     setErrors(nextErrors);
@@ -113,28 +143,14 @@ export function Calculator({
       return;
     }
 
-    const taxBase = taxableBase(fiscalInput);
-    const calc = calculateTax(taxBase);
-    setResult({
-      kind: "tax",
-      year: yearNumber,
-      fiscalValue: fiscalInput,
-      taxBase,
-      tax: calc.tax,
-      bracketName: calc.bracket.name,
-      detail: describeCalculation({
-        year: yearNumber,
-        fiscalValue: fiscalInput,
-        taxBase,
-        result: calc,
-      }),
-    });
+    setResult(taxResult(yearNumber, fiscalInput, inputIsTaxBase));
   }
 
   function handleReset() {
     setType("auto");
     setYear(defaultYear);
     setValuacion("");
+    setInputIsTaxBase(false);
     setErrors({});
     setResult(null);
   }
@@ -146,8 +162,8 @@ export function Calculator({
           {heading ? <h2 className="heading">{heading}</h2> : null}
           {contextLabel ? (
             <p className="mt-2 text-sm text-muted">
-              Estimación orientativa para {contextLabel}. Usá la valuación fiscal,
-              no el precio de lista.
+              Estimación orientativa para {contextLabel}. Usá la valuación fiscal
+              de ARBA o el valor ACARA, no el precio de lista ni el de mercado.
             </p>
           ) : null}
         </div>
@@ -179,17 +195,9 @@ export function Calculator({
         </div>
 
         <Field
-          label={
-            TREAT_INPUT_AS_FISCAL_VALUE
-              ? `Valuación fiscal ${TAX_YEAR}`
-              : `Base imponible ${TAX_YEAR}`
-          }
+          label={`Valuación fiscal o valor ACARA ${TAX_YEAR}`}
           htmlFor="valuacion"
-          hint={
-            TREAT_INPUT_AS_FISCAL_VALUE
-              ? `Usá la valuación fiscal que asigna ARBA, no el precio de venta. Sobre ese valor se aplica el coeficiente ${String(USED_BASE_COEFFICIENT).replace(".", ",")} de la Ley 15.558 (art. 35) para obtener la base imponible.`
-              : "Usá la base imponible que figura en la boleta o en la consulta de ARBA, no el precio de venta."
-          }
+          hint="La valuación fiscal de ARBA (constancia del trámite 294) o el valor ACARA de la versión y el modelo-año. No es el precio de lista ni el de mercado."
           error={errors.valuacion}
         >
           <div className="relative">
@@ -206,6 +214,26 @@ export function Calculator({
             />
           </div>
         </Field>
+
+        <label
+          htmlFor="ya-es-base"
+          className="flex items-start gap-2 text-sm leading-snug text-ink-soft"
+        >
+          <input
+            id="ya-es-base"
+            type="checkbox"
+            checked={inputIsTaxBase}
+            onChange={(event) => {
+              const checked = event.target.checked;
+              setInputIsTaxBase(checked);
+              if (result?.kind === "tax") {
+                setResult(taxResult(result.year, result.fiscalValue, checked));
+              }
+            }}
+            className="mt-0.5 size-4 shrink-0"
+          />
+          <span>El monto cargado ya es la base imponible</span>
+        </label>
 
         <div className="flex flex-col gap-3 sm:flex-row">
           <button
@@ -227,7 +255,10 @@ export function Calculator({
 
       <p className="mt-5 flex gap-2 text-sm leading-relaxed text-muted">
         <Info size={16} className="mt-0.5 shrink-0" />
-        {footnote}
+        <span>
+          {OFFICIAL_NOTE}
+          {footnote ? ` ${footnote}` : null}
+        </span>
       </p>
 
       <div className="mt-6" aria-live="polite">
@@ -354,8 +385,11 @@ function TaxResult({
       className="grid gap-4 border-t border-line pt-6"
     >
       <p className="text-sm font-medium text-muted">
-        Tramo: {result.bracketName} · Base imponible:{" "}
-        {moneyFormatter.format(result.taxBase)}
+        Tramo: {result.bracketName}
+        {" · "}
+        {result.inputIsTaxBase
+          ? `Base imponible = ${moneyFormatter.format(result.fiscalValue)} (el monto cargado ya es la base imponible)`
+          : `Base imponible = ${moneyFormatter.format(result.fiscalValue)} × ${COEFFICIENT_LABEL} = ${moneyFormatter.format(result.taxBase)}`}
       </p>
       <div>
         <p className="text-xs font-semibold uppercase tracking-wide text-muted">
@@ -391,9 +425,6 @@ function TaxResult({
           </p>
         </div>
       </div>
-      {TREAT_INPUT_AS_FISCAL_VALUE ? (
-        <p className="text-sm leading-relaxed text-ink-soft">{BASE_INPUT_NOTICE}</p>
-      ) : null}
       <details className="text-sm">
         <summary className="cursor-pointer font-medium">
           Ver detalle del cálculo
@@ -416,8 +447,8 @@ function TaxResult({
         <p>
           Si es una camioneta, pick-up o furgón afectado a una actividad
           económica, ARBA puede aplicar otra alícuota (inc. B del art. 33):
-          esta estimación usa la escala de autos. Si es 0 km, confirmá el
-          coeficiente en tu boleta.
+          esta estimación usa la escala de autos. Si es 0 km, el primer año se
+          toma la factura de venta (art. 228 del Código Fiscal).
         </p>
       </div>
     </motion.div>
