@@ -8,7 +8,7 @@
     "tax_jurisdiction": "Provincia de Buenos Aires - ARBA",
     "tax_year": 2026,
     "selection_method": "Los 15 modelos de la ficha original (unión de los más patentados de 2025 y del acumulado 2026) más 5 modelos priorizados por el Director: Renault Kwid, Renault Kardian, Jeep Compass, Renault Kangoo II y BAIC BJ30. Patentamientos: SIOMAA/ACARA, livianos.",
-    "price_definition": "Precio sugerido de lista 0 km publicado por la terminal, con fecha y fuente. No es la valuación fiscal de ARBA ni el precio final de concesionario. Si no hay una fuente oficial fechada, el precio queda en null 'a verificar'.",
+    "price_definition": "Precio sugerido de lista 0 km publicado por la terminal, con fecha y fuente. La moneda es ARS, salvo cuando la terminal publica el precio en USD (caso BAIC): en ese caso se informa en dólares, sin convertir a pesos. No es la valuación fiscal de ARBA ni el precio final de concesionario. Si no hay una fuente oficial fechada, el precio queda en null «a verificar».",
     "valuation_definition": "Base imponible del Impuesto a los Automotores de ARBA para el ejercicio. En usados, valores ACARA × 0,95 (Ley 15.558, art. 35). Sin una fuente oficial por versión y modelo-año, queda en null 'a verificar'; nunca se reemplaza por el precio de lista.",
     "implementation_note": "Este archivo convive con vehicles-top-sales-2025-2026.json (formato v1, que sigue alimentando el render actual). Las fichas v2 se leen por slug con getVehicleV2(). Ninguna ficha muestra un monto de patente sin valuación verificada: en su lugar, CTA a la calculadora (/).",
     "site_disclaimer": "PatenteArba es un sitio independiente y no pertenece a ARBA ni a ningún organismo público. La liquidación válida del impuesto es la que emite ARBA.",
@@ -692,16 +692,16 @@
         }
       ],
       "image": {
-        "url": "https://media.toyota.com.ar/00451268-d15d-4807-8ebf-bb1534d8d9d2.jpeg",
-        "page_url": "https://www.toyota.com.ar/descubri/newsroom/hub-de-recursos/modelos/hilux-hub-de-recursos",
-        "author": "Toyota Argentina",
-        "license": "prensa_oficial",
-        "license_url": null,
-        "attribution_html": "Foto: Toyota Argentina (Hub de Recursos / media kit Hilux).",
-        "source_name": "Toyota Argentina - Hub de Recursos",
-        "alt": "Toyota Hilux SRX cabina doble de perfil, circulando por un camino rural al atardecer.",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_HiLux_4x4_DX_2.4_TDI_2024.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Toyota_HiLux_4x4_DX_2.4_TDI_2024.jpg",
+        "author": "Just a Man",
+        "license": "cc-by-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution_html": "Foto: Just a Man, Toyota Hilux 4x4 DX 2.4 TDI 2024 (fabricada en Argentina), Wikimedia Commons, CC BY 4.0.",
+        "source_name": "Wikimedia Commons",
+        "alt": "Toyota Hilux DX 4x4 cabina doble 2.4 TDI, fabricada en Argentina, vista exterior.",
         "represents_argentine_market_spec": true,
-        "notes": "Galería 'Hilux SRX' del Hub de Recursos de Toyota Argentina. Versión en alta: https://media.toyota.com.ar/c990ed9b-5ac4-46fc-85ce-c05f1b8fbcf6.jpeg (11232 × 8130 px). El CDN responde 403 sin Referer de toyota.com.ar: el Desarrollador debe descargarla, redimensionarla y alojarla en el sitio en lugar de enlazarla. La página del hub no publica condiciones de licencia explícitas; se usa como material de prensa con crédito, según lo aprobado por el Director.",
+        "notes": "Reemplaza la foto del media kit de Toyota Argentina, que no tenía una licencia explícita. Generación actual (Hilux VIII), versión de trabajo DX con llantas de chapa.",
         "verification_status": "verified"
       },
       "related_models": [
@@ -765,16 +765,6 @@
           "used_for": "Motor 2.8 de 224 CV y 550 Nm; equipamiento de la GR-Sport.",
           "accessed_at": "2026-12-04",
           "published_at": "2026-10-01",
-          "notes": null
-        },
-        {
-          "id": "toyota-hub-hilux",
-          "name": "Toyota Argentina - Hub de Recursos Hilux",
-          "url": "https://www.toyota.com.ar/descubri/newsroom/hub-de-recursos/modelos/hilux-hub-de-recursos",
-          "type": "press_oficial",
-          "used_for": "Imagen oficial de la ficha.",
-          "accessed_at": "2026-12-04",
-          "published_at": null,
           "notes": null
         },
         {
@@ -856,6 +846,16 @@
           "accessed_at": "2026-12-04",
           "published_at": null,
           "notes": null
+        },
+        {
+          "id": "commons-hilux-dx-2024",
+          "name": "Wikimedia Commons — Toyota HiLux 4x4 DX 2.4 TDI 2024",
+          "url": "https://commons.wikimedia.org/wiki/File:Toyota_HiLux_4x4_DX_2.4_TDI_2024.jpg",
+          "type": "wikimedia",
+          "used_for": "Imagen de la ficha (autor Just a Man, CC BY 4.0).",
+          "accessed_at": "2026-12-04",
+          "published_at": "2026-06-10",
+          "notes": "Metadatos de Commons: «2024 Toyota HiLux 4x4 DX 2.4 TDI (built in Argentina)»."
         }
       ],
       "updated": "2026-12-04",
@@ -3258,12 +3258,12 @@
           "gears": null,
           "traction": "4x2_trasera",
           "list_price": {
-            "amount": null,
+            "amount": 53133050,
             "currency": "ARS",
-            "as_of": null,
-            "source_id": null,
-            "verification_status": "a_verificar",
-            "verification_note": "a verificar: Volkswagen Argentina no publica una lista de precios fechada en su sitio oficial al 04/12/2026. La única lista oficial ubicada es la de noviembre 2026 ('Precio Lista Neto'), hospedada por un medio, no por la marca; no se carga hasta confirmarla con un concesionario o con la publicación de la lista de diciembre."
+            "as_of": "2026-11-01",
+            "source_id": "vw-ldp-noviembre-2026",
+            "verification_status": "verified",
+            "verification_note": "Lista de noviembre 2026, fuente: Autoblog. El documento oficial de Volkswagen Argentina titula los valores como «Precio Lista Neto». Se reemplaza cuando salga la lista de diciembre 2026. Link: https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf"
           },
           "notes": null
         },
@@ -3291,12 +3291,12 @@
           "gears": null,
           "traction": "4x4",
           "list_price": {
-            "amount": null,
+            "amount": 62702050,
             "currency": "ARS",
-            "as_of": null,
-            "source_id": null,
-            "verification_status": "a_verificar",
-            "verification_note": "a verificar: Volkswagen Argentina no publica una lista de precios fechada en su sitio oficial al 04/12/2026. La única lista oficial ubicada es la de noviembre 2026 ('Precio Lista Neto'), hospedada por un medio, no por la marca; no se carga hasta confirmarla con un concesionario o con la publicación de la lista de diciembre."
+            "as_of": "2026-11-01",
+            "source_id": "vw-ldp-noviembre-2026",
+            "verification_status": "verified",
+            "verification_note": "Lista de noviembre 2026, fuente: Autoblog. El documento oficial de Volkswagen Argentina titula los valores como «Precio Lista Neto». Se reemplaza cuando salga la lista de diciembre 2026. Link: https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf"
           },
           "notes": null
         },
@@ -3324,12 +3324,12 @@
           "gears": null,
           "traction": "4x2_trasera",
           "list_price": {
-            "amount": null,
+            "amount": 59866850,
             "currency": "ARS",
-            "as_of": null,
-            "source_id": null,
-            "verification_status": "a_verificar",
-            "verification_note": "a verificar: Volkswagen Argentina no publica una lista de precios fechada en su sitio oficial al 04/12/2026. La única lista oficial ubicada es la de noviembre 2026 ('Precio Lista Neto'), hospedada por un medio, no por la marca; no se carga hasta confirmarla con un concesionario o con la publicación de la lista de diciembre."
+            "as_of": "2026-11-01",
+            "source_id": "vw-ldp-noviembre-2026",
+            "verification_status": "verified",
+            "verification_note": "Lista de noviembre 2026, fuente: Autoblog. El documento oficial de Volkswagen Argentina titula los valores como «Precio Lista Neto». Se reemplaza cuando salga la lista de diciembre 2026. Link: https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf"
           },
           "notes": null
         },
@@ -3357,12 +3357,12 @@
           "gears": null,
           "traction": "4x2_trasera",
           "list_price": {
-            "amount": null,
+            "amount": 63864000,
             "currency": "ARS",
-            "as_of": null,
-            "source_id": null,
-            "verification_status": "a_verificar",
-            "verification_note": "a verificar: Volkswagen Argentina no publica una lista de precios fechada en su sitio oficial al 04/12/2026. La única lista oficial ubicada es la de noviembre 2026 ('Precio Lista Neto'), hospedada por un medio, no por la marca; no se carga hasta confirmarla con un concesionario o con la publicación de la lista de diciembre."
+            "as_of": "2026-11-01",
+            "source_id": "vw-ldp-noviembre-2026",
+            "verification_status": "verified",
+            "verification_note": "Lista de noviembre 2026, fuente: Autoblog. El documento oficial de Volkswagen Argentina titula los valores como «Precio Lista Neto». Se reemplaza cuando salga la lista de diciembre 2026. Link: https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf"
           },
           "notes": null
         },
@@ -3390,12 +3390,12 @@
           "gears": null,
           "traction": "4x2_trasera",
           "list_price": {
-            "amount": null,
+            "amount": 70811150,
             "currency": "ARS",
-            "as_of": null,
-            "source_id": null,
-            "verification_status": "a_verificar",
-            "verification_note": "a verificar: Volkswagen Argentina no publica una lista de precios fechada en su sitio oficial al 04/12/2026. La única lista oficial ubicada es la de noviembre 2026 ('Precio Lista Neto'), hospedada por un medio, no por la marca; no se carga hasta confirmarla con un concesionario o con la publicación de la lista de diciembre."
+            "as_of": "2026-11-01",
+            "source_id": "vw-ldp-noviembre-2026",
+            "verification_status": "verified",
+            "verification_note": "Lista de noviembre 2026, fuente: Autoblog. El documento oficial de Volkswagen Argentina titula los valores como «Precio Lista Neto». Se reemplaza cuando salga la lista de diciembre 2026. Link: https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf"
           },
           "notes": null
         },
@@ -3423,12 +3423,12 @@
           "gears": null,
           "traction": "4x4",
           "list_price": {
-            "amount": null,
+            "amount": 73889200,
             "currency": "ARS",
-            "as_of": null,
-            "source_id": null,
-            "verification_status": "a_verificar",
-            "verification_note": "a verificar: Volkswagen Argentina no publica una lista de precios fechada en su sitio oficial al 04/12/2026. La única lista oficial ubicada es la de noviembre 2026 ('Precio Lista Neto'), hospedada por un medio, no por la marca; no se carga hasta confirmarla con un concesionario o con la publicación de la lista de diciembre."
+            "as_of": "2026-11-01",
+            "source_id": "vw-ldp-noviembre-2026",
+            "verification_status": "verified",
+            "verification_note": "Lista de noviembre 2026, fuente: Autoblog. El documento oficial de Volkswagen Argentina titula los valores como «Precio Lista Neto». Se reemplaza cuando salga la lista de diciembre 2026. Link: https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf"
           },
           "notes": "Tracción 4x4 integral permanente con diferencial central Torsen. La web de VW menciona 272 CV con overboost; el flyer oficial declara 258 CV."
         },
@@ -3456,12 +3456,12 @@
           "gears": null,
           "traction": "4x4",
           "list_price": {
-            "amount": null,
+            "amount": 87090250,
             "currency": "ARS",
-            "as_of": null,
-            "source_id": null,
-            "verification_status": "a_verificar",
-            "verification_note": "a verificar: Volkswagen Argentina no publica una lista de precios fechada en su sitio oficial al 04/12/2026. La única lista oficial ubicada es la de noviembre 2026 ('Precio Lista Neto'), hospedada por un medio, no por la marca; no se carga hasta confirmarla con un concesionario o con la publicación de la lista de diciembre."
+            "as_of": "2026-11-01",
+            "source_id": "vw-ldp-noviembre-2026",
+            "verification_status": "verified",
+            "verification_note": "Lista de noviembre 2026, fuente: Autoblog. El documento oficial de Volkswagen Argentina titula los valores como «Precio Lista Neto». Se reemplaza cuando salga la lista de diciembre 2026. Link: https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf"
           },
           "notes": "Tracción 4x4 integral permanente con diferencial central Torsen. La web de VW menciona 272 CV con overboost; el flyer oficial declara 258 CV."
         },
@@ -3489,12 +3489,12 @@
           "gears": null,
           "traction": "4x4",
           "list_price": {
-            "amount": null,
+            "amount": 93168750,
             "currency": "ARS",
-            "as_of": null,
-            "source_id": null,
-            "verification_status": "a_verificar",
-            "verification_note": "a verificar: Volkswagen Argentina no publica una lista de precios fechada en su sitio oficial al 04/12/2026. La única lista oficial ubicada es la de noviembre 2026 ('Precio Lista Neto'), hospedada por un medio, no por la marca; no se carga hasta confirmarla con un concesionario o con la publicación de la lista de diciembre."
+            "as_of": "2026-11-01",
+            "source_id": "vw-ldp-noviembre-2026",
+            "verification_status": "verified",
+            "verification_note": "Lista de noviembre 2026, fuente: Autoblog. El documento oficial de Volkswagen Argentina titula los valores como «Precio Lista Neto». Se reemplaza cuando salga la lista de diciembre 2026. Link: https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf"
           },
           "notes": "Tracción 4x4 integral permanente con diferencial central Torsen. La web de VW menciona 272 CV con overboost; el flyer oficial declara 258 CV."
         },
@@ -3522,12 +3522,12 @@
           "gears": null,
           "traction": "4x4",
           "list_price": {
-            "amount": null,
+            "amount": 93168750,
             "currency": "ARS",
-            "as_of": null,
-            "source_id": null,
-            "verification_status": "a_verificar",
-            "verification_note": "a verificar: Volkswagen Argentina no publica una lista de precios fechada en su sitio oficial al 04/12/2026. La única lista oficial ubicada es la de noviembre 2026 ('Precio Lista Neto'), hospedada por un medio, no por la marca; no se carga hasta confirmarla con un concesionario o con la publicación de la lista de diciembre."
+            "as_of": "2026-11-01",
+            "source_id": "vw-ldp-noviembre-2026",
+            "verification_status": "verified",
+            "verification_note": "Lista de noviembre 2026, fuente: Autoblog. El documento oficial de Volkswagen Argentina titula los valores como «Precio Lista Neto». Se reemplaza cuando salga la lista de diciembre 2026. Link: https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf"
           },
           "notes": "Tracción 4x4 integral permanente con diferencial central Torsen. La web de VW menciona 272 CV con overboost; el flyer oficial declara 258 CV."
         },
@@ -3555,14 +3555,47 @@
           "gears": null,
           "traction": "4x4",
           "list_price": {
-            "amount": null,
+            "amount": 94179650,
             "currency": "ARS",
-            "as_of": null,
-            "source_id": null,
-            "verification_status": "a_verificar",
-            "verification_note": "a verificar: Volkswagen Argentina no publica una lista de precios fechada en su sitio oficial al 04/12/2026. La única lista oficial ubicada es la de noviembre 2026 ('Precio Lista Neto'), hospedada por un medio, no por la marca; no se carga hasta confirmarla con un concesionario o con la publicación de la lista de diciembre."
+            "as_of": "2026-11-01",
+            "source_id": "vw-ldp-noviembre-2026",
+            "verification_status": "verified",
+            "verification_note": "Lista de noviembre 2026, fuente: Autoblog. El documento oficial de Volkswagen Argentina titula los valores como «Precio Lista Neto». Se reemplaza cuando salga la lista de diciembre 2026. Link: https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf"
           },
           "notes": "Tracción 4x4 integral permanente con diferencial central Torsen. La web de VW menciona 272 CV con overboost; el flyer oficial declara 258 CV."
+        },
+        {
+          "id": "amarok-v6-unlimited",
+          "name": "Unlimited V6 AT 4x4 MY27",
+          "is_entry_version": false,
+          "is_current_range": true,
+          "model_year": 2027,
+          "engine": "3.0 V6 TDI",
+          "displacement_cc": 2967,
+          "power_cv": 258,
+          "power_rpm": 4000,
+          "torque_nm": 580,
+          "torque_rpm_from": 1400,
+          "torque_rpm_to": 3000,
+          "electric_power_cv": null,
+          "combined_power_cv": null,
+          "combined_torque_nm": null,
+          "battery_kwh": null,
+          "fuel": "diesel",
+          "fuel_label": "Diésel",
+          "transmission": "automatica",
+          "transmission_label": "Automática",
+          "gears": null,
+          "traction": "4x4",
+          "list_price": {
+            "amount": 94683600,
+            "currency": "ARS",
+            "as_of": "2026-11-01",
+            "source_id": "vw-ldp-noviembre-2026",
+            "verification_status": "verified",
+            "verification_note": "Lista de noviembre 2026, fuente: Autoblog. El documento oficial de Volkswagen Argentina titula los valores como «Precio Lista Neto». Se reemplaza cuando salga la lista de diciembre 2026. Link: https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf"
+          },
+          "notes": "Versión identificada en la lista de noviembre 2026 como Amarok Unlimited V6 AT 4x4 G2 MY27."
         }
       ],
       "dimensions": {
@@ -3690,8 +3723,8 @@
           "source_id": "vw-amarokv6-flyer-my26"
         },
         {
-          "text": "Volkswagen no publica una lista de precios fechada en su web: el precio queda a verificar.",
-          "source_id": null
+          "text": "Los precios de esta ficha son los de la lista de noviembre 2026 publicada por Autoblog (documento oficial de VW, «Precio Lista Neto»). Se reemplazan cuando salga la de diciembre.",
+          "source_id": "vw-ldp-noviembre-2026"
         }
       ],
       "faq": [
@@ -3895,6 +3928,16 @@
           "accessed_at": "2026-12-04",
           "published_at": null,
           "notes": null
+        },
+        {
+          "id": "vw-ldp-noviembre-2026",
+          "name": "Volkswagen Argentina — Lista de precios noviembre 2026 (Precio Lista Neto), publicada por Autoblog",
+          "url": "https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf",
+          "type": "otro",
+          "used_for": "Precios de lista de Polo, Tera, Taos y Amarok (noviembre 2026).",
+          "accessed_at": "2026-12-04",
+          "published_at": "2026-11-05",
+          "notes": "Documento oficial de VW Argentina ('PRECIOS VIGENTES Nov-26'), hospedado por Autoblog el 5/11/2026 (https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf). No está publicado en volkswagen.com.ar. TN transcribió los mismos montos el 18/11/2026. Se reemplaza cuando Volkswagen publique la lista de diciembre 2026."
         }
       ],
       "updated": "2026-12-04",
@@ -3936,12 +3979,12 @@
           "gears": 5,
           "traction": "4x2_delantera",
           "list_price": {
-            "amount": null,
+            "amount": 38625400,
             "currency": "ARS",
-            "as_of": null,
-            "source_id": null,
-            "verification_status": "a_verificar",
-            "verification_note": "a verificar: Volkswagen Argentina no publica una lista de precios fechada en su sitio oficial al 04/12/2026. La única lista oficial ubicada es la de noviembre 2026 ('Precio Lista Neto'), hospedada por un medio, no por la marca; no se carga hasta confirmarla con un concesionario o con la publicación de la lista de diciembre."
+            "as_of": "2026-11-01",
+            "source_id": "vw-ldp-noviembre-2026",
+            "verification_status": "verified",
+            "verification_note": "Lista de noviembre 2026, fuente: Autoblog. El documento oficial de Volkswagen Argentina titula los valores como «Precio Lista Neto». Se reemplaza cuando salga la lista de diciembre 2026. Link: https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf"
           },
           "notes": null
         },
@@ -3969,12 +4012,12 @@
           "gears": 6,
           "traction": "4x2_delantera",
           "list_price": {
-            "amount": null,
+            "amount": 43676500,
             "currency": "ARS",
-            "as_of": null,
-            "source_id": null,
-            "verification_status": "a_verificar",
-            "verification_note": "a verificar: Volkswagen Argentina no publica una lista de precios fechada en su sitio oficial al 04/12/2026. La única lista oficial ubicada es la de noviembre 2026 ('Precio Lista Neto'), hospedada por un medio, no por la marca; no se carga hasta confirmarla con un concesionario o con la publicación de la lista de diciembre."
+            "as_of": "2026-11-01",
+            "source_id": "vw-ldp-noviembre-2026",
+            "verification_status": "verified",
+            "verification_note": "Lista de noviembre 2026, fuente: Autoblog. El documento oficial de Volkswagen Argentina titula los valores como «Precio Lista Neto». Se reemplaza cuando salga la lista de diciembre 2026. Link: https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf"
           },
           "notes": null
         },
@@ -4002,12 +4045,12 @@
           "gears": 6,
           "traction": "4x2_delantera",
           "list_price": {
-            "amount": null,
+            "amount": 47930050,
             "currency": "ARS",
-            "as_of": null,
-            "source_id": null,
-            "verification_status": "a_verificar",
-            "verification_note": "a verificar: Volkswagen Argentina no publica una lista de precios fechada en su sitio oficial al 04/12/2026. La única lista oficial ubicada es la de noviembre 2026 ('Precio Lista Neto'), hospedada por un medio, no por la marca; no se carga hasta confirmarla con un concesionario o con la publicación de la lista de diciembre."
+            "as_of": "2026-11-01",
+            "source_id": "vw-ldp-noviembre-2026",
+            "verification_status": "verified",
+            "verification_note": "Lista de noviembre 2026, fuente: Autoblog. El documento oficial de Volkswagen Argentina titula los valores como «Precio Lista Neto». Se reemplaza cuando salga la lista de diciembre 2026. Link: https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf"
           },
           "notes": null
         },
@@ -4035,12 +4078,12 @@
           "gears": 6,
           "traction": "4x2_delantera",
           "list_price": {
-            "amount": null,
+            "amount": 49126350,
             "currency": "ARS",
-            "as_of": null,
-            "source_id": null,
-            "verification_status": "a_verificar",
-            "verification_note": "a verificar: Volkswagen Argentina no publica una lista de precios fechada en su sitio oficial al 04/12/2026. La única lista oficial ubicada es la de noviembre 2026 ('Precio Lista Neto'), hospedada por un medio, no por la marca; no se carga hasta confirmarla con un concesionario o con la publicación de la lista de diciembre."
+            "as_of": "2026-11-01",
+            "source_id": "vw-ldp-noviembre-2026",
+            "verification_status": "verified",
+            "verification_note": "Lista de noviembre 2026, fuente: Autoblog. El documento oficial de Volkswagen Argentina titula los valores como «Precio Lista Neto». Se reemplaza cuando salga la lista de diciembre 2026. Link: https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf"
           },
           "notes": null
         }
@@ -4163,8 +4206,8 @@
           "source_id": "vw-tera-flyer-my26"
         },
         {
-          "text": "Volkswagen no publica una lista de precios fechada en su web: el precio queda a verificar.",
-          "source_id": null
+          "text": "Los precios de esta ficha son los de la lista de noviembre 2026 publicada por Autoblog (documento oficial de VW, «Precio Lista Neto»). Se reemplazan cuando salga la de diciembre.",
+          "source_id": "vw-ldp-noviembre-2026"
         },
         {
           "text": "Al ser un modelo lanzado en 2025, hay poca historia de valuaciones de usados para comparar.",
@@ -4362,6 +4405,16 @@
           "accessed_at": "2026-12-04",
           "published_at": null,
           "notes": null
+        },
+        {
+          "id": "vw-ldp-noviembre-2026",
+          "name": "Volkswagen Argentina — Lista de precios noviembre 2026 (Precio Lista Neto), publicada por Autoblog",
+          "url": "https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf",
+          "type": "otro",
+          "used_for": "Precios de lista de Polo, Tera, Taos y Amarok (noviembre 2026).",
+          "accessed_at": "2026-12-04",
+          "published_at": "2026-11-05",
+          "notes": "Documento oficial de VW Argentina ('PRECIOS VIGENTES Nov-26'), hospedado por Autoblog el 5/11/2026 (https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf). No está publicado en volkswagen.com.ar. TN transcribió los mismos montos el 18/11/2026. Se reemplaza cuando Volkswagen publique la lista de diciembre 2026."
         }
       ],
       "updated": "2026-12-04",
@@ -7373,14 +7426,14 @@
           "gears": 5,
           "traction": "4x2_delantera",
           "list_price": {
-            "amount": null,
+            "amount": 30373650,
             "currency": "ARS",
-            "as_of": null,
-            "source_id": null,
-            "verification_status": "a_verificar",
-            "verification_note": "a verificar: Volkswagen Argentina no publica una lista de precios fechada en su sitio oficial al 04/12/2026. La única lista oficial ubicada es la de noviembre 2026 ('Precio Lista Neto'), hospedada por un medio, no por la marca; no se carga hasta confirmarla con un concesionario o con la publicación de la lista de diciembre."
+            "as_of": "2026-11-01",
+            "source_id": "vw-ldp-noviembre-2026",
+            "verification_status": "verified",
+            "verification_note": "Lista de noviembre 2026, fuente: Autoblog. El documento oficial de Volkswagen Argentina titula los valores como «Precio Lista Neto». Se reemplaza cuando salga la lista de diciembre 2026. Link: https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf"
           },
-          "notes": null
+          "notes": "La lista de noviembre identifica estas versiones como MY26; la ficha técnica usada es MY27."
         },
         {
           "id": "polo-track-msi",
@@ -7406,14 +7459,14 @@
           "gears": 5,
           "traction": "4x2_delantera",
           "list_price": {
-            "amount": null,
+            "amount": 39479000,
             "currency": "ARS",
-            "as_of": null,
-            "source_id": null,
-            "verification_status": "a_verificar",
-            "verification_note": "a verificar: Volkswagen Argentina no publica una lista de precios fechada en su sitio oficial al 04/12/2026. La única lista oficial ubicada es la de noviembre 2026 ('Precio Lista Neto'), hospedada por un medio, no por la marca; no se carga hasta confirmarla con un concesionario o con la publicación de la lista de diciembre."
+            "as_of": "2026-11-01",
+            "source_id": "vw-ldp-noviembre-2026",
+            "verification_status": "verified",
+            "verification_note": "Lista de noviembre 2026, fuente: Autoblog. El documento oficial de Volkswagen Argentina titula los valores como «Precio Lista Neto». Se reemplaza cuando salga la lista de diciembre 2026. Link: https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf"
           },
-          "notes": null
+          "notes": "La lista de noviembre identifica estas versiones como MY26; la ficha técnica usada es MY27."
         },
         {
           "id": "polo-comfortline-tsi",
@@ -7439,14 +7492,14 @@
           "gears": 6,
           "traction": "4x2_delantera",
           "list_price": {
-            "amount": null,
+            "amount": 45995250,
             "currency": "ARS",
-            "as_of": null,
-            "source_id": null,
-            "verification_status": "a_verificar",
-            "verification_note": "a verificar: Volkswagen Argentina no publica una lista de precios fechada en su sitio oficial al 04/12/2026. La única lista oficial ubicada es la de noviembre 2026 ('Precio Lista Neto'), hospedada por un medio, no por la marca; no se carga hasta confirmarla con un concesionario o con la publicación de la lista de diciembre."
+            "as_of": "2026-11-01",
+            "source_id": "vw-ldp-noviembre-2026",
+            "verification_status": "verified",
+            "verification_note": "Lista de noviembre 2026, fuente: Autoblog. El documento oficial de Volkswagen Argentina titula los valores como «Precio Lista Neto». Se reemplaza cuando salga la lista de diciembre 2026. Link: https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf"
           },
-          "notes": null
+          "notes": "La lista de noviembre identifica estas versiones como MY26; la ficha técnica usada es MY27."
         },
         {
           "id": "polo-highline-tsi",
@@ -7472,14 +7525,14 @@
           "gears": 6,
           "traction": "4x2_delantera",
           "list_price": {
-            "amount": null,
+            "amount": 49750450,
             "currency": "ARS",
-            "as_of": null,
-            "source_id": null,
-            "verification_status": "a_verificar",
-            "verification_note": "a verificar: Volkswagen Argentina no publica una lista de precios fechada en su sitio oficial al 04/12/2026. La única lista oficial ubicada es la de noviembre 2026 ('Precio Lista Neto'), hospedada por un medio, no por la marca; no se carga hasta confirmarla con un concesionario o con la publicación de la lista de diciembre."
+            "as_of": "2026-11-01",
+            "source_id": "vw-ldp-noviembre-2026",
+            "verification_status": "verified",
+            "verification_note": "Lista de noviembre 2026, fuente: Autoblog. El documento oficial de Volkswagen Argentina titula los valores como «Precio Lista Neto». Se reemplaza cuando salga la lista de diciembre 2026. Link: https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf"
           },
-          "notes": null
+          "notes": "La lista de noviembre identifica estas versiones como MY26; la ficha técnica usada es MY27."
         }
       ],
       "dimensions": {
@@ -7603,8 +7656,8 @@
           "source_id": "vw-polo-flyer-my27"
         },
         {
-          "text": "Volkswagen no publica una lista de precios fechada en su web: el precio queda a verificar.",
-          "source_id": null
+          "text": "Los precios de esta ficha son los de la lista de noviembre 2026 publicada por Autoblog (documento oficial de VW, «Precio Lista Neto»). Se reemplazan cuando salga la de diciembre.",
+          "source_id": "vw-ldp-noviembre-2026"
         }
       ],
       "faq": [
@@ -7798,6 +7851,16 @@
           "accessed_at": "2026-12-04",
           "published_at": null,
           "notes": null
+        },
+        {
+          "id": "vw-ldp-noviembre-2026",
+          "name": "Volkswagen Argentina — Lista de precios noviembre 2026 (Precio Lista Neto), publicada por Autoblog",
+          "url": "https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf",
+          "type": "otro",
+          "used_for": "Precios de lista de Polo, Tera, Taos y Amarok (noviembre 2026).",
+          "accessed_at": "2026-12-04",
+          "published_at": "2026-11-05",
+          "notes": "Documento oficial de VW Argentina ('PRECIOS VIGENTES Nov-26'), hospedado por Autoblog el 5/11/2026 (https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf). No está publicado en volkswagen.com.ar. TN transcribió los mismos montos el 18/11/2026. Se reemplaza cuando Volkswagen publique la lista de diciembre 2026."
         }
       ],
       "updated": "2026-12-04",
@@ -7839,12 +7902,12 @@
           "gears": 8,
           "traction": "4x2_delantera",
           "list_price": {
-            "amount": null,
+            "amount": 60438250,
             "currency": "ARS",
-            "as_of": null,
-            "source_id": null,
-            "verification_status": "a_verificar",
-            "verification_note": "a verificar: Volkswagen Argentina no publica una lista de precios fechada en su sitio oficial al 04/12/2026. La única lista oficial ubicada es la de noviembre 2026 ('Precio Lista Neto'), hospedada por un medio, no por la marca; no se carga hasta confirmarla con un concesionario o con la publicación de la lista de diciembre."
+            "as_of": "2026-11-01",
+            "source_id": "vw-ldp-noviembre-2026",
+            "verification_status": "verified",
+            "verification_note": "Lista de noviembre 2026, fuente: Autoblog. El documento oficial de Volkswagen Argentina titula los valores como «Precio Lista Neto». Se reemplaza cuando salga la lista de diciembre 2026. Link: https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf"
           },
           "notes": null
         },
@@ -7872,12 +7935,12 @@
           "gears": 8,
           "traction": "4x2_delantera",
           "list_price": {
-            "amount": null,
+            "amount": 68801400,
             "currency": "ARS",
-            "as_of": null,
-            "source_id": null,
-            "verification_status": "a_verificar",
-            "verification_note": "a verificar: Volkswagen Argentina no publica una lista de precios fechada en su sitio oficial al 04/12/2026. La única lista oficial ubicada es la de noviembre 2026 ('Precio Lista Neto'), hospedada por un medio, no por la marca; no se carga hasta confirmarla con un concesionario o con la publicación de la lista de diciembre."
+            "as_of": "2026-11-01",
+            "source_id": "vw-ldp-noviembre-2026",
+            "verification_status": "verified",
+            "verification_note": "Lista de noviembre 2026, fuente: Autoblog. El documento oficial de Volkswagen Argentina titula los valores como «Precio Lista Neto». Se reemplaza cuando salga la lista de diciembre 2026. Link: https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf"
           },
           "notes": null
         },
@@ -7905,12 +7968,12 @@
           "gears": 8,
           "traction": "4x2_delantera",
           "list_price": {
-            "amount": null,
+            "amount": 69693600,
             "currency": "ARS",
-            "as_of": null,
-            "source_id": null,
-            "verification_status": "a_verificar",
-            "verification_note": "a verificar: Volkswagen Argentina no publica una lista de precios fechada en su sitio oficial al 04/12/2026. La única lista oficial ubicada es la de noviembre 2026 ('Precio Lista Neto'), hospedada por un medio, no por la marca; no se carga hasta confirmarla con un concesionario o con la publicación de la lista de diciembre."
+            "as_of": "2026-11-01",
+            "source_id": "vw-ldp-noviembre-2026",
+            "verification_status": "verified",
+            "verification_note": "Lista de noviembre 2026, fuente: Autoblog. El documento oficial de Volkswagen Argentina titula los valores como «Precio Lista Neto». Se reemplaza cuando salga la lista de diciembre 2026. Link: https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf"
           },
           "notes": null
         }
@@ -8037,8 +8100,8 @@
           "source_id": "vw-taos-flyer-my26"
         },
         {
-          "text": "Volkswagen no publica una lista de precios fechada en su web: el precio queda a verificar.",
-          "source_id": null
+          "text": "Los precios de esta ficha son los de la lista de noviembre 2026 publicada por Autoblog (documento oficial de VW, «Precio Lista Neto»). Se reemplazan cuando salga la de diciembre.",
+          "source_id": "vw-ldp-noviembre-2026"
         }
       ],
       "faq": [
@@ -8232,6 +8295,16 @@
           "accessed_at": "2026-12-04",
           "published_at": null,
           "notes": null
+        },
+        {
+          "id": "vw-ldp-noviembre-2026",
+          "name": "Volkswagen Argentina — Lista de precios noviembre 2026 (Precio Lista Neto), publicada por Autoblog",
+          "url": "https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf",
+          "type": "otro",
+          "used_for": "Precios de lista de Polo, Tera, Taos y Amarok (noviembre 2026).",
+          "accessed_at": "2026-12-04",
+          "published_at": "2026-11-05",
+          "notes": "Documento oficial de VW Argentina ('PRECIOS VIGENTES Nov-26'), hospedado por Autoblog el 5/11/2026 (https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf). No está publicado en volkswagen.com.ar. TN transcribió los mismos montos el 18/11/2026. Se reemplaza cuando Volkswagen publique la lista de diciembre 2026."
         }
       ],
       "updated": "2026-12-04",
@@ -8520,16 +8593,16 @@
         }
       ],
       "image": {
-        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/2023_Renault_Kwid_Iconic_%28Colombia%29_front_view_01.png",
-        "page_url": "https://commons.wikimedia.org/wiki/File:2023_Renault_Kwid_Iconic_%28Colombia%29_front_view_01.png",
-        "author": "Autosdeprimera",
-        "license": "cc-by-3.0",
-        "license_url": "https://creativecommons.org/licenses/by/3.0/",
-        "attribution_html": "Foto: Autosdeprimera, Renault Kwid Iconic 2023 (Colombia), Wikimedia Commons, CC BY 3.0.",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Renault_Kwid_-_Facelift_(2026).png",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Renault_Kwid_-_Facelift_(2026).png",
+        "author": "(G)jabz",
+        "license": "cc0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution_html": "Foto: (G)jabz, Renault Kwid facelift 2026, Wikimedia Commons, CC0.",
         "source_name": "Wikimedia Commons",
-        "alt": "Renault Kwid Iconic, vista frontal.",
+        "alt": "Renault Kwid rediseño 2026, vista delantera tres cuartos.",
         "represents_argentine_market_spec": false,
-        "notes": "Muestra el Kwid anterior al restyling de diciembre de 2026, fotografiado en Colombia. Reemplazar cuando haya una foto libre del nuevo Kwid.",
+        "notes": "Muestra el facelift 2026 (el diseño del Nuevo Kwid lanzado en Argentina en diciembre de 2026). La unidad tiene patente de India (Kerala); no se confirma que coincida en ruedas o detalle con la especificación argentina.",
         "verification_status": "verified"
       },
       "related_models": [
@@ -8664,6 +8737,16 @@
           "accessed_at": "2026-12-04",
           "published_at": null,
           "notes": null
+        },
+        {
+          "id": "commons-kwid-facelift-2026",
+          "name": "Wikimedia Commons — Renault Kwid facelift 2026",
+          "url": "https://commons.wikimedia.org/wiki/File:Renault_Kwid_-_Facelift_(2026).png",
+          "type": "wikimedia",
+          "used_for": "Imagen de la ficha (autor (G)jabz, CC0).",
+          "accessed_at": "2026-12-04",
+          "published_at": "2026-08-26",
+          "notes": "Facelift 2026 fotografiado en India; no se confirma la especificación argentina."
         }
       ],
       "updated": "2026-12-04",
@@ -10118,11 +10201,11 @@
           "traction": "4x2_delantera",
           "list_price": {
             "amount": null,
-            "currency": "ARS",
+            "currency": "USD",
             "as_of": null,
-            "source_id": null,
+            "source_id": "baic-bj30-4x2-autossan",
             "verification_status": "a_verificar",
-            "verification_note": "a verificar: BAIC Argentina publica precios en dólares y su sitio (baic.com.ar/precios) no respondió el 04/12/2026. El esquema exige montos en ARS de fuente oficial fechada."
+            "verification_note": "BAIC Argentina publica sus precios de lista en dólares estadounidenses, no en pesos; no se convierten a ARS. Ni baic.com.ar ni el concesionario oficial Grupo Autossan informan un monto en sus sitios (baic.com.ar/precios responde 404; Autossan pide cotizar con un asesor). Medios citan listas en USD con cifras que no coinciden: p. ej. US$ 35.800 (4x2) y US$ 42.500 o US$ 45.700 (4x4) en notas de 2026, y US$ 32.500 como valor de entrada en La Nación del 13/11/2026. El monto queda a verificar hasta una lista oficial fechada."
           },
           "notes": "BAIC declara potencias en HP: motor térmico 156 HP, eléctrico 174 HP y 315 Nm, combinada 330 HP. No se convierten a CV para no alterar el dato oficial."
         },
@@ -10151,11 +10234,11 @@
           "traction": "awd",
           "list_price": {
             "amount": null,
-            "currency": "ARS",
+            "currency": "USD",
             "as_of": null,
-            "source_id": null,
+            "source_id": "baic-bj30-4x4-autossan",
             "verification_status": "a_verificar",
-            "verification_note": "a verificar: BAIC Argentina publica precios en dólares y su sitio (baic.com.ar/precios) no respondió el 04/12/2026. El esquema exige montos en ARS de fuente oficial fechada."
+            "verification_note": "BAIC Argentina publica sus precios de lista en dólares estadounidenses, no en pesos; no se convierten a ARS. Ni baic.com.ar ni el concesionario oficial Grupo Autossan informan un monto en sus sitios (baic.com.ar/precios responde 404; Autossan pide cotizar con un asesor). Medios citan listas en USD con cifras que no coinciden: p. ej. US$ 35.800 (4x2) y US$ 42.500 o US$ 45.700 (4x4) en notas de 2026, y US$ 32.500 como valor de entrada en La Nación del 13/11/2026. El monto queda a verificar hasta una lista oficial fechada."
           },
           "notes": "Potencias declaradas en HP: térmico 156 HP; eléctrico delantero 174 HP / 315 Nm y trasero 74 HP / 135 Nm; combinada 404 HP. 0-100 km/h en 6,9 s."
         }
@@ -10279,8 +10362,8 @@
           "source_id": "ley-15558-art33"
         },
         {
-          "text": "La marca publica precios en dólares: el valor en pesos depende de la cotización y del concesionario.",
-          "source_id": null
+          "text": "BAIC Argentina publica los precios en dólares, no en pesos: no se convierten. Al 4/12/2026 ni la marca ni Autossan informan un monto en sus sitios, y los valores que circulan en medios no coinciden.",
+          "source_id": "baic-bj30-4x2-autossan"
         },
         {
           "text": "Los datos técnicos provienen del sitio de un concesionario oficial, porque el sitio de la marca no respondió el día de la consulta.",
@@ -10352,16 +10435,16 @@
         }
       ],
       "image": {
-        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Beijing_BJ30%2C_front_1.jpg",
-        "page_url": "https://commons.wikimedia.org/wiki/File:Beijing_BJ30%2C_front_1.jpg",
-        "author": "Nortoncc1",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/2026_BAIC_BJ30e_LV5_in_Argentina.png",
+        "page_url": "https://commons.wikimedia.org/wiki/File:2026_BAIC_BJ30e_LV5_in_Argentina.png",
+        "author": "Elcondelvp",
         "license": "cc-by-sa-4.0",
         "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "attribution_html": "Foto: Nortoncc1, Beijing BJ30, Wikimedia Commons, CC BY-SA 4.0.",
+        "attribution_html": "Foto: Elcondelvp, BAIC BJ30e LV5 2026 en Argentina, Wikimedia Commons, CC BY-SA 4.0.",
         "source_name": "Wikimedia Commons",
-        "alt": "BAIC (Beijing) BJ30, vista frontal.",
-        "represents_argentine_market_spec": false,
-        "notes": "Unidad fotografiada fuera de la Argentina (febrero de 2023), con la marca Beijing.",
+        "alt": "BAIC BJ30 híbrido fotografiado en Argentina, vista delantera tres cuartos.",
+        "represents_argentine_market_spec": true,
+        "notes": "Reemplaza una foto de un Beijing BJ30 tomada fuera de la Argentina (2023). Unidad 2026 fotografiada en el mercado argentino.",
         "verification_status": "verified"
       },
       "related_models": [
@@ -10395,7 +10478,7 @@
           "used_for": "Ficha técnica, equipamiento y consumo de la versión 4x2.",
           "accessed_at": "2026-12-04",
           "published_at": null,
-          "notes": "La página indica 'Datos oficiales de BAIC Argentina'. Página de la marca: https://baic.com.ar/baic-bj30-4x2/ (sin respuesta el 04/12/2026)."
+          "notes": "La página indica 'Datos oficiales de BAIC Argentina'. Página de la marca: https://baic.com.ar/baic-bj30-4x2/ (sin respuesta el 04/12/2026). Fuente citada para ficha técnica y equipamiento, según lo aprobado por el Director (4/12/2026). Precios: Autossan no publica montos («precio a consultar»). BAIC Argentina los publica en dólares, pero no hay un listado oficial fechado verificable en sus sitios al 04/12/2026."
         },
         {
           "id": "baic-bj30-4x4-autossan",
@@ -10405,7 +10488,7 @@
           "used_for": "Ficha técnica y equipamiento de la versión 4x4.",
           "accessed_at": "2026-12-04",
           "published_at": null,
-          "notes": "Página de la marca: https://baic.com.ar/baic-bj30 (sin respuesta el 04/12/2026)."
+          "notes": "Página de la marca: https://baic.com.ar/baic-bj30 (sin respuesta el 04/12/2026). Fuente citada para ficha técnica y equipamiento, según lo aprobado por el Director (4/12/2026). Precios: Autossan no publica montos («precio a consultar»). BAIC Argentina los publica en dólares, pero no hay un listado oficial fechado verificable en sus sitios al 04/12/2026."
         },
         {
           "id": "siomaa-2025-12",
@@ -10486,6 +10569,16 @@
           "accessed_at": "2026-12-04",
           "published_at": null,
           "notes": null
+        },
+        {
+          "id": "commons-bj30-argentina-2026",
+          "name": "Wikimedia Commons — BAIC BJ30e LV5 2026 en Argentina",
+          "url": "https://commons.wikimedia.org/wiki/File:2026_BAIC_BJ30e_LV5_in_Argentina.png",
+          "type": "wikimedia",
+          "used_for": "Imagen de la ficha (autor Elcondelvp, CC BY-SA 4.0).",
+          "accessed_at": "2026-12-04",
+          "published_at": "2026-08-05",
+          "notes": "Unidad 2026 fotografiada en el mercado argentino."
         }
       ],
       "updated": "2026-12-04",
@@ -10531,16 +10624,6 @@
       "used_for": "Motor 2.8 de 224 CV y 550 Nm; equipamiento de la GR-Sport.",
       "accessed_at": "2026-12-04",
       "published_at": "2026-10-01",
-      "notes": null
-    },
-    {
-      "id": "toyota-hub-hilux",
-      "name": "Toyota Argentina - Hub de Recursos Hilux",
-      "url": "https://www.toyota.com.ar/descubri/newsroom/hub-de-recursos/modelos/hilux-hub-de-recursos",
-      "type": "press_oficial",
-      "used_for": "Imagen oficial de la ficha.",
-      "accessed_at": "2026-12-04",
-      "published_at": null,
       "notes": null
     },
     {
@@ -11052,6 +11135,46 @@
       "accessed_at": "2026-12-04",
       "published_at": null,
       "notes": "Página de la marca: https://baic.com.ar/baic-bj30 (sin respuesta el 04/12/2026)."
+    },
+    {
+      "id": "vw-ldp-noviembre-2026",
+      "name": "Volkswagen Argentina — Lista de precios noviembre 2026 (Precio Lista Neto), publicada por Autoblog",
+      "url": "https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf",
+      "type": "otro",
+      "used_for": "Precios de lista de Polo, Tera, Taos y Amarok (noviembre 2026).",
+      "accessed_at": "2026-12-04",
+      "published_at": "2026-11-05",
+      "notes": "Documento oficial de VW Argentina ('PRECIOS VIGENTES Nov-26'), hospedado por Autoblog el 5/11/2026 (https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf). No está publicado en volkswagen.com.ar. TN transcribió los mismos montos el 18/11/2026. Se reemplaza cuando Volkswagen publique la lista de diciembre 2026."
+    },
+    {
+      "id": "commons-hilux-dx-2024",
+      "name": "Wikimedia Commons — Toyota HiLux 4x4 DX 2.4 TDI 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Toyota_HiLux_4x4_DX_2.4_TDI_2024.jpg",
+      "type": "wikimedia",
+      "used_for": "Imagen de la ficha (autor Just a Man, CC BY 4.0).",
+      "accessed_at": "2026-12-04",
+      "published_at": "2026-06-10",
+      "notes": "Metadatos de Commons: «2024 Toyota HiLux 4x4 DX 2.4 TDI (built in Argentina)»."
+    },
+    {
+      "id": "commons-kwid-facelift-2026",
+      "name": "Wikimedia Commons — Renault Kwid facelift 2026",
+      "url": "https://commons.wikimedia.org/wiki/File:Renault_Kwid_-_Facelift_(2026).png",
+      "type": "wikimedia",
+      "used_for": "Imagen de la ficha (autor (G)jabz, CC0).",
+      "accessed_at": "2026-12-04",
+      "published_at": "2026-08-26",
+      "notes": "Facelift 2026 fotografiado en India; no se confirma la especificación argentina."
+    },
+    {
+      "id": "commons-bj30-argentina-2026",
+      "name": "Wikimedia Commons — BAIC BJ30e LV5 2026 en Argentina",
+      "url": "https://commons.wikimedia.org/wiki/File:2026_BAIC_BJ30e_LV5_in_Argentina.png",
+      "type": "wikimedia",
+      "used_for": "Imagen de la ficha (autor Elcondelvp, CC BY-SA 4.0).",
+      "accessed_at": "2026-12-04",
+      "published_at": "2026-08-05",
+      "notes": "Unidad 2026 fotografiada en el mercado argentino."
     }
   ]
 }

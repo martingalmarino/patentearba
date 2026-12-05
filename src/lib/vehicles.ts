@@ -9,6 +9,8 @@ export type VehiclePriceReference = {
   entry_version: string;
   price_date: string;
   type: string;
+  /** Por defecto ARS. USD solo si la terminal publica el precio en dólares (no se convierte). */
+  currency?: "ARS" | "USD";
 };
 
 /** null = dato no verificado en fuente oficial (la ficha no lo muestra). */
@@ -121,11 +123,23 @@ export function isPickup(vehicle: Vehicle): boolean {
   return vehicle.body_type.toLowerCase().includes("pick-up");
 }
 
+export function priceFormatter(currency: "ARS" | "USD" = "ARS"): Intl.NumberFormat {
+  if (currency === "USD") {
+    return new Intl.NumberFormat("es-AR", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 0,
+    });
+  }
+  return moneyFormatter;
+}
+
 export function formatPriceRange(vehicle: Vehicle): string {
-  const { from, to } = vehicle.price_reference;
+  const { from, to, currency = "ARS" } = vehicle.price_reference;
+  const fmt = priceFormatter(currency);
   if (from == null) return "A verificar";
-  if (to == null || to === from) return `Desde ${moneyFormatter.format(from)}`;
-  return `${moneyFormatter.format(from)} a ${moneyFormatter.format(to)}`;
+  if (to == null || to === from) return `Desde ${fmt.format(from)}`;
+  return `${fmt.format(from)} a ${fmt.format(to)}`;
 }
 
 export function formatRegistrations(value: number | null): string {

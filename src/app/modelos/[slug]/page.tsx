@@ -115,7 +115,7 @@ export default async function ModeloPage({
       ? {
           offers: {
             "@type": "AggregateOffer",
-            priceCurrency: "ARS",
+            priceCurrency: vehicle.price_reference.currency ?? "ARS",
             lowPrice: vehicle.price_reference.from,
             ...(vehicle.price_reference.to != null
               ? { highPrice: vehicle.price_reference.to }

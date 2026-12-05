@@ -11,7 +11,12 @@ import vehiclesV2Data from "@/data/vehicles-v2.json";
 /** schema_version del archivo de vehículos */
 export const VEHICLE_SCHEMA_VERSION = "2.0.0";
 
-export type CurrencyCode = "ARS";
+/**
+ * ARS es la moneda por defecto del dataset (valuación fiscal y casi todos los precios de lista).
+ * USD se admite solo en MoneyAmount cuando la terminal publica el precio de lista en dólares
+ * (caso BAIC Argentina). Nunca se convierte a pesos.
+ */
+export type CurrencyCode = "ARS" | "USD";
 export type VerificationStatus = "verified" | "a_verificar" | "no_aplica";
 
 export type SourceType =

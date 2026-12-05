@@ -71,7 +71,8 @@
         "to": 90178000,
         "entry_version": "Cabina Simple DX 4x2 MT",
         "price_date": "2026-12-04",
-        "type": "precio sugerido de lista"
+        "type": "precio sugerido de lista",
+        "currency": "ARS"
       },
       "technical_specs": {
         "engine": "Toyota 2GD 2.4 turbodiésel / Toyota 1GD 2.8 turbodiésel",
@@ -109,7 +110,8 @@
         "to": 49020000,
         "entry_version": "Like 1.3 MT",
         "price_date": "2026-12-01",
-        "type": "precio sugerido de lista"
+        "type": "precio sugerido de lista",
+        "currency": "ARS"
       },
       "technical_specs": {
         "engine": "1.3 Firefly",
@@ -147,7 +149,8 @@
         "to": 87101380,
         "entry_version": "XL Cabina Simple 4x2",
         "price_date": "2026-12-04",
-        "type": "precio sugerido de lista"
+        "type": "precio sugerido de lista",
+        "currency": "ARS"
       },
       "technical_specs": {
         "engine": "2.0 Turbo diésel / 2.0 Bi-Turbo diésel / 3.0 V6 turbodiésel",
@@ -185,7 +188,8 @@
         "to": 51350000,
         "entry_version": "Like MT (AM27)",
         "price_date": "2026-12-01",
-        "type": "precio sugerido de lista"
+        "type": "precio sugerido de lista",
+        "currency": "ARS"
       },
       "technical_specs": {
         "engine": "1.3 GSE / 1.0 Turbo 200 (T200)",
@@ -223,7 +227,8 @@
         "to": 63471200,
         "entry_version": "Territory SEL",
         "price_date": "2026-12-04",
-        "type": "precio sugerido de lista"
+        "type": "precio sugerido de lista",
+        "currency": "ARS"
       },
       "technical_specs": {
         "engine": "1.8L EcoBoost / 1.5L GTDI Híbrido (ciclo Miller)",
@@ -257,11 +262,12 @@
       "meta_description": "Mirá el precio y ficha técnica de Volkswagen Amarok y estimá su patente ARBA en Provincia de Buenos Aires.",
       "short_description": "La Amarok se fabrica en Pacheco y fue la 6.ª más patentada en 2025 y en el acumulado 2026. Hay versiones 2.0 TDI de 140 y 180 CV y versiones V6 de 258 CV con tracción integral permanente. Como pick-up, para ARBA tributa por el inciso A salvo que se acredite uso económico.",
       "price_reference": {
-        "from": null,
-        "to": null,
-        "entry_version": "a verificar",
-        "price_date": "a verificar",
-        "type": "precio sugerido de lista (a verificar: sin lista oficial fechada)"
+        "from": 53133050,
+        "to": 94683600,
+        "entry_version": "2.0 TDI Trendline 4x2 MT",
+        "price_date": "2026-11-01",
+        "type": "precio de lista noviembre 2026 (documento oficial de VW publicado por Autoblog; Precio Lista Neto). Se reemplaza cuando salga la lista de diciembre.",
+        "currency": "ARS"
       },
       "technical_specs": {
         "engine": "2.0 TDI / 3.0 V6 TDI",
@@ -295,11 +301,12 @@
       "meta_description": "Consultá precio, versiones y ficha técnica del Volkswagen Tera y estimá cuánto pagaría de patente ARBA.",
       "short_description": "El Tera es el crossover compacto de Volkswagen y ya es el 7.° modelo más patentado del acumulado enero-noviembre 2026. Tiene una versión de entrada 1.6 MSI manual y versiones 1.0 TSI con caja automática. Para ARBA es un automóvil o rural y tributa por el inciso A.",
       "price_reference": {
-        "from": null,
-        "to": null,
-        "entry_version": "a verificar",
-        "price_date": "a verificar",
-        "type": "precio sugerido de lista (a verificar: sin lista oficial fechada)"
+        "from": 38625400,
+        "to": 49126350,
+        "entry_version": "Trend 1.6 MSI MT",
+        "price_date": "2026-11-01",
+        "type": "precio de lista noviembre 2026 (documento oficial de VW publicado por Autoblog; Precio Lista Neto). Se reemplaza cuando salga la lista de diciembre.",
+        "currency": "ARS"
       },
       "technical_specs": {
         "engine": "1.6 MSI / 1.0 170 TSI",
@@ -337,7 +344,8 @@
         "to": null,
         "entry_version": "Precio 'desde' publicado por Chevrolet (versión no especificada)",
         "price_date": "2026-12-04",
-        "type": "precio sugerido de lista"
+        "type": "precio sugerido de lista",
+        "currency": "ARS"
       },
       "technical_specs": {
         "engine": "1.2 Turbo",
@@ -375,7 +383,8 @@
         "to": null,
         "entry_version": "Precio 'desde' publicado por Chevrolet (versión no especificada)",
         "price_date": "2026-12-04",
-        "type": "precio sugerido de lista"
+        "type": "precio sugerido de lista",
+        "currency": "ARS"
       },
       "technical_specs": {
         "engine": "1.0 Turbo",
@@ -413,7 +422,8 @@
         "to": 43255000,
         "entry_version": "Hatchback XS 1.5 CVT",
         "price_date": "2026-12-04",
-        "type": "precio sugerido de lista"
+        "type": "precio sugerido de lista",
+        "currency": "ARS"
       },
       "technical_specs": {
         "engine": "2NR-FE 1.5 naftero",
@@ -451,7 +461,8 @@
         "to": 62610000,
         "entry_version": "Like T200 (AM27)",
         "price_date": "2026-12-01",
-        "type": "precio sugerido de lista"
+        "type": "precio sugerido de lista",
+        "currency": "ARS"
       },
       "technical_specs": {
         "engine": "1.0 Turbo 200 (T200)",
@@ -489,7 +500,8 @@
         "to": 64083000,
         "entry_version": "XLI 2.0 CVT",
         "price_date": "2026-12-04",
-        "type": "precio sugerido de lista"
+        "type": "precio sugerido de lista",
+        "currency": "ARS"
       },
       "technical_specs": {
         "engine": "2.0 naftero / 1.8 naftero + motor eléctrico (híbrido autorrecargable)",
@@ -527,7 +539,8 @@
         "to": 54528000,
         "entry_version": "XLI 1.5 CVT",
         "price_date": "2026-12-04",
-        "type": "precio sugerido de lista"
+        "type": "precio sugerido de lista",
+        "currency": "ARS"
       },
       "technical_specs": {
         "engine": "1.5 naftero / 1.5 naftero + motor eléctrico (híbrido autorrecargable)",
@@ -561,11 +574,12 @@
       "meta_description": "Conocé precio y ficha técnica del Volkswagen Polo y obtené una estimación de patente ARBA.",
       "short_description": "El Polo fue el 7.° auto más patentado de 2025. La gama MY27 va de las versiones Robust y Track con motor 1.6 MSI manual a Comfortline y Highline con 1.0 TSI automático. Para ARBA es un automóvil: tributa por la escala progresiva del inciso A.",
       "price_reference": {
-        "from": null,
-        "to": null,
-        "entry_version": "a verificar",
-        "price_date": "a verificar",
-        "type": "precio sugerido de lista (a verificar: sin lista oficial fechada)"
+        "from": 30373650,
+        "to": 49750450,
+        "entry_version": "Robust 1.6 MSI MT",
+        "price_date": "2026-11-01",
+        "type": "precio de lista noviembre 2026 (documento oficial de VW publicado por Autoblog; Precio Lista Neto). Se reemplaza cuando salga la lista de diciembre.",
+        "currency": "ARS"
       },
       "technical_specs": {
         "engine": "1.6 MSI / 1.0 170 TSI",
@@ -599,11 +613,12 @@
       "meta_description": "Consultá precios de Volkswagen Taos, ficha técnica y estimación de patente ARBA en Buenos Aires.",
       "short_description": "El Taos se fabrica en Pacheco y en su versión MY26 usa un 1.4 TSI de 150 CV con caja Tiptronic de 8 marchas. Fue el 10.° más patentado de 2025. Para ARBA es un automóvil o rural, así que tributa por la escala progresiva del inciso A.",
       "price_reference": {
-        "from": null,
-        "to": null,
-        "entry_version": "a verificar",
-        "price_date": "a verificar",
-        "type": "precio sugerido de lista (a verificar: sin lista oficial fechada)"
+        "from": 60438250,
+        "to": 69693600,
+        "entry_version": "Comfortline 250 TSI AT",
+        "price_date": "2026-11-01",
+        "type": "precio de lista noviembre 2026 (documento oficial de VW publicado por Autoblog; Precio Lista Neto). Se reemplaza cuando salga la lista de diciembre.",
+        "currency": "ARS"
       },
       "technical_specs": {
         "engine": "1.4 250 TSI",
@@ -641,7 +656,8 @@
         "to": null,
         "entry_version": "Techno 1.0 SCe",
         "price_date": "2026-12-04",
-        "type": "precio sugerido de lista"
+        "type": "precio sugerido de lista",
+        "currency": "ARS"
       },
       "technical_specs": {
         "engine": "1.0 SCe 12v (3 cilindros)",
@@ -679,7 +695,8 @@
         "to": 50660000,
         "entry_version": "Evolution 156 MT",
         "price_date": "2026-11-01 y 2026-12-04",
-        "type": "precio sugerido de lista"
+        "type": "precio sugerido de lista",
+        "currency": "ARS"
       },
       "technical_specs": {
         "engine": "1.6 SCe 16v / 1.0 TCe 12v turbo",
@@ -717,7 +734,8 @@
         "to": 88480000,
         "entry_version": "Sport T270 AT6 4x2",
         "price_date": "2026-12-01",
-        "type": "precio sugerido de lista"
+        "type": "precio sugerido de lista",
+        "currency": "ARS"
       },
       "technical_specs": {
         "engine": "1.3 T270 turbo / 2.0 turbo",
@@ -755,7 +773,8 @@
         "to": 50940000,
         "entry_version": "Stepway 1.6 SCe (pasajeros)",
         "price_date": "2026-12-04",
-        "type": "precio sugerido de lista"
+        "type": "precio sugerido de lista",
+        "currency": "ARS"
       },
       "technical_specs": {
         "engine": "1.6 SCe",
@@ -793,7 +812,8 @@
         "to": null,
         "entry_version": "a verificar",
         "price_date": "a verificar",
-        "type": "precio sugerido de lista (a verificar: sin lista oficial fechada)"
+        "type": "precio de lista en USD (a verificar: la marca lo publica en dólares, sin monto oficial fechado; no se convierte a pesos)",
+        "currency": "USD"
       },
       "technical_specs": {
         "engine": "1.5 turbo naftero híbrido, con uno (4x2) o dos (4x4) motores eléctricos: 330 a 404 HP y 550 a 685 Nm combinados (datos en HP de BAIC)",
@@ -859,9 +879,9 @@
       "used_for": "precios de Cronos, 208, 2008 y Compass (listas oficiales con vigencia desde el 01/12/2026)"
     },
     {
-      "name": "Volkswagen Argentina",
-      "url": "https://www.volkswagen.com.ar",
-      "used_for": "fichas técnicas de Amarok, Tera, Polo y Taos (sin lista de precios oficial fechada)"
+      "name": "Volkswagen Argentina — lista noviembre 2026 (via Autoblog)",
+      "url": "https://autoblog.com.ar/wp-content/uploads/2026/11/LDP-Noviembre-2026.pdf",
+      "used_for": "precios de lista noviembre 2026 (Precio Lista Neto) de Amarok, Tera, Polo y Taos; se reemplaza con la lista de diciembre cuando salga. Fichas técnicas: flyers oficiales en volkswagen.com.ar"
     },
     {
       "name": "Chevrolet Argentina",
@@ -876,7 +896,7 @@
     {
       "name": "BAIC Argentina (concesionario oficial Grupo Autossan)",
       "url": "https://baic.grupoautossan.com.ar/modelos/bj30-4x2/",
-      "used_for": "ficha técnica del BJ30"
+      "used_for": "ficha técnica del BJ30. Precios: la marca los publica en USD; Autossan no informa montos (a verificar, sin conversión a pesos)"
     }
   ]
 }
