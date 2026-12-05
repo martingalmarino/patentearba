@@ -9,10 +9,13 @@ import {
 import { SITE_URL } from "@/lib/site";
 import { imageObjectJsonLd } from "@/lib/vehicle-schema";
 import {
+  bodyFilterId,
+  bodyFilterLabel,
   getAllVehicles,
   getVehicleImage,
   vehicleDisplayName,
   vehiclesDataset,
+  type BodyFilterId,
 } from "@/lib/vehicles";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -56,6 +59,23 @@ const collectionLd = {
   },
 };
 
+const FILTER_ORDER: BodyFilterId[] = [
+  "suv",
+  "pickup",
+  "hatchback",
+  "sedan",
+  "utilitario",
+  "otro",
+];
+
+const filterCounts = vehicles.reduce<Partial<Record<BodyFilterId, number>>>((counts, vehicle) => {
+  const id = bodyFilterId(vehicle.body_type);
+  counts[id] = (counts[id] ?? 0) + 1;
+  return counts;
+}, {});
+
+const activeFilters = FILTER_ORDER.filter((id) => (filterCounts[id] ?? 0) > 0);
+
 const credited = vehicles.flatMap((vehicle) => {
   const image = getVehicleImage(vehicle);
   return image ? [{ vehicle, image }] : [];
@@ -87,13 +107,31 @@ export default function ModelosIndexPage() {
         </p>
       </header>
 
-      <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {vehicles.map((vehicle, index) => (
-          <li key={vehicle.slug}>
-            <VehicleCard vehicle={vehicle} priority={index < 2} />
-          </li>
-        ))}
-      </ul>
+      <div className="modelos-browser">
+        <div className="mt-8 flex flex-wrap gap-2" role="radiogroup" aria-label="Filtrar por tipo">
+          <input className="tipo-input" type="radio" name="tipo" id="tipo-todos" defaultChecked />
+          <label className="tipo-label" htmlFor="tipo-todos">
+            Todos <span className="tabular-nums">{vehicles.length}</span>
+          </label>
+          {activeFilters.map((id) => (
+            <span key={id} className="contents">
+              <input className="tipo-input" type="radio" name="tipo" id={`tipo-${id}`} />
+              <label className="tipo-label" htmlFor={`tipo-${id}`}>
+                {bodyFilterLabel(id)}{" "}
+                <span className="tabular-nums">{filterCounts[id]}</span>
+              </label>
+            </span>
+          ))}
+        </div>
+
+        <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {vehicles.map((vehicle, index) => (
+            <li key={vehicle.slug} data-tipo={bodyFilterId(vehicle.body_type)}>
+              <VehicleCard vehicle={vehicle} priority={index < 2} />
+            </li>
+          ))}
+        </ul>
+      </div>
 
       <p className="mt-8 max-w-3xl text-sm leading-relaxed text-muted">
         {vehiclesDataset.selection_method} Actualizado{" "}

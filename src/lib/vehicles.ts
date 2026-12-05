@@ -1,9 +1,9 @@
 import vehiclesData from "@/data/vehicles-top-sales-2025-2026.json";
 import vehicleExtendedData from "@/data/vehicle-extended.json";
+import vehicleExtendedExample from "@/data/vehicle-extended.example.json";
 import vehicleMediaData from "@/data/vehicle-media.json";
 import { moneyFormatter, numberFormatter } from "@/lib/calc";
-import { VEHICLE_EXTENDED_SAMPLE } from "@/data/vehicle-extended.sample";
-import type { VehicleExtended } from "@/lib/vehicle-extended";
+import type { VehicleExtendedFile, VehicleV2 } from "@/lib/vehicle-extended";
 
 export type VehiclePriceReference = {
   from: number;
@@ -101,13 +101,14 @@ const data = vehiclesData as {
 };
 
 const media = vehicleMediaData as Record<string, VehicleImage>;
-const extended = vehicleExtendedData as Record<string, VehicleExtended>;
+const publishedExtended = (vehicleExtendedData as VehicleExtendedFile).vehicles;
+const exampleExtended = (vehicleExtendedExample as VehicleExtendedFile).vehicles;
 
 /**
- * Los datos de EJEMPLO de la maqueta solo se usan en previews de Vercel (o con
- * EXTENDED_SAMPLE=1 en local). Nunca en producción.
+ * El ejemplo del esquema (hoy, Ford Territory) solo se fusiona en previews de
+ * Vercel o con EXTENDED_SAMPLE=1. vehicle-extended.json es lo que se publica.
  */
-const useExtendedSample =
+const useExtendedExample =
   process.env.EXTENDED_SAMPLE === "1" || process.env.VERCEL_ENV === "preview";
 
 export const vehiclesDataset = data.dataset;
@@ -131,16 +132,42 @@ export function getVehicleImage(vehicle: Vehicle): VehicleImage | undefined {
   return image;
 }
 
-export function getVehicleExtended(
+export function getVehicleProfile(
   vehicle: Vehicle,
-): { data: VehicleExtended; isSample: boolean } | undefined {
-  const real = extended[vehicle.id];
-  if (real) return { data: real, isSample: false };
-  if (useExtendedSample) {
-    const sample = VEHICLE_EXTENDED_SAMPLE[vehicle.id];
-    if (sample) return { data: sample, isSample: true };
+): { data: VehicleV2; isExample: boolean } | undefined {
+  const published = publishedExtended[vehicle.id];
+  if (published) return { data: published, isExample: false };
+  if (useExtendedExample) {
+    const example = exampleExtended[vehicle.id];
+    if (example) return { data: example, isExample: true };
   }
   return undefined;
+}
+
+export type BodyFilterId = "suv" | "pickup" | "hatchback" | "sedan" | "utilitario" | "otro";
+
+const BODY_FILTER_LABEL: Record<BodyFilterId, string> = {
+  suv: "SUV",
+  pickup: "Pick-up",
+  hatchback: "Hatchback",
+  sedan: "Sedán",
+  utilitario: "Utilitario",
+  otro: "Otros",
+};
+
+/** Grupo de filtro derivado de body_type. Un modelo nuevo no requiere código nuevo. */
+export function bodyFilterId(bodyType: string): BodyFilterId {
+  const value = bodyType.toLowerCase();
+  if (value.includes("pick-up") || value.includes("pickup")) return "pickup";
+  if (value.includes("furg") || value.includes("utilitario")) return "utilitario";
+  if (value.includes("suv") || value.includes("crossover")) return "suv";
+  if (value.includes("hatch")) return "hatchback";
+  if (value.includes("sedán") || value.includes("sedan")) return "sedan";
+  return "otro";
+}
+
+export function bodyFilterLabel(id: BodyFilterId): string {
+  return BODY_FILTER_LABEL[id];
 }
 
 export function getPopularVehicles(limit = 6): Vehicle[] {

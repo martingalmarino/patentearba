@@ -52,11 +52,11 @@
     "srcSmall": "/images/modelos/ford-territory-600.webp",
     "width": 1200,
     "height": 800,
-    "alt": "Ford Territory rojo, vista frontal tres cuartos",
-    "credit": "RL GNZLZ",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Ford_Territory_1.5_GTDi_Titanium.jpg",
+    "alt": "Ford Territory Titanium (facelift) fotografiada en Argentina, vista exterior.",
+    "credit": "Elcondelvp",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026_Ford_Territory_Titanium_(facelift)_in_Argentina.jpg",
     "modified": true
   },
   "volkswagen-amarok": {
@@ -141,18 +141,6 @@
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toyota_Corolla_Cross_HEV_XEi_2025.jpg",
-    "modified": true
-  },
-  "toyota-yaris-cross": {
-    "src": "/images/modelos/toyota-yaris-cross-1200.webp",
-    "srcSmall": "/images/modelos/toyota-yaris-cross-600.webp",
-    "width": 1200,
-    "height": 800,
-    "alt": "Toyota Yaris Cross blanco, vista frontal tres cuartos",
-    "credit": "TTTNIS",
-    "license": "CC0",
-    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024-2026_Toyota_Yaris_Cross_Hybrid_G.jpg",
     "modified": true
   },
   "volkswagen-polo": {
