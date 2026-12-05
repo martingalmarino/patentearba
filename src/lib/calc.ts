@@ -34,6 +34,20 @@ export const MUNICIPAL_MAX_MODEL_YEAR = 2015;
 /** Ley 15.558, art. 35: coeficiente sobre el valor ACARA/valuación fiscal de usados. */
 export const USED_BASE_COEFFICIENT = 0.95;
 
+/**
+ * Pendiente de confirmar con una boleta real qué número publica ARBA.
+ * true: el valor cargado es la valuación fiscal y se aplica el art. 35
+ * (× USED_BASE_COEFFICIENT). El resultado avisa que, si la boleta ya muestra
+ * la base imponible, el monto real puede ser mayor.
+ * false: el valor cargado ya es la base imponible. No se aplica el coeficiente
+ * y no se muestra el aviso. Para confirmar lo contrario, cambiá solo esta constante.
+ */
+export const TREAT_INPUT_AS_FISCAL_VALUE = true;
+
+export const BASE_INPUT_NOTICE = `Este cálculo aplica el art. 35 (valuación fiscal × ${USED_BASE_COEFFICIENT
+  .toString()
+  .replace(".", ",")}). Si la boleta o la consulta de ARBA ya muestra la base imponible, el monto real puede ser algo mayor.`;
+
 /** Resolución 39/2026 (Min. Economía PBA), art. 1: pago anual hasta el vto. de la cuota 1. */
 export const ANNUAL_DISCOUNT_RATE = 0.15;
 /** Resolución 39/2026, art. 2: buen cumplimiento, sobre el monto de cada cuota. */
@@ -110,9 +124,10 @@ export function classifyVehicle(type: VehicleType, year: number): Jurisdiction {
   return "out-of-range";
 }
 
-/** Base imponible de un vehículo usado = valuación fiscal x 0,95 (art. 35). */
+/** Base imponible. Con el flag activo: valuación fiscal × 0,95 (art. 35). */
 export function taxableBase(fiscalValue: number): number {
-  return Math.round(fiscalValue * USED_BASE_COEFFICIENT);
+  const factor = TREAT_INPUT_AS_FISCAL_VALUE ? USED_BASE_COEFFICIENT : 1;
+  return Math.round(fiscalValue * factor);
 }
 
 export type TaxResult = {
@@ -169,8 +184,12 @@ export function describeCalculation(input: {
   const opts = paymentOptions(input.result.tax);
   return [
     `Automóvil | Modelo-año: ${input.year}`,
-    `Valuación fiscal: ${moneyFormatter.format(input.fiscalValue)}`,
-    `Base imponible (valuación x ${USED_BASE_COEFFICIENT.toString().replace(".", ",")}): ${moneyFormatter.format(input.taxBase)}`,
+    TREAT_INPUT_AS_FISCAL_VALUE
+      ? `Valuación fiscal: ${moneyFormatter.format(input.fiscalValue)}`
+      : `Valor cargado (ya es la base imponible): ${moneyFormatter.format(input.fiscalValue)}`,
+    TREAT_INPUT_AS_FISCAL_VALUE
+      ? `Base imponible (valuación x ${USED_BASE_COEFFICIENT.toString().replace(".", ",")}): ${moneyFormatter.format(input.taxBase)}`
+      : `Base imponible: ${moneyFormatter.format(input.taxBase)}`,
     "",
     `Tramo aplicado: ${input.result.bracket.name}`,
     `Cuota fija: ${moneyFormatter.format(input.result.bracket.base)}`,

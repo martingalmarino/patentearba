@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AUTHOR_NAME, SITE_NAME } from "@/lib/site";
+import { ARBA_URL, AUTHOR_NAME, SITE_NAME } from "@/lib/site";
 import { JsonLd, breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -42,12 +42,12 @@ export default function LegalPage() {
       <p className="mt-4 leading-relaxed text-ink-soft">
         Para información oficial consultá{" "}
         <a
-          href="https://www.arba.gob.ar"
+          href={ARBA_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="text-accent hover:text-accent-hover"
         >
-          arba.gob.ar
+          arba.gov.ar
         </a>{" "}
         y las valuaciones de{" "}
         <a

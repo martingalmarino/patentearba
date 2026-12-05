@@ -1,3 +1,5 @@
+import { ARBA_URL } from "@/lib/site";
+
 export type Guide = {
   slug: string;
   title: string;
@@ -45,7 +47,7 @@ export const guides: Guide[] = [
       },
     ],
     sources: [
-      { label: "ARBA", href: "https://www.arba.gob.ar" },
+      { label: "ARBA", href: ARBA_URL },
       { label: "DNRPA", href: "https://www.dnrpa.gov.ar" },
     ],
   },
@@ -68,7 +70,7 @@ export const guides: Guide[] = [
       {
         heading: "En ARBA y en Mi Argentina",
         paragraphs: [
-          "En arba.gob.ar podés consultar tu cuenta con dominio y patente. También suele aparecer en la app Mi Argentina, en la sección de vehículos. Si el sitio pide Clave ARBA, es el mismo acceso que usás para otras deudas provinciales.",
+          "En arba.gov.ar podés consultar tu cuenta con dominio y patente. También suele aparecer en la app Mi Argentina, en la sección de vehículos. Si el sitio pide Clave ARBA, es el mismo acceso que usás para otras deudas provinciales.",
           "La Dirección Nacional de los Registros Nacionales de la Propiedad Automotor publica las tablas de valuación. Es la fuente que después usa la provincia. Si hay diferencia entre lo que ves en DNRPA y lo que figura en la boleta, priorizá el valor de la liquidación de ARBA.",
           "La valuación cambia cada año. Un auto 2022 no tiene el mismo valor fiscal en 2025 y en 2026. Si usás un número viejo, el tramo puede ser otro y la diferencia no es menor: pasar de 1% a 2% o de 3% a 4% sobre el excedente mueve la cuota entera. Por eso la calculadora pide el año del vehículo aparte: sirve para el factor opcional, no reemplaza la tabla oficial.",
         ],
@@ -82,7 +84,7 @@ export const guides: Guide[] = [
       },
     ],
     sources: [
-      { label: "ARBA", href: "https://www.arba.gob.ar" },
+      { label: "ARBA", href: ARBA_URL },
       { label: "DNRPA", href: "https://www.dnrpa.gov.ar" },
     ],
   },
@@ -115,7 +117,7 @@ export const guides: Guide[] = [
         ],
       },
     ],
-    sources: [{ label: "ARBA", href: "https://www.arba.gob.ar" }],
+    sources: [{ label: "ARBA", href: ARBA_URL }],
   },
   {
     slug: "descuentos",
@@ -143,7 +145,7 @@ export const guides: Guide[] = [
         ],
       },
     ],
-    sources: [{ label: "ARBA", href: "https://www.arba.gob.ar" }],
+    sources: [{ label: "ARBA", href: ARBA_URL }],
   },
   {
     slug: "patente-motos",
@@ -172,7 +174,7 @@ export const guides: Guide[] = [
       },
     ],
     sources: [
-      { label: "ARBA", href: "https://www.arba.gob.ar" },
+      { label: "ARBA", href: ARBA_URL },
       { label: "DNRPA", href: "https://www.dnrpa.gov.ar" },
     ],
   },
@@ -190,7 +192,7 @@ export const guides: Guide[] = [
         heading: "Cómo se organiza el año",
         paragraphs: [
           "En 2026 ARBA fijó 10 cuotas mensuales para vehículos automotores (RN 6/2026), con el pago anual junto a la cuota 1. El descuento por pago anual es del 15% y el de buen cumplimiento, del 10% por cuota en término; no se acumulan (Resolución 39/2026). Los vehículos modelo-año 1990 a 2015 los cobra el municipio y no siguen este calendario.",
-          "No uses un calendario de un año anterior. Entrá a arba.gob.ar o a la boleta del período. El vencimiento está impreso en cada cuota.",
+          "No uses un calendario de un año anterior. Entrá a arba.gov.ar o a la boleta del período. El vencimiento está impreso en cada cuota.",
         ],
       },
       {
@@ -203,7 +205,7 @@ export const guides: Guide[] = [
         ],
       },
     ],
-    sources: [{ label: "ARBA", href: "https://www.arba.gob.ar" }],
+    sources: [{ label: "ARBA", href: ARBA_URL }],
   },
 ];
 

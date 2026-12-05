@@ -5,12 +5,14 @@ import { motion, useReducedMotion } from "motion/react";
 import { FormEvent, ReactNode, useState } from "react";
 import {
   ANNUAL_DISCOUNT_RATE,
+  BASE_INPUT_NOTICE,
   COMPLIANCE_DISCOUNT_RATE,
   INSTALLMENTS,
   MUNICIPAL_MAX_MODEL_YEAR,
   MUNICIPAL_MIN_MODEL_YEAR,
   TAX_BRACKETS,
   TAX_YEAR,
+  TREAT_INPUT_AS_FISCAL_VALUE,
   USED_BASE_COEFFICIENT,
   VehicleType,
   calculateTax,
@@ -177,9 +179,17 @@ export function Calculator({
         </div>
 
         <Field
-          label={`Valuación fiscal ${TAX_YEAR}`}
+          label={
+            TREAT_INPUT_AS_FISCAL_VALUE
+              ? `Valuación fiscal ${TAX_YEAR}`
+              : `Base imponible ${TAX_YEAR}`
+          }
           htmlFor="valuacion"
-          hint={`Usá la valuación fiscal que asigna ARBA, no el precio de venta. Sobre ese valor se aplica el coeficiente ${String(USED_BASE_COEFFICIENT).replace(".", ",")} de la Ley 15.558 (art. 35) para obtener la base imponible.`}
+          hint={
+            TREAT_INPUT_AS_FISCAL_VALUE
+              ? `Usá la valuación fiscal que asigna ARBA, no el precio de venta. Sobre ese valor se aplica el coeficiente ${String(USED_BASE_COEFFICIENT).replace(".", ",")} de la Ley 15.558 (art. 35) para obtener la base imponible.`
+              : "Usá la base imponible que figura en la boleta o en la consulta de ARBA, no el precio de venta."
+          }
           error={errors.valuacion}
         >
           <div className="relative">
@@ -381,6 +391,9 @@ function TaxResult({
           </p>
         </div>
       </div>
+      {TREAT_INPUT_AS_FISCAL_VALUE ? (
+        <p className="text-sm leading-relaxed text-ink-soft">{BASE_INPUT_NOTICE}</p>
+      ) : null}
       <details className="text-sm">
         <summary className="cursor-pointer font-medium">
           Ver detalle del cálculo
