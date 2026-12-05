@@ -5,7 +5,7 @@
     "currency": "ARS",
     "market": "Argentina",
     "tax_jurisdiction": "Provincia de Buenos Aires - ARBA",
-    "selection_method": "Unión editorial de los modelos más patentados durante 2025 y en el acumulado 2026 (enero-noviembre 2026, SIOMAA/ACARA), más Renault Kwid, Renault Kardian, Jeep Compass, Renault Kangoo II y BAIC BJ30, sumados por volumen y relevancia fiscal (utilitario e híbrido).",
+    "selection_method": "Unión editorial de los modelos más patentados durante 2025 y en el acumulado 2026 (enero-noviembre 2026, SIOMAA/ACARA), más Renault Kwid, Renault Kardian, Jeep Compass, Renault Kangoo II y BAIC BJ30 (priorizados por volumen y relevancia fiscal: utilitario e híbrido) y, en la tanda 2, Volkswagen Nivus, Fiat Strada, Fiat Argo, Chevrolet S10, Fiat Toro, Jeep Renegade, Toyota Corolla, Volkswagen T-Cross, Citroën Basalt y BYD Atto 2.",
     "price_definition": "Precio sugerido de lista 0 km publicado por la terminal (lista oficial o página de precios, con fecha). No equivale a la valuación fiscal de ARBA ni al precio final de concesionario. Si no hay fuente oficial fechada, el precio figura 'a verificar'.",
     "implementation_note": "Usar price_reference únicamente como referencia editorial. Para estimar el impuesto, solicitar año y versión y aplicar la valuación fiscal y la escala ARBA vigente.",
     "arba_2026": {
@@ -51,7 +51,7 @@
     "sales_updated_at": "2026-12-04",
     "sales_2025_label": "2025 (enero-diciembre)",
     "sales_2026_label": "ene-nov 2026",
-    "sales_note": "Patentamientos 0 km de livianos (automóviles + comerciales livianos) según SIOMAA/ACARA. 2025: acumulado anual del Informe de Mercado de diciembre 2025 (Tabla 3). 2026: acumulado enero-noviembre del Informe de Mercado de noviembre 2026 (Tabla 3). Los puestos se calcularon ordenando la Tabla 3 (top 50 del mes) por la columna de acumulado; no son el puesto del mes. Volkswagen Tera 2025 (4.776 u., lanzamiento a mitad de año) queda sin puesto anual porque está fuera del top 30 por acumulado. Toyota Yaris Cross no registró patentamientos en 2025.",
+    "sales_note": "Patentamientos 0 km de livianos (automóviles + comerciales livianos) según SIOMAA/ACARA. 2025: acumulado anual del Informe de Mercado de diciembre 2025 (Tabla 3). 2026: acumulado enero-noviembre del Informe de Mercado de noviembre 2026 (Tabla 3). Los puestos se calcularon ordenando la Tabla 3 (top 50 del mes) por la columna de acumulado; no son el puesto del mes. Volkswagen Tera 2025 (4.776 u., lanzamiento a mitad de año) queda sin puesto anual porque está fuera del top 30 por acumulado. Toyota Yaris Cross no registró patentamientos en 2025. Tanda 2: los modelos que quedan fuera de los primeros 30 por acumulado figuran sin puesto pero con la cifra exacta de la Tabla 3 (Chevrolet S10 y Fiat Argo en 2025; Citroën Basalt y BYD Atto 2 en 2026). BYD Atto 2 no registró patentamientos en 2025: se lanzó en Argentina el 18/02/2026.",
     "prices_updated_at": "2026-12-04",
     "v2_data_file": "src/data/vehicles-v2.json"
   },
@@ -835,6 +835,396 @@
         "registrations_2026_ytd": 6158
       },
       "cta": "Calcular patente ARBA de BAIC BJ30"
+    },
+    {
+      "id": "volkswagen-nivus",
+      "brand": "Volkswagen",
+      "model": "Nivus",
+      "slug": "volkswagen-nivus-patente-arba",
+      "body_type": "Crossover compacto",
+      "origin": "Brasil",
+      "seo_title": "Patente VW Nivus 2026 en ARBA: versiones, ficha y cálculo",
+      "meta_description": "VW Nivus: versiones Sense, Trendline, Comfortline, Highline y Outfit, ficha técnica oficial, patentamientos 2026 y cómo se calcula su patente en ARBA.",
+      "short_description": "El Nivus es el crossover coupé de Volkswagen que llega importado de Brasil. Tiene un motor 1.0 TSI de 101 CV con caja manual (Sense) o de 116 CV con Tiptronic de 6 marchas, y fue el 17.° modelo más patentado de 2025 y el 21.° del acumulado enero-noviembre 2026. Para ARBA es un automóvil o rural, así que tributa por la escala progresiva del inciso A.",
+      "price_reference": {
+        "from": 34974950,
+        "to": 55155950,
+        "entry_version": "Sense 170TSI MT",
+        "price_date": "2026-11-01",
+        "type": "precio de lista noviembre 2026 (documento oficial de VW publicado por Autoblog; Precio Lista Neto). Se reemplaza cuando salga la lista de diciembre.",
+        "currency": "ARS"
+      },
+      "technical_specs": {
+        "engine": "1.0 TSI turbo, 3 cilindros",
+        "displacement_cc": 999,
+        "power_cv": "101-116",
+        "torque_nm": "170-200",
+        "fuel": "Nafta",
+        "transmission": "Manual de 5 velocidades o Tip-tronic de 6 velocidades",
+        "traction": "Delantera",
+        "length_mm": 4272,
+        "trunk_l": 415,
+        "cargo_capacity_kg": null,
+        "airbags": 6
+      },
+      "sales": {
+        "rank_2025": 17,
+        "registrations_2025": 10854,
+        "rank_2026_ytd": 21,
+        "registrations_2026_ytd": 6017
+      },
+      "cta": "Calcular patente ARBA de Volkswagen Nivus"
+    },
+    {
+      "id": "volkswagen-t-cross",
+      "brand": "Volkswagen",
+      "model": "T-Cross",
+      "slug": "volkswagen-t-cross-patente-arba",
+      "body_type": "SUV compacto",
+      "origin": "Brasil",
+      "seo_title": "Patente VW T-Cross 2026 en ARBA: versiones, ficha y cálculo",
+      "meta_description": "VW T-Cross: versiones Sense, Trendline, Comfortline y Highline, ficha técnica oficial, patentamientos 2026 y cómo se calcula su patente en ARBA.",
+      "short_description": "El T-Cross es el SUV compacto de Volkswagen que llega de Brasil con motor 1.0 TSI de 101 o 116 CV. Fue el 19.° más patentado de 2025 y el 29.° del acumulado enero-noviembre 2026. Para ARBA es un automóvil o rural: tributa por la escala progresiva del inciso A sobre la valuación fiscal de cada versión.",
+      "price_reference": {
+        "from": 39646250,
+        "to": 61996550,
+        "entry_version": "Sense 170TSI MT",
+        "price_date": "2026-11-01",
+        "type": "precio de lista noviembre 2026 (documento oficial de VW publicado por Autoblog; Precio Lista Neto). Se reemplaza cuando salga la lista de diciembre.",
+        "currency": "ARS"
+      },
+      "technical_specs": {
+        "engine": "1.0 TSI turbo, 3 cilindros",
+        "displacement_cc": 999,
+        "power_cv": "101-116",
+        "torque_nm": "170-200",
+        "fuel": "Nafta",
+        "transmission": "Manual de 5 velocidades o Tiptronic de 6 velocidades",
+        "traction": "Delantera",
+        "length_mm": 4218,
+        "trunk_l": null,
+        "cargo_capacity_kg": null,
+        "airbags": 6
+      },
+      "sales": {
+        "rank_2025": 19,
+        "registrations_2025": 9832,
+        "rank_2026_ytd": 29,
+        "registrations_2026_ytd": 5169
+      },
+      "cta": "Calcular patente ARBA de Volkswagen T-Cross"
+    },
+    {
+      "id": "fiat-strada",
+      "brand": "Fiat",
+      "model": "Strada",
+      "slug": "fiat-strada-patente-arba",
+      "body_type": "Pick-up chica",
+      "origin": "Brasil",
+      "seo_title": "Patente Fiat Strada 2026 en ARBA: versiones y cálculo",
+      "meta_description": "Fiat Strada: versiones Freedom, Volcano y Ultra, precios de diciembre 2026 y cómo se calcula su patente en ARBA (inciso A o 1,5% con uso económico).",
+      "short_description": "La Fiat Strada es una pick-up chica de origen brasileño: fue la 22.ª más patentada del acumulado enero-noviembre 2026 (5.959 unidades). Se vende en cabina simple y doble con motor 1.3 Firefly de 99 CV o 1.0 turbo T200 de 120 CV. Como pick-up, para ARBA tributa por la escala de los autos salvo que se acredite su uso económico.",
+      "price_reference": {
+        "from": 41300000,
+        "to": 57060000,
+        "entry_version": "Freedom 1.3 8V CS",
+        "price_date": "2026-12-01",
+        "type": "precio sugerido de lista",
+        "currency": "ARS"
+      },
+      "technical_specs": {
+        "engine": "1.3 Firefly, 4 cilindros / 1.0 Turbo T200, 3 cilindros",
+        "displacement_cc": "999-1332",
+        "power_cv": "99-120",
+        "torque_nm": null,
+        "fuel": "Nafta",
+        "transmission": "Manual de 5 velocidades o CVT de 7 velocidades",
+        "traction": "Delantera",
+        "length_mm": 4474,
+        "trunk_l": null,
+        "cargo_capacity_kg": "600-720",
+        "airbags": "2 a 4 (según versión)"
+      },
+      "sales": {
+        "rank_2025": 22,
+        "registrations_2025": 7821,
+        "rank_2026_ytd": 22,
+        "registrations_2026_ytd": 5959
+      },
+      "cta": "Calcular patente ARBA de Fiat Strada"
+    },
+    {
+      "id": "fiat-argo",
+      "brand": "Fiat",
+      "model": "Argo",
+      "slug": "fiat-argo-patente-arba",
+      "body_type": "Hatchback compacto",
+      "origin": "Brasil",
+      "seo_title": "Patente Fiat Argo 2026 en ARBA: versiones y cálculo",
+      "meta_description": "Fiat Argo Drive 1.3 manual y CVT: precios de diciembre 2026, ficha técnica oficial, consumo declarado y cómo se calcula su patente en ARBA.",
+      "short_description": "El Fiat Argo es un hatchback compacto de origen brasileño con motor 1.3 Firefly de 99 CV. En la lista de diciembre 2026 queda con la versión Drive en caja manual o CVT. Se patentaron 5.627 unidades de enero a noviembre de 2026, más que en todo 2025 (4.210). Para ARBA es un automóvil o rural: va por el inciso A.",
+      "price_reference": {
+        "from": 38570000,
+        "to": 40220000,
+        "entry_version": "Drive 1.3 MT",
+        "price_date": "2026-12-01",
+        "type": "precio sugerido de lista",
+        "currency": "ARS"
+      },
+      "technical_specs": {
+        "engine": "1.3 Firefly, 4 cilindros",
+        "displacement_cc": 1332,
+        "power_cv": 99,
+        "torque_nm": null,
+        "fuel": "Nafta",
+        "transmission": "Manual de 5 marchas o Automática de 7 marchas (CVT)",
+        "traction": "Delantera",
+        "length_mm": 4031,
+        "trunk_l": 300,
+        "cargo_capacity_kg": null,
+        "airbags": 2
+      },
+      "sales": {
+        "rank_2025": null,
+        "registrations_2025": 4210,
+        "rank_2026_ytd": 23,
+        "registrations_2026_ytd": 5627
+      },
+      "cta": "Calcular patente ARBA de Fiat Argo"
+    },
+    {
+      "id": "fiat-toro",
+      "brand": "Fiat",
+      "model": "Toro",
+      "slug": "fiat-toro-patente-arba",
+      "body_type": "Pick-up mediana",
+      "origin": "Brasil",
+      "seo_title": "Patente Fiat Toro 2026 en ARBA: versiones y cálculo",
+      "meta_description": "Fiat Toro: versiones Freedom y Volcano 1.3 turbo y 2.2 diésel 4x4, precios de diciembre 2026 y cómo se calcula su patente en ARBA (inciso A o 1,5%).",
+      "short_description": "La Fiat Toro es una pick-up mediana de origen brasileño. En diciembre 2026 se ofrece con el 1.3 turbo nafta de 175 CV (4x2) o el 2.2 turbodiésel de 200 CV con 4x4. Fue la 23.ª más patentada de 2025 y la 28.ª del acumulado 2026. Como pick-up, para ARBA tributa por la escala de los autos salvo que se acredite su uso económico.",
+      "price_reference": {
+        "from": 61430000,
+        "to": 69390000,
+        "entry_version": "Freedom 1.3T AT6 4x2",
+        "price_date": "2026-12-01",
+        "type": "precio sugerido de lista",
+        "currency": "ARS"
+      },
+      "technical_specs": {
+        "engine": "Firefly 1.3 Turbo, 4 cilindros / Multijet 2.2 turbodiésel, 4 cilindros",
+        "displacement_cc": "1332-2184",
+        "power_cv": "175-200",
+        "torque_nm": "270-450",
+        "fuel": "Nafta o Diésel",
+        "transmission": "Automática de 6 velocidades o Automática de 9 velocidades",
+        "traction": "Delantera o 4x4",
+        "length_mm": 4954,
+        "trunk_l": null,
+        "cargo_capacity_kg": "670-1010",
+        "airbags": 7
+      },
+      "sales": {
+        "rank_2025": 23,
+        "registrations_2025": 7754,
+        "rank_2026_ytd": 28,
+        "registrations_2026_ytd": 5254
+      },
+      "cta": "Calcular patente ARBA de Fiat Toro"
+    },
+    {
+      "id": "chevrolet-s10",
+      "brand": "Chevrolet",
+      "model": "S10",
+      "slug": "chevrolet-s10-patente-arba",
+      "body_type": "Pick-up mediana",
+      "origin": "Brasil",
+      "seo_title": "Patente Chevrolet S10 2026 en ARBA: versiones y cálculo",
+      "meta_description": "Chevrolet S10: versiones WT, Z71, Trail Boss, LTZ y High Country con motor 2.8 diésel de 207 CV, ficha oficial y cómo se calcula su patente en ARBA.",
+      "short_description": "La Chevrolet S10 es una pick-up mediana de origen brasileño con un único motor: el 2.8 turbodiésel de 207 CV, con caja manual de 6 o automática de 8 marchas. Se patentaron 5.549 unidades de enero a noviembre de 2026 (24.° puesto). Como pick-up, para ARBA tributa por la escala de los autos salvo que se acredite su uso económico.",
+      "price_reference": {
+        "from": 46023900,
+        "to": 73255900,
+        "entry_version": "Cabina Simple WT MT",
+        "price_date": "2026-12-04",
+        "type": "precio sugerido «Desde» por versión publicado por Chevrolet (la Z71 y la High Country quedan a verificar por valores contradictorios en la web)",
+        "currency": "ARS"
+      },
+      "technical_specs": {
+        "engine": "2.8 turbodiésel, 4 cilindros",
+        "displacement_cc": 2800,
+        "power_cv": 207,
+        "torque_nm": "460-510",
+        "fuel": "Diésel",
+        "transmission": "Manual de 6 velocidades o Automática de 8 velocidades",
+        "traction": "Trasera (4x2) o 4x4",
+        "length_mm": 5344,
+        "trunk_l": null,
+        "cargo_capacity_kg": "1000-1190",
+        "airbags": 6
+      },
+      "sales": {
+        "rank_2025": null,
+        "registrations_2025": 5210,
+        "rank_2026_ytd": 24,
+        "registrations_2026_ytd": 5549
+      },
+      "cta": "Calcular patente ARBA de Chevrolet S10"
+    },
+    {
+      "id": "jeep-renegade",
+      "brand": "Jeep",
+      "model": "Renegade",
+      "slug": "jeep-renegade-patente-arba",
+      "body_type": "SUV compacto",
+      "origin": "Brasil",
+      "seo_title": "Patente Jeep Renegade 2026 en ARBA: versiones y cálculo",
+      "meta_description": "Jeep Renegade: versiones Altitude, Longitude, Sahara y Willys 4x4 con motor 1.3 turbo, consumo oficial y cómo se calcula su patente en ARBA.",
+      "short_description": "El Jeep Renegade es un SUV compacto de origen brasileño con el motor 1.3 turbo de 175 CV y 270 Nm. La Altitude, la Longitude Night Eagle y la Sahara son 4x2 con caja automática de 6 marchas; la Willys es 4x4 con automática de 9. Fue el 20.° más patentado de 2025 y el 27.° del acumulado 2026. Para ARBA tributa por el inciso A.",
+      "price_reference": {
+        "from": 59000000,
+        "to": 69850000,
+        "entry_version": "Altitude 1.3T AT6 4x2",
+        "price_date": "2026-12-01",
+        "type": "precio sugerido de lista",
+        "currency": "ARS"
+      },
+      "technical_specs": {
+        "engine": "1.3 Turbo GSE, 4 cilindros",
+        "displacement_cc": 1332,
+        "power_cv": 175,
+        "torque_nm": 270,
+        "fuel": "Nafta",
+        "transmission": "Automática de 6 velocidades o Automática de 9 velocidades",
+        "traction": "Delantera o 4x4",
+        "length_mm": 4268,
+        "trunk_l": 314,
+        "cargo_capacity_kg": null,
+        "airbags": 6
+      },
+      "sales": {
+        "rank_2025": 20,
+        "registrations_2025": 9752,
+        "rank_2026_ytd": 27,
+        "registrations_2026_ytd": 5272
+      },
+      "cta": "Calcular patente ARBA de Jeep Renegade"
+    },
+    {
+      "id": "toyota-corolla",
+      "brand": "Toyota",
+      "model": "Corolla",
+      "slug": "toyota-corolla-patente-arba",
+      "body_type": "Sedán mediano",
+      "origin": "Brasil",
+      "seo_title": "Patente Toyota Corolla 2026 en ARBA: versiones y cálculo",
+      "meta_description": "Toyota Corolla sedán: versiones 2.0 XLI, XEI, SEG e híbridas HEV 1.8, ficha técnica oficial y cómo se calcula su patente en ARBA.",
+      "short_description": "El Toyota Corolla sedán llega importado de Brasil con dos mecánicas: el 2.0 naftero de 171 CV con caja CVT y el híbrido 1.8 de 122 CV combinados con e-CVT. Fue el 21.° más patentado de 2025 y el 26.° del acumulado enero-noviembre 2026. Para ARBA es un automóvil o rural: tributa por la escala progresiva del inciso A, también en la versión híbrida.",
+      "price_reference": {
+        "from": 44082000,
+        "to": 56180000,
+        "entry_version": "2.0 XLI CVT",
+        "price_date": "2026-12-04",
+        "type": "precio sugerido de lista",
+        "currency": "ARS"
+      },
+      "technical_specs": {
+        "engine": "2.0 nafta de 171 CV y 203 Nm / híbrido 1.8 de 122 CV combinados",
+        "displacement_cc": "1798-1987",
+        "power_cv": "122-171",
+        "torque_nm": null,
+        "fuel": "Nafta o Híbrido (nafta + eléctrico)",
+        "transmission": "CVT (2.0) o e-CVT (híbrido)",
+        "traction": "Delantera",
+        "length_mm": 4630,
+        "trunk_l": 470,
+        "cargo_capacity_kg": null,
+        "airbags": 7
+      },
+      "sales": {
+        "rank_2025": 21,
+        "registrations_2025": 9277,
+        "rank_2026_ytd": 26,
+        "registrations_2026_ytd": 5285
+      },
+      "cta": "Calcular patente ARBA de Toyota Corolla"
+    },
+    {
+      "id": "citroen-basalt",
+      "brand": "Citroën",
+      "model": "Basalt",
+      "slug": "citroen-basalt-patente-arba",
+      "body_type": "Crossover compacto",
+      "origin": "Brasil",
+      "seo_title": "Patente Citroën Basalt 2026 en ARBA: versiones y cálculo",
+      "meta_description": "Citroën Basalt: versiones 1.3 Live Plus y Feel y T200 Shine y Dark Edition, precios de diciembre 2026 y cómo se calcula su patente en ARBA.",
+      "short_description": "El Citroën Basalt es un crossover compacto de origen brasileño con baúl de 490 litros. La lista de diciembre 2026 trae las versiones 1.3 Live Plus y Feel y las T200 Shine y Dark Edition (1.0 turbo de 120 CV con CVT). Se patentaron 5.019 unidades de enero a noviembre de 2026 y 6.543 en 2025. Para ARBA tributa por el inciso A.",
+      "price_reference": {
+        "from": 42170000,
+        "to": 49470000,
+        "entry_version": "1.3 Live Plus",
+        "price_date": "2026-12-01",
+        "type": "precio sugerido de lista",
+        "currency": "ARS"
+      },
+      "technical_specs": {
+        "engine": "1.3 (Live Plus y Feel; datos a verificar) / 1.0 Turbo 200 de 120 CV y 200 Nm (Shine y Dark Edition)",
+        "displacement_cc": null,
+        "power_cv": null,
+        "torque_nm": null,
+        "fuel": "Nafta",
+        "transmission": "CVT de 7 marchas (versiones T200)",
+        "traction": "Delantera",
+        "length_mm": null,
+        "trunk_l": 490,
+        "cargo_capacity_kg": null,
+        "airbags": 4
+      },
+      "sales": {
+        "rank_2025": 25,
+        "registrations_2025": 6543,
+        "rank_2026_ytd": null,
+        "registrations_2026_ytd": 5019
+      },
+      "cta": "Calcular patente ARBA de Citroën Basalt"
+    },
+    {
+      "id": "byd-atto-2",
+      "brand": "BYD",
+      "model": "Atto 2",
+      "slug": "byd-atto-2-patente-arba",
+      "body_type": "SUV compacto híbrido enchufable",
+      "origin": "China",
+      "seo_title": "Patente BYD Atto 2 2026 en ARBA: ficha y cálculo",
+      "meta_description": "BYD Atto 2 DM-i: SUV híbrido enchufable, ficha técnica oficial, autonomía, patentamientos 2026 y cómo se calcula su patente en ARBA.",
+      "short_description": "El BYD Atto 2 DM-i es un SUV compacto híbrido enchufable de origen chino, lanzado en Argentina el 18 de febrero de 2026. Combina un motor naftero con un eléctrico y una batería de 18,03 kWh (110 km de autonomía eléctrica NEDC). Se patentaron 4.214 unidades en enero-noviembre 2026. Para ARBA es un automóvil o rural: va por el inciso A.",
+      "price_reference": {
+        "from": null,
+        "to": null,
+        "entry_version": "a verificar",
+        "price_date": "a verificar",
+        "type": "precio de lista en USD (a verificar: las fuentes oficiales difieren, USD 31.990 de lanzamiento contra USD 33.990 en concesionarios; no se convierte a pesos)",
+        "currency": "USD"
+      },
+      "technical_specs": {
+        "engine": "Híbrido enchufable DM-i: motor naftero de 72 kW (122 Nm) + motor eléctrico de 145 kW (300 Nm)",
+        "displacement_cc": null,
+        "power_cv": null,
+        "torque_nm": null,
+        "fuel": "Híbrido enchufable",
+        "transmission": null,
+        "traction": "Delantera",
+        "length_mm": 4330,
+        "trunk_l": 435,
+        "cargo_capacity_kg": null,
+        "airbags": 6
+      },
+      "sales": {
+        "rank_2025": null,
+        "registrations_2025": null,
+        "rank_2026_ytd": null,
+        "registrations_2026_ytd": 4214
+      },
+      "cta": "Calcular patente ARBA de BYD Atto 2"
     }
   ],
   "sources": [
@@ -897,6 +1287,36 @@
       "name": "BAIC Argentina (concesionario oficial Grupo Autossan)",
       "url": "https://baic.grupoautossan.com.ar/modelos/bj30-4x2/",
       "used_for": "ficha técnica del BJ30. Precios: la marca los publica en USD; Autossan no informa montos (a verificar, sin conversión a pesos)"
+    },
+    {
+      "name": "Fiat Argentina - fichas técnicas de Argo y Toro, ficha de Strada y lista de precios diciembre 2026",
+      "url": "https://www.media.stellantis.com/uploads/ar/attachment/12diciembre2026fiatlistadepreciosexterna-6b0f36ea7f3f2.pdf",
+      "used_for": "precios de Strada, Argo y Toro (vigencia desde el 01/12/2026) y fichas técnicas oficiales"
+    },
+    {
+      "name": "Jeep y Citroën (Stellantis) - listas de precios diciembre 2026",
+      "url": "https://www.media.stellantis.com/uploads/ar/attachment/12diciembre2026citroenlistadepreciosexterna-6b0f36ea82159.pdf",
+      "used_for": "precios de Renegade y Basalt (vigencia desde el 01/12/2026); fichas técnicas y etiquetas de consumo de Jeep y Citroën"
+    },
+    {
+      "name": "Chevrolet Argentina - S10",
+      "url": "https://www.chevrolet.com.ar/camionetas-pick-up/s10",
+      "used_for": "precios «Desde» por versión, ficha técnica MY27 y etiquetas de consumo de la S10"
+    },
+    {
+      "name": "Volkswagen Argentina - flyers MY27/MY26 de Nivus y T-Cross",
+      "url": "https://www.volkswagen.com.ar/es/volkswagen-newsroom/modelos/virtus--nivus-y-t-cross.html",
+      "used_for": "fichas técnicas y versiones; precios de la lista de noviembre 2026 (Autoblog) en la fila de Volkswagen"
+    },
+    {
+      "name": "Toyota Argentina - Corolla",
+      "url": "https://www.toyota.com.ar/modelos/corolla",
+      "used_for": "precios de lista (diciembre 2026) y ficha técnica del Corolla"
+    },
+    {
+      "name": "BYD Argentina - Atto 2 DM-i",
+      "url": "https://www.byd.com/ar/news-list/byd-atto-dm-i-llega-a-la-argentina",
+      "used_for": "ficha técnica y lanzamiento del Atto 2 (precio en USD, a verificar)"
     }
   ]
 }
