@@ -10,6 +10,13 @@ const phrases: { phrase: string; slug: string }[] = [
   { phrase: "motocicletas", slug: "patente-motos" },
   { phrase: "plan de pagos", slug: "vencimientos" },
   { phrase: "canales de pago", slug: "como-pagar" },
+  { phrase: "home banking", slug: "como-pagar" },
+  { phrase: "escala de cinco tramos", slug: "como-se-calcula" },
+  { phrase: "calendario de vencimientos", slug: "vencimientos" },
+  { phrase: "3% mensual", slug: "vencimientos" },
+  { phrase: "descuento del 15%", slug: "descuentos" },
+  { phrase: "bonificación por buen cumplimiento", slug: "descuentos" },
+  { phrase: "guía de motos", slug: "patente-motos" },
 ];
 
 export function LinkedText({
