@@ -35,4 +35,8 @@ export const otherCalculators = [
     href: "https://www.calculadoralaboral.com.ar/",
     label: "Calculadora de Indemnización",
   },
+  {
+    href: "https://www.motoguia.com.ar/herramientas/patente-moto/",
+    label: "Calculadora de patente de motos",
+  },
 ] as const;
