@@ -9,12 +9,13 @@ import {
   taxableBase,
 } from "./calc.ts";
 
-describe("clasificación (Ley 15.558, arts. 33 y 34)", () => {
-  it("autos 2016-2026 los cobra ARBA", () => {
-    assert.equal(classifyVehicle("auto", 2016), "arba");
-    assert.equal(classifyVehicle("auto", 2026), "arba");
+describe("clasificación 2027 (Ley 15.762, arts. 33 y 34)", () => {
+  it("autos 2017-2027 los cobra ARBA", () => {
+    assert.equal(classifyVehicle("auto", 2017), "arba");
+    assert.equal(classifyVehicle("auto", 2027), "arba");
   });
-  it("modelos 1990-2015 están municipalizados", () => {
+  it("modelos 1990-2016 están municipalizados en 2027", () => {
+    assert.equal(classifyVehicle("auto", 2016), "municipal");
     assert.equal(classifyVehicle("auto", 2015), "municipal");
     assert.equal(classifyVehicle("auto", 1990), "municipal");
   });
@@ -40,7 +41,7 @@ describe("base imponible (art. 35: valuación × 0,95)", () => {
 });
 
 describe("0 km", () => {
-  it("no aplica coeficiente 0,80: la Ley 15.558 no lo fija", () => {
+  it("no aplica coeficiente 0,80: la Ley Impositiva no lo fija", () => {
     const fiscal = 10_000_000;
     assert.equal(USED_BASE_COEFFICIENT, 0.95);
     assert.equal(taxableBase(fiscal), 9_500_000);
@@ -70,7 +71,7 @@ describe("escala art. 33 inc. A", () => {
   });
 });
 
-describe("descuentos 2026 (Res. 39/2026, no acumulables)", () => {
+describe("descuentos de referencia 2026 (Res. 39/2026, no acumulables; 2027 a verificar)", () => {
   it("15% anual, 10% por cuota en término, 10 cuotas", () => {
     const o = paymentOptions(1_000_000);
     assert.equal(o.annualWithDiscount, 850_000);

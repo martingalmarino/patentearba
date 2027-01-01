@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     "Patente PBA",
     "valuación fiscal",
     "patente Buenos Aires",
-    "patente 2026",
+    "patente 2027",
   ],
   verification: {
     google: "RMxkAlM6pTvfE11lDYIYqKuI57p20GtiBDqynQEbN9s",

@@ -25,6 +25,8 @@ import {
 
 const OFFICIAL_NOTE =
   "Es una estimación. El importe oficial es el de la boleta de ARBA y este sitio no es ARBA.";
+const YEAR_NOTE =
+  "Escala 2027: Ley 15.762 (Impositiva 2027), art. 33 inc. A. Mantiene los mismos tramos y alícuotas que 2026. Los descuentos que se muestran son los de 2026 (Res. 39/2026) y las 10 cuotas, las de 2026: al 1/1/2027 no se publicaron los descuentos ni el calendario 2027, así que quedan a verificar.";
 const COEFFICIENT_LABEL = String(USED_BASE_COEFFICIENT).replace(".", ",");
 
 type FieldErrors = {
@@ -195,7 +197,7 @@ export function Calculator({
         </div>
 
         <Field
-          label={`Valuación fiscal o valor ACARA ${TAX_YEAR}`}
+          label="Valuación fiscal o valor ACARA"
           htmlFor="valuacion"
           hint="La valuación fiscal de ARBA (constancia del trámite 294) o el valor ACARA de la versión y el modelo-año. No es el precio de lista ni el de mercado."
           error={errors.valuacion}
@@ -260,6 +262,9 @@ export function Calculator({
           {footnote ? ` ${footnote}` : null}
         </span>
       </p>
+      <p className="mt-2 rounded-[8px] border border-line bg-accent-soft px-3 py-2 text-sm leading-relaxed text-ink-soft">
+        {YEAR_NOTE}
+      </p>
 
       <div className="mt-6" aria-live="polite">
         {result ? (
@@ -284,7 +289,7 @@ export function Calculator({
 
       <details className="mt-6 text-sm">
         <summary className="cursor-pointer font-medium">
-          Tabla de tramos {TAX_YEAR} (art. 33 inc. A, Ley 15.558)
+          Tabla de tramos {TAX_YEAR} (art. 33 inc. A, Ley 15.762)
         </summary>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full border border-line text-left text-sm">
@@ -323,7 +328,7 @@ function NoticeContent({ notice }: { notice: NoticeKind }) {
           Las motos no están en la escala de ARBA
         </p>
         <p className="text-sm leading-relaxed text-ink-soft">
-          La escala del impuesto a los Automotores {TAX_YEAR} (Ley 15.558,
+          La escala del impuesto a los Automotores {TAX_YEAR} (Ley 15.762,
           art. 33) no tiene una categoría para motocicletas, así que esta
           calculadora no estima el monto y no inventamos uno. En general la
           patente de una moto la fija y la cobra el municipio donde está
@@ -343,7 +348,7 @@ function NoticeContent({ notice }: { notice: NoticeKind }) {
         <p className="text-sm leading-relaxed text-ink-soft">
           En {TAX_YEAR} el impuesto a los Automotores de los modelos-año{" "}
           {MUNICIPAL_MIN_MODEL_YEAR} a {MUNICIPAL_MAX_MODEL_YEAR} está transferido
-          a los municipios (Ley 15.558, art. 34). El calendario, las cuotas y los
+          a los municipios (Ley 15.762, art. 34). El calendario, las cuotas y los
           descuentos de ARBA no se aplican a esos vehículos, por eso no calculamos
           un monto acá. Consultá en el municipio de radicación cuánto y cuándo
           pagar.
@@ -357,8 +362,8 @@ function NoticeContent({ notice }: { notice: NoticeKind }) {
         Modelo-año fuera de la escala
       </p>
       <p className="text-sm leading-relaxed text-ink-soft">
-        La escala de esta calculadora (Ley 15.558, art. 33) cubre los
-        modelos-año 2016 a {TAX_YEAR}, y el art. 34 transfiere a los municipios
+        La escala de esta calculadora (Ley 15.762, art. 33) cubre los
+        modelos-año 2017 a {TAX_YEAR}, y el art. 34 transfiere a los municipios
         los modelos {MUNICIPAL_MIN_MODEL_YEAR} a {MUNICIPAL_MAX_MODEL_YEAR}. Para
         modelos anteriores a {MUNICIPAL_MIN_MODEL_YEAR} no estimamos un monto:
         consultá en ARBA o en el municipio de radicación.
@@ -402,7 +407,7 @@ function TaxResult({
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="border border-line bg-background p-4">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted">
-            Por cuota ({INSTALLMENTS})
+            Por cuota ({INSTALLMENTS}, esquema 2026)
           </p>
           <p className="mt-1 font-mono text-2xl font-semibold">
             {moneyFormatter.format(options.installment)}
@@ -410,7 +415,7 @@ function TaxResult({
         </div>
         <div className="border border-line bg-background p-4">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted">
-            Cuota con {compliancePct}%*
+            Cuota con {compliancePct}%* (2026)
           </p>
           <p className="mt-1 font-mono text-2xl font-semibold">
             {moneyFormatter.format(options.installmentWithBonus)}
@@ -418,7 +423,7 @@ function TaxResult({
         </div>
         <div className="border border-line bg-background p-4">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted">
-            Pago anual con {annualPct}%**
+            Pago anual con {annualPct}%** (2026)
           </p>
           <p className="mt-1 font-mono text-2xl font-semibold">
             {moneyFormatter.format(options.annualWithDiscount)}
@@ -435,14 +440,16 @@ function TaxResult({
       </details>
       <div className="grid gap-1 text-xs leading-relaxed text-muted">
         <p>
-          *Bonificación por buen cumplimiento ({compliancePct}% de cada cuota):
-          aplica si pagás la cuota en término, sin deudas exigibles y con las
-          cuotas {TAX_YEAR} anteriores canceladas (Res. 39/2026, art. 2).
+          *Bonificación por buen cumplimiento ({compliancePct}% de cada cuota),
+          vigente en 2026: aplicaba si pagabas la cuota en término, sin deudas
+          exigibles y con las cuotas 2026 anteriores canceladas (Res. 39/2026,
+          art. 2). Para 2027, a verificar.
         </p>
         <p>
-          **Descuento por pago anual ({annualPct}%): solo si se cancela el
-          total hasta el vencimiento de la primera cuota (Res. 39/2026, art. 1).
-          Los dos descuentos no se acumulan (art. 3).
+          **Descuento por pago anual ({annualPct}%), vigente en 2026: solo si se
+          cancelaba el total hasta el vencimiento de la primera cuota (Res.
+          39/2026, art. 1). Los dos descuentos no se acumulaban (art. 3). Para
+          2027, a verificar.
         </p>
         <p>
           Si es una camioneta, pick-up o furgón afectado a una actividad

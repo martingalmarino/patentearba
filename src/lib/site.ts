@@ -7,7 +7,7 @@ export const GTM_ID = "GTM-PP356G7B";
 export const ARBA_URL = "https://www.arba.gov.ar";
 export const GOOGLE_PARTNER_DATA_URL =
   "https://policies.google.com/technologies/partner-sites";
-export const YEAR = 2026;
+export const YEAR = 2027;
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
