@@ -9,13 +9,13 @@ import {
 } from "@/lib/site";
 
 export const HOME_TITLE =
-  "Simulador de Patente ARBA 2026 | Calculadora de Patente PBA";
+  "Simulador de Patente ARBA 2027 | Calculadora de Patente PBA";
 
 export const HOME_DESCRIPTION =
-  "Simulá la patente ARBA 2026 con la escala progresiva de la Provincia de Buenos Aires. Calculadora gratuita e independiente de Patente PBA para autos.";
+  "Simulá la patente ARBA 2027 con la escala de la Ley Impositiva 2027 (Ley 15.762) de la Provincia de Buenos Aires. Calculadora gratuita e independiente para autos.";
 
 export const DEFAULT_DESCRIPTION =
-  "Calculá una estimación del impuesto automotor en la Provincia de Buenos Aires con la escala 2026. Sitio independiente, no oficial de ARBA.";
+  "Calculá una estimación del impuesto automotor en la Provincia de Buenos Aires con la escala 2027 (Ley 15.762). Sitio independiente, no oficial de ARBA.";
 
 type PageSeoInput = {
   title: string;

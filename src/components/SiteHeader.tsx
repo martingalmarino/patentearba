@@ -20,7 +20,7 @@ export function SiteHeader() {
       */}
       <div className="min-h-[54px] border-b border-line bg-accent-soft min-[422px]:min-h-[36px]">
         <p className="mx-auto max-w-7xl px-4 py-2 text-center text-[13px] leading-snug text-ink-soft md:text-left">
-          Simulador de Patente ARBA 2026
+          Simulador de Patente ARBA 2027
         </p>
       </div>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4">

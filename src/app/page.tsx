@@ -20,11 +20,11 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/",
   absoluteTitle: true,
   keywords: [
-    "simulador patente ARBA 2026",
+    "simulador patente ARBA 2027",
     "calculadora patente PBA",
     "impuesto automotor Buenos Aires",
     "patente auto ARBA",
-    "calcular patente 2026",
+    "calcular patente 2027",
   ],
 });
 
@@ -47,7 +47,7 @@ const faqItems = [
   {
     question: "Sirve para motos?",
     answer:
-      "No. La escala del impuesto a los Automotores de ARBA (Ley 15.558, art. 33) no tiene categoría de motos; en general la patente de una moto la cobra el municipio de radicación. Si elegís Motocicleta, la calculadora te lo avisa en vez de calcular un monto.",
+      "No. La escala del impuesto a los Automotores de ARBA (Ley 15.762, art. 33) no tiene categoría de motos; en general la patente de una moto la cobra el municipio de radicación. Si elegís Motocicleta, la calculadora te lo avisa en vez de calcular un monto.",
   },
 ];
 
@@ -64,7 +64,7 @@ export default function HomePage() {
             <span className="title-accent">de tu auto en Buenos Aires.</span>
           </h1>
           <p className="mt-5 max-w-[36ch] text-base leading-relaxed text-muted md:text-lg">
-            Estimación independiente con la escala progresiva 2026. No es un sitio oficial.
+            Estimación independiente con la escala progresiva 2027 (Ley Impositiva 15.762). No es un sitio oficial.
           </p>
           <div className="mt-6">
             <Link href="/guia/como-se-calcula/" className="cta">
@@ -72,7 +72,7 @@ export default function HomePage() {
               <ArrowRight size={14} weight="bold" />
             </Link>
             <ul className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-              {["Escala 2026", "Sin registro", "Estimación gratuita"].map(
+              {["Escala 2027", "Sin registro", "Estimación gratuita"].map(
                 (item) => (
                   <li
                     key={item}

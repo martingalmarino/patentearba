@@ -328,7 +328,7 @@ export function ValuationSection({ vehicle }: { vehicle: VehicleV2 }) {
         <div className="mt-4 rounded-[8px] border border-line bg-card p-5">
           <p className="max-w-[68ch] text-sm leading-relaxed text-ink-soft">
             {tax?.methodology ??
-              "La patente se calcula sobre la valuación fiscal del período (Ley 15.558, art. 33). En usados, el art. 35 toma los valores de ACARA y aplica un coeficiente de 0,95. No calculamos ese impuesto con el precio de lista."}
+              "La patente se calcula sobre la valuación fiscal del período (Ley 15.762, art. 33). En usados, el art. 35 toma los valores de ACARA y aplica un coeficiente de 0,95. No calculamos ese impuesto con el precio de lista."}
           </p>
           {tax?.disclaimer ? (
             <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-muted">{tax.disclaimer}</p>

@@ -9,23 +9,24 @@ export type Guide = {
   sources: { label: string; href: string }[];
 };
 
-const UPDATED = "2026-12-04";
+const UPDATED = "2027-01-01";
 
-const LEY_15558 = {
-  label: "Ley 15.558, Impositiva 2026 de la Provincia de Buenos Aires (arts. 33 a 35 y 167)",
-  href: "https://normas.gba.gob.ar/ar-b/ley/2025/15558/554025",
+const LEY_15762 = {
+  label:
+    "Ley 15.762, Impositiva 2027 de la Provincia de Buenos Aires (arts. 33 a 35, 37, 39 y 111), Boletín Oficial PBA N° 30.389 del 30/12/2026",
+  href: "https://normas.gba.gob.ar/ar-b/ley/2026/15762/644327",
 };
 
 export const guides: Guide[] = [
   {
     slug: "como-se-calcula",
-    title: "Cómo se calcula la patente en la Provincia de Buenos Aires en 2026",
-    seoTitle: "Cómo se calcula la patente ARBA 2026: tramos",
+    title: "Cómo se calcula la patente en la Provincia de Buenos Aires en 2027",
+    seoTitle: "Cómo se calcula la patente ARBA 2027: tramos",
     description:
-      "La patente ARBA 2026 de un auto modelo 2016 a 2026 sale de 5 tramos (1% a 4,5%) aplicados sobre la base imponible. Fórmula, ejemplos y casos especiales.",
+      "La patente ARBA 2027 de un auto modelo 2017 a 2027 sale de 5 tramos (1% a 4,5%) aplicados sobre la base imponible. Fórmula, ejemplos y casos especiales.",
     updated: UPDATED,
     intro:
-      "La patente de un auto radicado en la Provincia de Buenos Aires se calcula aplicando sobre su base imponible la escala del artículo 33 de la Ley Impositiva 2026 (Ley 15.558): cinco tramos con alícuotas del 1%, 2%, 3%, 4% y 4,5%. Cada tramo suma una cuota fija más un porcentaje sobre lo que excede su límite inferior. Esa escala rige para automóviles modelo-año 2016 a 2026; las pick-ups afectadas a una actividad económica y los modelos 1990 a 2015 tienen reglas propias, que te explicamos abajo.",
+      "La patente de un auto radicado en la Provincia de Buenos Aires se calcula aplicando sobre su base imponible la escala del artículo 33 de la Ley Impositiva 2027 (Ley 15.762): cinco tramos con alícuotas del 1%, 2%, 3%, 4% y 4,5%. Cada tramo suma una cuota fija más un porcentaje sobre lo que excede su límite inferior. Los tramos, las cuotas fijas y las alícuotas son los mismos que regían en 2026, pero la escala ahora rige para automóviles modelo-año 2017 a 2027; las pick-ups afectadas a una actividad económica y los modelos 1990 a 2016 tienen reglas propias, que te explicamos abajo.",
     sections: [
       {
         heading: "La fórmula en una línea",
@@ -40,34 +41,34 @@ export const guides: Guide[] = [
         ],
       },
       {
-        heading: "Tres ejemplos con la escala 2026",
+        heading: "Tres ejemplos con la escala 2027",
         paragraphs: [
           "Base imponible de $12.000.000: cae en el primer tramo, así que el impuesto anual es el 1%, es decir $120.000.",
           "Base imponible de $20.000.000: cae en el tercer tramo. Se toman los $233.000 de cuota fija y se suma el 3% de $1.300.000 (el excedente sobre $18.700.000), que son $39.000. Impuesto anual: $272.000, una alícuota efectiva del 1,36%.",
           "Base imponible de $40.000.000: cae en el cuarto tramo. Son $455.000 de cuota fija más el 4% de $13.900.000 (el excedente sobre $26.100.000), que son $556.000. Impuesto anual: $1.011.000, una alícuota efectiva cercana al 2,5%.",
-          "Estos montos son el impuesto anual antes de bonificaciones. En 2026 se paga en 10 cuotas mensuales o en un pago anual, según el calendario de vencimientos de ARBA. Si pagás el año completo en término, en 2026 corresponde un descuento del 15% por pago anual; si pagás en cuotas al día, un 10% en cada cuota. Además, las cuotas que todavía no vencieron se actualizan por inflación al emitirse (artículo 167 de la Ley 15.558), así que la suma de las cuotas puede no coincidir exactamente con la cuenta anterior.",
+          "Estos montos son el impuesto anual antes de bonificaciones. En 2026 el impuesto se pagó en 10 cuotas mensuales o en un pago anual, con un 15% de descuento por pago anual en término y un 10% en cada cuota pagada al día. Para 2027, al 1 de enero ARBA todavía no publicó el calendario ni la cantidad de cuotas, y el Ministerio de Economía no fijó los porcentajes de bonificación: quedan a verificar. Además, las cuotas que todavía no vencieron se actualizan por inflación al emitirse (artículo 111 de la Ley 15.762), así que la suma de las cuotas puede no coincidir exactamente con la cuenta anterior.",
         ],
       },
       {
         heading: "Sobre qué número se calcula: la base imponible",
         paragraphs: [
-          "La escala no se aplica sobre el precio de mercado ni sobre lo que pagaste por el auto. Para los vehículos usados, el artículo 35 de la Ley 15.558 manda tomar los valores elaborados por la Asociación de Concesionarios de Automotores de la República Argentina (ACARA) y aplicarles un coeficiente de 0,95: el resultado es la base imponible.",
+          "La escala no se aplica sobre el precio de mercado ni sobre lo que pagaste por el auto. Para los vehículos usados, el artículo 35 de la Ley 15.762 manda tomar los valores elaborados por la Asociación de Concesionarios de Automotores de la República Argentina (ACARA) y aplicarles un coeficiente de 0,95: el resultado es la base imponible.",
           "Ese valor lo fija ARBA al emitir la primera cuota del año y lo podés consultar con el dominio. En la guía de valuación fiscal te contamos dónde verlo y qué hacer si te parece incorrecto.",
         ],
       },
       {
         heading: "Pick-ups, camionetas y furgones: 1,5% o escala general",
         paragraphs: [
-          "Las camionetas, pick-ups, jeeps, furgones y camiones modelo-año 2016 a 2026 con valuación fiscal tributan una alícuota única del 1,5% sobre la base imponible, pero solo si se acredita su afectación efectiva a una actividad económica que requiera usarlas y, cuando corresponda, el pago del impuesto de Sellos por el instrumento de compra (artículo 33, inciso B). ARBA puede verificar esa afectación de oficio con los datos de Ingresos Brutos al emitir la primera cuota.",
+          "Las camionetas, pick-ups, jeeps, furgones y camiones modelo-año 2017 a 2027 con valuación fiscal tributan una alícuota única del 1,5% sobre la base imponible, pero solo si se acredita su afectación efectiva a una actividad económica que requiera usarlas y, cuando corresponda, el pago del impuesto de Sellos por el instrumento de compra (artículo 33, inciso B). ARBA puede verificar esa afectación de oficio con los datos de Ingresos Brutos al emitir la primera cuota.",
           "Si no se acredita la afectación, o si el vehículo se considera suntuario o deportivo, paga con la escala de cinco tramos de los autos. Y la ley agrega una regla a favor del contribuyente: si la escala general da un impuesto menor que el 1,5%, se aplica la escala general.",
           "Ejemplo con base imponible de $10.000.000: la escala da $100.000 y el 1,5% daría $150.000, así que corresponde la escala ($100.000). Con base de $30.000.000 afectada a una actividad: la escala daría $611.000 y el 1,5% da $450.000, así que se paga el 1,5%.",
           "Los vehículos de ese grupo que no tienen valuación fiscal asignada, igual que los acoplados, casillas rodantes y similares, pagan montos fijos según el modelo-año y la categoría de peso que fija la misma ley.",
         ],
       },
       {
-        heading: "Autos modelo 1990 a 2015: la patente es municipal",
+        heading: "Autos modelo 1990 a 2016: la patente es municipal",
         paragraphs: [
-          "Para 2026, el artículo 34 de la Ley 15.558 transfiere a los municipios el impuesto de los vehículos modelo-año 1990 a 2015, en los términos del Capítulo III de la Ley 13.010. Para los que tienen valuación fiscal se usa la misma escala de cinco tramos, pero la boleta, el cobro y el calendario quedan a cargo del municipio donde está radicado el vehículo, no de ARBA.",
+          "Para 2027, el artículo 34 de la Ley 15.762 transfiere a los municipios el impuesto de los vehículos modelo-año 1990 a 2016, en los términos del Capítulo III de la Ley 13.010. Para los que tienen valuación fiscal se usa la misma escala de cinco tramos, pero la boleta, el cobro y el calendario quedan a cargo del municipio donde está radicado el vehículo, no de ARBA.",
           "La Ley 13.010 (artículo 13) prevé además que el municipio bonifique al menos el 50% de ese impuesto a quienes acrediten el seguro obligatorio y la VTV al día, en la forma que fije cada comuna. Para saber si tu dominio está municipalizado, ARBA tiene una consulta de dominios municipalizados en su web.",
           "Los modelos anteriores a 1990 no aparecen en ninguno de los dos artículos. Si tenés uno, consultá en tu municipio y en ARBA qué te corresponde.",
         ],
@@ -81,13 +82,13 @@ export const guides: Guide[] = [
       {
         heading: "Cómo usar la calculadora de este sitio",
         paragraphs: [
-          "La calculadora aplica la escala del artículo 33 A) sobre el número que cargues. Para que el resultado se acerque a tu boleta, cargá la base imponible que informa ARBA para tu dominio, no un precio de venta ni un valor estimado a ojo. Sirve para autos modelo 2016 a 2026 que liquida ARBA; para pick-ups afectadas a una actividad, vehículos municipalizados o motos, el resultado no es aplicable.",
+          "La calculadora aplica la escala del artículo 33 A) sobre el número que cargues. Para que el resultado se acerque a tu boleta, cargá la base imponible que informa ARBA para tu dominio, no un precio de venta ni un valor estimado a ojo. Sirve para autos modelo 2017 a 2027 que liquida ARBA; para pick-ups afectadas a una actividad, vehículos municipalizados o motos, el resultado no es aplicable.",
           "Patente PBA es un sitio independiente: no es ARBA ni tiene relación con el organismo. La liquidación oficial, la boleta y el pago se hacen en arba.gov.ar.",
         ],
       },
     ],
     sources: [
-      LEY_15558,
+      LEY_15762,
       {
         label: "Ley 13.010, Capítulo III (impuesto automotor transferido a municipios)",
         href: "https://www.gba.gob.ar/economia/direccion_provincial_de_coordinacion_municipal_y_programas_de_desarrollo/normativa_referida_los_municipios/ley_13010",
@@ -97,7 +98,7 @@ export const guides: Guide[] = [
         href: "https://consultas.arba.gov.ar/ConsultasGenerales/dominiosMunicipalizados.do",
       },
       {
-        label: "ARBA: Resolución Normativa 6/2026 (10 cuotas mensuales)",
+        label: "ARBA: Resolución Normativa 6/2026 (10 cuotas mensuales en 2026)",
         href: "https://www.arba.gov.ar/archivos/Tramites/RN%206-2026.pdf",
       },
     ],
@@ -105,12 +106,12 @@ export const guides: Guide[] = [
   {
     slug: "valuacion-fiscal",
     title: "Valuación fiscal del auto en ARBA: qué es, cómo se fija y dónde verla",
-    seoTitle: "Valuación fiscal ARBA 2026: dónde verla",
+    seoTitle: "Valuación fiscal ARBA 2027: dónde verla",
     description:
       "Qué es la valuación fiscal que usa ARBA para la patente, cómo se fija (valores ACARA × 0,95 en usados), dónde consultarla con el dominio y qué hacer si no coincide.",
     updated: UPDATED,
     intro:
-      "La valuación fiscal es el valor que ARBA le asigna a tu vehículo para liquidar la patente, y no es el precio de mercado. Para los autos usados, la Ley Impositiva 2026 manda tomar los valores de ACARA y aplicarles un coeficiente de 0,95: ese resultado es la base imponible sobre la que se calcula el impuesto. La forma más rápida de conocerla es entrar a arba.gov.ar con el dominio y descargar la boleta, sin clave y sin costo.",
+      "La valuación fiscal es el valor que ARBA le asigna a tu vehículo para liquidar la patente, y no es el precio de mercado. Para los autos usados, la Ley Impositiva 2027 (Ley 15.762) manda tomar los valores de ACARA y aplicarles un coeficiente de 0,95: ese resultado es la base imponible sobre la que se calcula el impuesto. La forma más rápida de conocerla es entrar a arba.gov.ar con el dominio y descargar la boleta, sin clave y sin costo.",
     sections: [
       {
         heading: "Dónde consultar la valuación de tu auto",
@@ -124,7 +125,7 @@ export const guides: Guide[] = [
         heading: "Cómo se fija la valuación fiscal",
         paragraphs: [
           "El Código Fiscal bonaerense (artículo 228) establece que, para los vehículos con valuación asignada, el valor surge de consultas a organismos oficiales o a fuentes de información del mercado automotor disponibles al momento de ordenar la emisión de la primera cuota del año. En la práctica, eso significa que la valuación queda fijada para todo el año: si el precio de tu modelo sube o baja en julio, la patente de ese año no cambia por eso.",
-          "Para los usados, la Ley 15.558 (artículo 35) precisa la fuente: los valores de ACARA con un coeficiente de 0,95. El monto resultante es la base imponible. Por eso la base imponible de un usado es un 5% menor que el valor de referencia de ACARA para ese modelo.",
+          "Para los usados, la Ley 15.762 (artículo 35) precisa la fuente: los valores de ACARA con un coeficiente de 0,95. El monto resultante es la base imponible. Por eso la base imponible de un usado es un 5% menor que el valor de referencia de ACARA para ese modelo.",
           "¿Y un 0 km? Si el vehículo no tiene valuación asignada cuando nace la obligación, el mismo artículo 228 dice que durante ese primer año tributa sobre el valor de la primera factura de venta de la concesionaria o la fábrica, que los Registros Seccionales le informan a ARBA. Desde el año siguiente pasa a la valuación general. Y algunos grupos (camiones, acoplados, casillas rodantes sin valuación, entre otros) no usan valuación: pagan montos fijos por modelo-año y peso que publica la ley.",
         ],
       },
@@ -139,15 +140,15 @@ export const guides: Guide[] = [
       {
         heading: "Por qué la valuación cambia de un año a otro",
         paragraphs: [
-          "Cada año ARBA toma valores actualizados del mercado. Un auto 2022 no tiene la misma valuación en 2025 que en 2026, y esa diferencia puede cambiarlo de tramo. Como la escala es continua, cambiar de tramo no produce un salto brusco, pero sí cambia la alícuota que se aplica sobre el excedente.",
-          "Para 2027, ARBA informó al presentar el proyecto de Ley Impositiva (18/11/2026) que el 88,6% de los vehículos pagaría nominalmente menos, y lo atribuyó a la evolución del valor de los vehículos y a que se mantiene la tabla de alícuotas. Hasta que la ley se apruebe y se emitan las boletas 2027, la valuación de cada vehículo para ese año no se conoce; tampoco el calendario de vencimientos, que ARBA publica por resolución.",
+          "Cada año ARBA toma valores actualizados del mercado. Un auto 2022 no tiene la misma valuación en 2026 que en 2027, y esa diferencia puede cambiarlo de tramo. Como la escala es continua, cambiar de tramo no produce un salto brusco, pero sí cambia la alícuota que se aplica sobre el excedente.",
+          "La Ley Impositiva 2027 ya está vigente: la Ley 15.762 se sancionó el 17 de diciembre de 2026 y se publicó en el Boletín Oficial bonaerense el 30 de diciembre de 2026. Mantiene la regla de ACARA × 0,95 para los usados y la misma escala de cinco tramos. Al presentar el proyecto (18/11/2026), ARBA había informado que el 88,6% de los vehículos pagaría nominalmente menos en 2027, por la evolución del valor de los vehículos. Aun así, la valuación 2027 de cada vehículo se conoce recién en su boleta: ARBA no publica un listado masivo de valuaciones, así que consultala con el dominio cuando esté emitida la primera cuota del año.",
         ],
       },
       {
         heading: "Si el valor no coincide con tu auto",
         paragraphs: [
           "Primero revisá que la marca, el modelo, la versión y el año que figuran en ARBA sean los de tu vehículo. Un error de versión puede mover mucho la valuación. Si encontrás una diferencia, el reclamo se hace ante ARBA por sus canales de atención; este sitio no puede modificar ni certificar valores.",
-          "Si tu auto es modelo 1990 a 2015, la patente es municipal: el valor y la boleta los maneja el municipio de radicación, no ARBA. Para transferir, regularizar o discutir una liquidación, siempre vas a necesitar el valor oficial; un estimado no alcanza.",
+          "Si tu auto es modelo 1990 a 2016, en 2027 la patente es municipal: el valor y la boleta los maneja el municipio de radicación, no ARBA. Para transferir, regularizar o discutir una liquidación, siempre vas a necesitar el valor oficial; un estimado no alcanza.",
           "Patente PBA es un sitio independiente y no es ARBA. Las consultas y trámites oficiales se hacen en arba.gov.ar.",
         ],
       },
@@ -169,7 +170,7 @@ export const guides: Guide[] = [
         label: "Código Fiscal de la Provincia de Buenos Aires, Ley 10.397 (artículo 228)",
         href: "https://www.arba.gov.ar/Intranet/Legislacion/Codigo/CodigoFiscal.pdf",
       },
-      LEY_15558,
+      LEY_15762,
       {
         label: "ARBA: presentación de la Ley Impositiva 2027 (18/11/2026)",
         href: "https://web.arba.gov.ar/noticias/la-provincia-profundiza-la-progresividad-tributaria-y-bajara-la-patente-para-nueve-de-cada",
@@ -179,7 +180,7 @@ export const guides: Guide[] = [
   {
     slug: "como-pagar",
     title: "Cómo pagar la patente de ARBA: boleta, pago online y débito automático",
-    seoTitle: "Cómo pagar la patente ARBA 2026 paso a paso",
+    seoTitle: "Cómo pagar la patente ARBA 2027 paso a paso",
     description:
       "Pagá la patente ARBA con solo el dominio: descargá la boleta o el código de pago electrónico y pagá online, por home banking, Cuenta DNI o débito automático.",
     updated: UPDATED,
@@ -210,15 +211,15 @@ export const guides: Guide[] = [
           "Para debitar la patente de una cuenta bancaria, la adhesión se hace en el portal de Autogestión de ARBA con CUIT y Clave de Identificación Tributaria (CIT), y antes tenés que tener registrado el CBU. El trámite no tiene costo y el sistema te indica desde qué cuota empieza el débito.",
           "Si querés debitarla de una tarjeta de crédito, la adhesión no se hace en ARBA: se pide a la tarjeta o al banco emisor. Si tenés las dos adhesiones, ARBA prioriza el débito en cuenta bancaria.",
           "Tené en cuenta que el alta o la baja demoran entre 40 y 60 días. Mientras tanto, pagá la cuota por otro medio. Y si un mes querés pagar de otra forma, pedí el stop debit en tu banco o tarjeta para no pagar dos veces.",
-          "El débito automático no da un descuento extra en 2026, pero tampoco te lo quita: la bonificación del 10% por buen cumplimiento rige para cualquier medio de pago, incluido el débito.",
+          "En 2026 el débito automático no daba un descuento extra, pero tampoco lo quitaba: la bonificación del 10% por buen cumplimiento regía para cualquier medio de pago, incluido el débito. Para 2027, los descuentos dependen de la resolución que dicte el Ministerio de Economía, que al 1 de enero todavía no se publicó (a verificar).",
         ],
       },
       {
         heading: "Antes de pagar, revisá esto",
         paragraphs: [
-          "Que el dominio y la cuota sean los correctos. Pagar una cuota vieja no cancela la actual, y si pagás después del vencimiento corren intereses del 3% mensual. El calendario de vencimientos de 2026 está en nuestra guía de fechas.",
-          "Que no tengas deuda de años anteriores. Si la tenés, perdés los descuentos del año: el 15% del pago anual y el 10% por cuota exigen no registrar deudas exigibles sobre el vehículo.",
-          "Quién te cobra la patente. Si tu auto es modelo 1990 a 2015, la patente es municipal y se paga en el municipio de radicación, no en ARBA. Lo mismo pasa con las motocicletas, que no están en las escalas del impuesto provincial.",
+          "Que el dominio y la cuota sean los correctos. Pagar una cuota vieja no cancela la actual, y si pagás después del vencimiento corren intereses del 3% mensual. El calendario de vencimientos 2027 todavía no está publicado; en nuestra guía de fechas dejamos como referencia el de 2026 y lo actualizamos cuando ARBA publique el nuevo.",
+          "Que no tengas deuda de años anteriores. En 2026, si la tenías, perdías los descuentos del año: el 15% del pago anual y el 10% por cuota exigían no registrar deudas exigibles sobre el vehículo. Las condiciones de 2027 se confirman cuando se publiquen las bonificaciones del año.",
+          "Quién te cobra la patente. Si tu auto es modelo 1990 a 2016, en 2027 la patente es municipal y se paga en el municipio de radicación, no en ARBA. Lo mismo pasa con las motocicletas, que no están en las escalas del impuesto provincial.",
         ],
       },
       {
@@ -258,64 +259,64 @@ export const guides: Guide[] = [
         href: "https://www.bancoprovincia.com.ar/Noticias/MasNoticias/cuenta-dni-ahora-permite-pagar-mas-impuestos-de-arba-y-afip-1208",
       },
       {
-        label: "Resolución 39/2026 del Ministerio de Economía (bonificaciones)",
+        label: "Resolución 39/2026 del Ministerio de Economía (bonificaciones 2026)",
         href: "https://www.arba.gov.ar/archivos/Tramites/Resolucion%2039-2026.pdf",
       },
     ],
   },
   {
     slug: "descuentos",
-    title: "Descuentos de la patente ARBA 2026: 15% por pago anual y 10% por buen cumplimiento",
-    seoTitle: "Descuentos patente ARBA 2026: 15% anual y 10%",
+    title: "Descuentos de la patente ARBA 2027: qué se sabe y cómo funcionaron el 15% y el 10% en 2026",
+    seoTitle: "Descuentos patente ARBA 2027: 15% anual y 10%",
     description:
-      "En 2026 ARBA bonifica 15% si pagás la patente anual hasta el 10/03 y 10% por cada cuota pagada en término, sin deudas. Requisitos, ejemplos y qué no se acumula.",
+      "Los descuentos 2027 de la patente ARBA todavía no se publicaron. En 2026 fueron 15% por pago anual y 10% por cuota en término. Qué dice la Ley 15.762 y qué falta.",
     updated: UPDATED,
     intro:
-      "En 2026 la patente de ARBA tiene dos descuentos: 15% si pagás el impuesto anual completo hasta el vencimiento de la cuota 1 (10 de marzo de 2026), y 10% sobre cada cuota que pagues en término, siempre que estés al día. No se acumulan: o pagás el año con el 15%, o las 10 cuotas con el 10% en cada una. Los fija la Resolución 39/2026 del Ministerio de Economía bonaerense y los reglamenta la Resolución Normativa 8/2026 de ARBA.",
+      "Al 1 de enero de 2027, los descuentos de la patente ARBA para este año todavía no están publicados. La Ley Impositiva 2027 (Ley 15.762, artículo 37) autoriza bonificaciones por pago anticipado y por buen cumplimiento que, en conjunto, no pueden ser menores al 10% ni mayores al 35% del impuesto, y deja los porcentajes y las condiciones en manos del Ministerio de Economía. Como referencia, en 2026 la patente tuvo dos descuentos: 15% si pagabas el impuesto anual completo hasta el vencimiento de la cuota 1 (10 de marzo de 2026), y 10% sobre cada cuota pagada en término, siempre que estuvieras al día. No se acumulaban. Los fijó la Resolución 39/2026 del Ministerio de Economía bonaerense y los reglamentó la Resolución Normativa 8/2026 de ARBA. Que se repitan en 2027 está a verificar.",
     sections: [
       {
-        heading: "Descuento del 15% por pago anual",
+        heading: "Descuento del 15% por pago anual en 2026",
         paragraphs: [
-          "Se aplica si cancelás el monto anual del impuesto hasta la fecha de vencimiento de la primera cuota, o antes. En 2026 esa fecha fue el 10 de marzo, así que para este año ya no está disponible.",
-          "La condición es no registrar deudas exigibles por los años no prescriptos sobre el vehículo. Rige para cualquier medio de pago, incluido el débito automático en cuenta bancaria o tarjeta de crédito.",
+          "En 2026 se aplicaba si cancelabas el monto anual del impuesto hasta la fecha de vencimiento de la primera cuota, o antes. Esa fecha fue el 10 de marzo de 2026. Para 2027, la fecha del pago anual y el porcentaje dependen del calendario de ARBA y de la resolución de bonificaciones, todavía sin publicar.",
+          "La condición en 2026 era no registrar deudas exigibles por los años no prescriptos sobre el vehículo. Regía para cualquier medio de pago, incluido el débito automático en cuenta bancaria o tarjeta de crédito.",
         ],
       },
       {
-        heading: "Descuento del 10% por buen cumplimiento",
+        heading: "Descuento del 10% por buen cumplimiento en 2026",
         paragraphs: [
-          "Es un 10% del monto de cada cuota y exige tres condiciones: no tener deudas exigibles de años no prescriptos sobre el vehículo, tener canceladas las cuotas vencidas de 2026 que indica ARBA y pagar la cuota en término.",
-          "ARBA detalló qué cuotas tienen que estar pagas en cada caso: para las cuotas 1 y 2 no se exige ninguna previa; para la cuota 3, la 1; para la cuota 4, la 1 y la 2; y así sucesivamente, hasta la cuota 10, que exige tener pagas de la 1 a la 8. Es decir, para cada cuota tienen que estar canceladas todas las anteriores menos la inmediatamente previa.",
-          "En la práctica, si te atrasás con una cuota, perdés el 10% de esa cuota y, mientras no la regularices, también el de las siguientes que la exijan. Como el descuento también vale con débito automático, adherirte es una forma simple de no perderlo.",
+          "En 2026 era un 10% del monto de cada cuota y exigía tres condiciones: no tener deudas exigibles de años no prescriptos sobre el vehículo, tener canceladas las cuotas vencidas de 2026 que indicaba ARBA y pagar la cuota en término.",
+          "ARBA detalló qué cuotas tenían que estar pagas en cada caso: para las cuotas 1 y 2 no se exige ninguna previa; para la cuota 3, la 1; para la cuota 4, la 1 y la 2; y así sucesivamente, hasta la cuota 10, que exige tener pagas de la 1 a la 8. Es decir, para cada cuota tienen que estar canceladas todas las anteriores menos la inmediatamente previa.",
+          "En la práctica, si te atrasabas con una cuota, perdías el 10% de esa cuota y, mientras no la regularizaras, también el de las siguientes que la exigían. Como el descuento también valía con débito automático, adherirte era una forma simple de no perderlo.",
         ],
       },
       {
         heading: "Cuánto se ahorra: un ejemplo",
         paragraphs: [
-          "Tomemos un impuesto anual de $272.000, que es lo que da la escala 2026 para una base imponible de $20.000.000. Con el pago anual en término, el 15% de descuento equivale a $40.800 y se pagan $231.200.",
-          "En cuotas al día, el descuento es del 10% de cada cuota: sobre ese mismo total, unos $27.200 en el año. Hay un matiz: las cuotas que todavía no vencieron se actualizan por inflación al emitirse (artículo 167 de la Ley 15.558), por lo que el total en cuotas suele terminar siendo mayor. Es otra razón por la que el pago anual, cuando se puede, sale más barato.",
+          "Tomemos un impuesto anual de $272.000, que es lo que da la escala 2027 (igual a la de 2026) para una base imponible de $20.000.000. Con el pago anual en término, el 15% de descuento de 2026 equivalía a $40.800 y se pagaban $231.200.",
+          "En cuotas al día, el descuento de 2026 era del 10% de cada cuota: sobre ese mismo total, unos $27.200 en el año. Hay un matiz que sigue en 2027: las cuotas que todavía no vencieron se actualizan por inflación al emitirse (artículo 111 de la Ley 15.762), por lo que el total en cuotas suele terminar siendo mayor. Es otra razón por la que el pago anual, cuando se puede, sale más barato.",
         ],
       },
       {
         heading: "Qué no se acumula y qué no es un descuento",
         paragraphs: [
-          "El 15% por pago anual y el 10% por buen cumplimiento no son acumulables entre sí (artículo 3 de la Resolución 39/2026). La Ley Impositiva 2026 (artículo 37) autoriza bonificaciones que, en conjunto, van del 10% al 35% del impuesto; dentro de ese margen, los porcentajes de cada año los define el Ministerio de Economía.",
+          "En 2026, el 15% por pago anual y el 10% por buen cumplimiento no eran acumulables entre sí (artículo 3 de la Resolución 39/2026). La Ley Impositiva 2027 (artículo 37) autoriza bonificaciones que, en conjunto, van del 10% al 35% del impuesto; dentro de ese margen, los porcentajes de cada año los define el Ministerio de Economía.",
           "Las exenciones no son descuentos. El Código Fiscal prevé, por ejemplo, la exención para vehículos de personas con discapacidad (artículo 243, inciso f), que se solicita ante ARBA con requisitos propios, como el certificado de discapacidad vigente. No se aplica sola: hay que tramitarla.",
-          "Si tu vehículo es modelo 1990 a 2015, la patente es municipal y los beneficios los define tu municipio. La Ley 13.010 prevé para esos vehículos una bonificación no inferior al 50% para quienes acrediten seguro y VTV al día, en la forma que fije cada comuna.",
+          "Si tu vehículo es modelo 1990 a 2016, en 2027 la patente es municipal y los beneficios los define tu municipio. La Ley 13.010 prevé para esos vehículos una bonificación no inferior al 50% para quienes acrediten seguro y VTV al día, en la forma que fije cada comuna.",
         ],
       },
       {
         heading: "Preguntas frecuentes sobre los descuentos",
         paragraphs: [
-          "¿El débito automático tiene un descuento extra? No en 2026. La Resolución 39/2026 aclara que el 15% y el 10% rigen para cualquier medio de pago, incluido el débito automático, pero no suma un porcentaje adicional por usarlo.",
-          "¿Todavía puedo conseguir el 15% este año? No. El pago anual con descuento vencía junto con la cuota 1, el 10 de marzo de 2026. Lo que sí podés conseguir es el 10% en las cuotas que te quedan, si cumplís las condiciones.",
-          "¿Los descuentos de ARBA valen para un auto modelo 2012? No, porque los modelos 1990 a 2015 están municipalizados y su patente la cobra el municipio. Los beneficios para esos vehículos los define cada comuna.",
-          "¿Por qué mi boleta no muestra el descuento? Revisá si tenés deuda de años anteriores o cuotas de 2026 impagas: son las condiciones más comunes que hacen perder la bonificación. Si estás al día y no figura, consultalo con ARBA.",
+          "¿El débito automático tiene un descuento extra? En 2026, no. La Resolución 39/2026 aclaraba que el 15% y el 10% regían para cualquier medio de pago, incluido el débito automático, pero no sumaba un porcentaje adicional por usarlo. Para 2027, a verificar.",
+          "¿Va a haber descuento por pago anual en 2027? Todavía no se sabe: al 1 de enero de 2027 no se publicó la resolución del Ministerio de Economía con las bonificaciones del año. En 2026 fue del 15% y venció junto con la cuota 1, el 10 de marzo de 2026.",
+          "¿Los descuentos de ARBA valen para un auto modelo 2012? No, porque los modelos 1990 a 2016 están municipalizados en 2027 y su patente la cobra el municipio. Los beneficios para esos vehículos los define cada comuna.",
+          "¿Por qué mi boleta no muestra el descuento? Revisá si tenés deuda de años anteriores o cuotas impagas: en 2026 eran las condiciones más comunes que hacían perder la bonificación. Si estás al día y no figura, consultalo con ARBA.",
         ],
       },
       {
-        heading: "Y en 2027",
+        heading: "Qué falta definir para 2027",
         paragraphs: [
-          "Los descuentos se fijan año a año. Para 2027, ARBA anunció que mantiene la escala de cinco tramos y las diez cuotas desde marzo, pero las bonificaciones del próximo año dependen de la ley impositiva, todavía en trámite, y de la resolución que dicte el Ministerio de Economía. Cuando se publiquen, actualizamos esta guía.",
+          "Los descuentos se fijan año a año. La Ley 15.762 ya está publicada y fija el marco (bonificaciones de entre el 10% y el 35% en conjunto), pero los porcentajes concretos de 2027 dependen de la resolución del Ministerio de Economía, y el calendario de cuotas, de la resolución de ARBA. Al 1 de enero de 2027 ninguna de las dos estaba publicada. Cuando se publiquen, actualizamos esta guía.",
           "Patente PBA es un sitio independiente y no es ARBA. Los descuentos se aplican en la boleta oficial que emite ARBA en arba.gov.ar; nuestra calculadora muestra el impuesto sin bonificar para que compares.",
         ],
       },
@@ -337,7 +338,7 @@ export const guides: Guide[] = [
         label: "ARBA: Exención para personas con discapacidad",
         href: "https://www.arba.gov.ar/GuiaTramites/TramiteSeleccionado.asp?categ=37&tramite=249",
       },
-      LEY_15558,
+      LEY_15762,
     ],
   },
   {
@@ -345,16 +346,16 @@ export const guides: Guide[] = [
     title: "Patente de motos en la Provincia de Buenos Aires: quién la cobra y dónde consultarla",
     seoTitle: "Patente de motos en Provincia de Buenos Aires",
     description:
-      "Las motos no están en las escalas del impuesto automotor de ARBA 2026: su patente la fija y cobra cada municipio. Cómo saber cuánto pagás, dónde y qué revisar.",
+      "Las motos no están en las escalas del impuesto automotor de ARBA 2027: su patente la fija y cobra cada municipio. Cómo saber cuánto pagás, dónde y qué revisar.",
     updated: UPDATED,
     intro:
-      "Las motos radicadas en la Provincia de Buenos Aires no pagan la patente de ARBA con la escala de los autos: la Ley Impositiva 2026 (Ley 15.558) no incluye a las motocicletas entre las categorías del impuesto provincial a los automotores. Lo que pagan, cuando corresponde, es una patente o derecho municipal de rodados que fija cada municipio en su ordenanza. Por eso el monto, el vencimiento y las exenciones dependen del partido donde está radicada la moto, y la consulta se hace ahí.",
+      "Las motos radicadas en la Provincia de Buenos Aires no pagan la patente de ARBA con la escala de los autos: la Ley Impositiva 2027 (Ley 15.762), igual que la de 2026, no incluye a las motocicletas entre las categorías del impuesto provincial a los automotores. Lo que pagan, cuando corresponde, es una patente o derecho municipal de rodados que fija cada municipio en su ordenanza. Por eso el monto, el vencimiento y las exenciones dependen del partido donde está radicada la moto, y la consulta se hace ahí.",
     sections: [
       {
         heading: "Qué dice la ley provincial",
         paragraphs: [
-          "El artículo 33 de la Ley 15.558 fija las escalas del impuesto a los automotores para 2026 en seis grupos: automóviles, rurales, autoambulancias y autos fúnebres; camiones, camionetas, pick-ups, jeeps y furgones; acoplados, casillas rodantes sin propulsión y trailers; transporte colectivo de pasajeros; casillas rodantes con propulsión propia; y microcoupés, vehículos rearmados y similares. Ninguno corresponde a motos.",
-          "El artículo 34, que transfiere a los municipios los modelos 1990 a 2015, tampoco menciona a las motos. Por eso no es correcto aplicarle a una moto la escala de cinco tramos (1% a 4,5%) de los autos.",
+          "El artículo 33 de la Ley 15.762 fija las escalas del impuesto a los automotores para 2027 en seis grupos: automóviles, rurales, autoambulancias y autos fúnebres; camiones, camionetas, pick-ups, jeeps y furgones; acoplados, casillas rodantes sin propulsión y trailers; transporte colectivo de pasajeros; casillas rodantes con propulsión propia; y microcoupés, vehículos rearmados y similares. Ninguno corresponde a motos.",
+          "El artículo 34, que en 2027 transfiere a los municipios los modelos 1990 a 2016, tampoco menciona a las motos. Por eso no es correcto aplicarle a una moto la escala de cinco tramos (1% a 4,5%) de los autos.",
         ],
       },
       {
@@ -377,13 +378,13 @@ export const guides: Guide[] = [
       {
         heading: "Por qué la calculadora de este sitio no sirve para motos",
         paragraphs: [
-          "Nuestra calculadora aplica la escala del artículo 33 A) de la Ley 15.558, pensada para automóviles. Como esa escala no rige para las motos, un resultado calculado para una moto no refleja lo que vas a pagar. Para conocer el monto real, consultá la ordenanza o la boleta de tu municipio.",
+          "Nuestra calculadora aplica la escala del artículo 33 A) de la Ley 15.762, pensada para automóviles. Como esa escala no rige para las motos, un resultado calculado para una moto no refleja lo que vas a pagar. Para conocer el monto real, consultá la ordenanza o la boleta de tu municipio.",
         ],
       },
       {
         heading: "Preguntas frecuentes sobre la patente de motos",
         paragraphs: [
-          "¿La patente de la moto se paga en ARBA? No. La Ley Impositiva 2026 no incluye a las motos en las escalas del impuesto provincial; la patente, cuando corresponde, la cobra el municipio de radicación.",
+          "¿La patente de la moto se paga en ARBA? No. La Ley Impositiva 2027 no incluye a las motos en las escalas del impuesto provincial; la patente, cuando corresponde, la cobra el municipio de radicación.",
           "¿Cuánto se paga por una moto? Depende de cada municipio. Algunos aplican un porcentaje sobre la valuación del Registro del Automotor y otros fijan importes por tipo, cilindrada o modelo-año. El dato está en la ordenanza tarifaria vigente de tu partido.",
           "¿Las motos tienen el descuento del 15% de ARBA? No, porque esos descuentos son del impuesto provincial. Algunos municipios tienen sus propias bonificaciones: Patagones, por ejemplo, descuenta un 5% a quienes adhieren a la boleta electrónica de su oficina virtual. Consultá las del tuyo.",
           "¿Y si la moto está radicada en la Ciudad de Buenos Aires o en otra provincia? Rige la normativa de esa jurisdicción, no la bonaerense. Esta guía aplica solo a motos radicadas en la Provincia de Buenos Aires.",
@@ -399,7 +400,7 @@ export const guides: Guide[] = [
       },
     ],
     sources: [
-      LEY_15558,
+      LEY_15762,
       {
         label: "Decreto-Ley 6769/58, Ley Orgánica de las Municipalidades (art. 226)",
         href: "https://normas.gba.gob.ar/documentos/OVG48SW0.html",
@@ -420,20 +421,20 @@ export const guides: Guide[] = [
   },
   {
     slug: "vencimientos",
-    title: "Vencimientos de la patente ARBA 2026: calendario de cuotas y qué pasa si no pagás",
-    seoTitle: "Vencimientos patente ARBA 2026: las 10 cuotas",
+    title: "Vencimientos de la patente ARBA 2027: calendario de cuotas y qué pasa si no pagás",
+    seoTitle: "Vencimientos patente ARBA 2027: calendario de cuotas",
     description:
-      "Calendario 2026 de la patente ARBA: anual y cuota 1 el 10/03, cuota 10 el 10/12. Intereses por mora (3% mensual), pérdida del descuento y qué se sabe de 2027.",
+      "El calendario 2027 de la patente ARBA todavía no está publicado. Te dejamos el de 2026 como referencia, los intereses por mora (3% mensual) y qué pasa si pagás tarde.",
     updated: UPDATED,
     intro:
-      "En 2026 la patente de ARBA se paga en 10 cuotas mensuales, de marzo a diciembre, o en un pago anual. El pago anual y la cuota 1 vencieron el 10 de marzo, y la última cuota, la 10, vence el jueves 10 de diciembre de 2026. El calendario lo fija la Resolución Normativa ARBA 6/2026; la cuota 9 se prorrogó al 12 de noviembre por la Resolución Normativa 21/2026.",
+      "Al 1 de enero de 2027, ARBA todavía no publicó el calendario de vencimientos de la patente de este año: su web sigue mostrando el de 2026. Cuando presentó el proyecto de Ley Impositiva 2027 (18/11/2026), ARBA anticipó que el impuesto se seguiría pagando en diez cuotas a partir de marzo, pero las fechas concretas las fija una resolución de ARBA que aún no salió. Como referencia, abajo está el calendario 2026: ese año la patente se pagó en 10 cuotas mensuales, de marzo a diciembre, o en un pago anual, según la Resolución Normativa ARBA 6/2026.",
     sections: [
       {
-        heading: "Calendario 2026 de la patente ARBA",
+        heading: "Calendario 2026 de la patente ARBA (referencia)",
         paragraphs: [
           "Cuota 1 y pago anual: martes 10 de marzo. Cuota 2: jueves 9 de abril. Cuota 3: jueves 7 de mayo. Cuota 4: martes 9 de junio. Cuota 5: miércoles 8 de julio.",
           "Cuota 6: martes 11 de agosto. Cuota 7: jueves 10 de septiembre. Cuota 8: viernes 9 de octubre. Cuota 9: jueves 12 de noviembre (prorrogada). Cuota 10: jueves 10 de diciembre.",
-          "Las fechas valen para vehículos automotores que liquida ARBA, es decir, modelos 2016 a 2026. Si tu auto es modelo 1990 a 2015, la patente es municipal y el calendario lo fija tu municipio. Las motocicletas también pagan, cuando corresponde, en el municipio.",
+          "Esas fechas eran para vehículos automotores que liquidaba ARBA en 2026, es decir, modelos 2016 a 2026. En 2027, la Ley 15.762 pasa a los municipios los modelos 1990 a 2016, así que ARBA liquida los modelos 2017 a 2027. Si tu auto es modelo 1990 a 2016, la patente es municipal y el calendario lo fija tu municipio. Las motocicletas también pagan, cuando corresponde, en el municipio.",
         ],
       },
       {
@@ -447,15 +448,15 @@ export const guides: Guide[] = [
         heading: "Qué pasa si pagás tarde",
         paragraphs: [
           "Corren intereses resarcitorios del 3% mensual, no acumulativo, desde el vencimiento hasta el día de pago. Es la tasa vigente desde el 1 de enero de 2026 (Resolución Normativa ARBA 33/2025, que reglamenta el artículo 96 del Código Fiscal). Por ejemplo, sobre una cuota de $27.200, dos meses de atraso suman alrededor de $1.632 de interés.",
-          "Además, perdés el 10% de bonificación por buen cumplimiento de esa cuota. Y como para cada cuota ARBA exige tener pagas las anteriores (salvo la inmediatamente previa), el atraso también te hace perder el descuento de las cuotas siguientes hasta que regularices.",
+          "Además, en 2026 pagar tarde hacía perder el 10% de bonificación por buen cumplimiento de esa cuota. Y como para cada cuota ARBA exigía tener pagas las anteriores (salvo la inmediatamente previa), el atraso también hacía perder el descuento de las cuotas siguientes hasta regularizar. Si esa regla se mantiene en 2027 depende de las bonificaciones del año, todavía sin publicar.",
           "Si la deuda pasa a cobro judicial (apremio), la tasa sube al 4,5% mensual desde que se presenta la demanda, y se suman los costos de ese proceso. Si ya recibiste una intimación o una demanda, consultá a un profesional o a ARBA por los canales que figuren en la notificación. Esta guía no es asesoramiento jurídico.",
         ],
       },
       {
         heading: "Las cuotas que no vencieron se actualizan",
         paragraphs: [
-          "El artículo 167 de la Ley 15.558 dispone que, al emitirse cada cuota, el importe de las cuotas no vencidas e impagas se actualice con un coeficiente basado en la variación del índice de precios al consumidor del Gran Buenos Aires del INDEC. Por eso las cuotas pueden cambiar a lo largo del año. ARBA publica las fechas de emisión y el coeficiente en su web, y puede bonificar total o parcialmente ese incremento.",
-          "Pagar el año completo al principio evita esas actualizaciones, y además en 2026 tuvo un 15% de descuento. Lo explicamos en la guía de descuentos y beneficios del pago anual.",
+          "El artículo 111 de la Ley 15.762 dispone que, al emitirse cada cuota, el importe de las cuotas no vencidas e impagas se actualice con un coeficiente basado en la variación del índice de precios al consumidor del Gran Buenos Aires del INDEC. Por eso las cuotas pueden cambiar a lo largo del año. ARBA publica las fechas de emisión y el coeficiente en su web, y puede bonificar total o parcialmente ese incremento.",
+          "Pagar el año completo al principio evita esas actualizaciones, y además en 2026 tuvo un 15% de descuento. Si ese descuento se repite en 2027 está a verificar. Lo explicamos en la guía de descuentos y beneficios del pago anual.",
         ],
       },
       {
@@ -466,17 +467,17 @@ export const guides: Guide[] = [
         ],
       },
       {
-        heading: "Patente 2027: qué se sabe",
+        heading: "Qué falta publicar para 2027",
         paragraphs: [
-          "El 18 de noviembre de 2026, ARBA presentó en la Legislatura bonaerense el proyecto de Ley Impositiva 2027. Según el organismo, se mantiene la escala de cinco tramos, con alícuotas del 1% al 4,5%, el impuesto se seguirá pagando en diez cuotas a partir de marzo y el 88,6% de los vehículos pagaría nominalmente menos que en 2026.",
-          "El proyecto todavía tiene que aprobarse. El calendario de vencimientos 2027 y los descuentos del año se conocen recién cuando ARBA y el Ministerio de Economía publiquen las resoluciones correspondientes; hasta entonces, cualquier fecha concreta es una suposición. Vamos a actualizar esta guía apenas se publiquen.",
+          "La Ley Impositiva 2027 (Ley 15.762) se sancionó el 17 de diciembre de 2026 y se publicó en el Boletín Oficial bonaerense el 30 de diciembre de 2026. Mantiene la escala de cinco tramos, con alícuotas del 1% al 4,5% y los mismos montos de 2026, para los modelos-año 2017 a 2027. Al presentar el proyecto, ARBA había anticipado diez cuotas a partir de marzo y que el 88,6% de los vehículos pagaría nominalmente menos que en 2026.",
+          "Lo que falta son las resoluciones: el calendario de vencimientos 2027 lo fija ARBA y los descuentos del año, el Ministerio de Economía. Al 1 de enero de 2027 ninguna de las dos estaba publicada, así que cualquier fecha concreta para este año sería una suposición. Vamos a actualizar esta guía apenas se publiquen.",
           "Patente PBA es un sitio independiente: no es ARBA. Las fechas oficiales y el pago están en arba.gov.ar.",
         ],
       },
     ],
     sources: [
       {
-        label: "ARBA: Vencimientos 2026 del impuesto automotor",
+        label: "ARBA: Vencimientos del impuesto automotor (calendario 2026, consultado el 01/01/2027)",
         href: "https://web.arba.gov.ar/vencimientos-automotor",
       },
       {
@@ -499,7 +500,7 @@ export const guides: Guide[] = [
         label: "ARBA: presentación de la Ley Impositiva 2027 (18/11/2026)",
         href: "https://web.arba.gov.ar/noticias/la-provincia-profundiza-la-progresividad-tributaria-y-bajara-la-patente-para-nueve-de-cada",
       },
-      LEY_15558,
+      LEY_15762,
     ],
   },
 ];

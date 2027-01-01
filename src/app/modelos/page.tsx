@@ -17,7 +17,7 @@ import {
 } from "@/lib/vehicles-v2";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Autos más vendidos y patente ARBA 2026",
+  title: "Autos más vendidos y patente ARBA 2027",
   description:
     "Ranking de los autos más patentados en Argentina 2025-2026. Entrá a cada ficha y estimá la patente ARBA en la Provincia de Buenos Aires.",
   path: "/modelos/",
@@ -34,7 +34,7 @@ const vehicles = getSortedVehiclesV2();
 const collectionLd = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  name: "Autos más vendidos y patente ARBA 2026",
+  name: "Autos más vendidos y patente ARBA 2027",
   description:
     "Modelos de mayor volumen de patentamientos en Argentina con estimación de impuesto automotor ARBA.",
   url: `${SITE_URL}/modelos/`,

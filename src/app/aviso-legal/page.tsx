@@ -27,16 +27,20 @@ export default function LegalPage() {
       <h2 className="mt-10 heading">Naturaleza de la información</h2>
       <p className="mt-4 leading-relaxed text-ink-soft">
         Los tramos, las alícuotas y el coeficiente de 0,95 sobre la valuación
-        fiscal (Ley 15.558, arts. 33 y 35) se documentan en el propio cálculo para
-        que puedas auditarlos. La herramienta no estima la valuación fiscal por
-        antigüedad: tenés que cargar la que asigna ARBA. No calcula motocicletas
-        ni los modelos-año 1990 a 2015, que cobra el municipio (art. 34).
+        fiscal (Ley 15.762, Impositiva 2027, arts. 33 y 35) se documentan en el
+        propio cálculo para que puedas auditarlos. La herramienta no estima la
+        valuación fiscal por antigüedad: tenés que cargar la que asigna ARBA. No
+        calcula motocicletas ni los modelos-año 1990 a 2016, que en 2027 cobra el
+        municipio (art. 34).
       </p>
       <p className="mt-4 leading-relaxed text-ink-soft">
         Los descuentos que se muestran (15% por pago anual y 10% por cuota en
-        término con buen cumplimiento, no acumulables) surgen de la Resolución
-        39/2026 del Ministerio de Economía de la Provincia. Sus condiciones, fechas
-        y porcentajes pueden cambiar cada período y los aplica ARBA en la boleta.
+        término con buen cumplimiento, no acumulables) son los de 2026 y surgen de
+        la Resolución 39/2026 del Ministerio de Economía de la Provincia. Para 2027,
+        el artículo 37 de la Ley 15.762 autoriza bonificaciones de entre el 10% y el
+        35% del impuesto, pero al 1 de enero de 2027 el Ministerio de Economía
+        todavía no publicó los porcentajes de este año: quedan a verificar. Los
+        descuentos los aplica ARBA en la boleta.
       </p>
       <h2 className="mt-10 heading">Fuentes</h2>
       <p className="mt-4 leading-relaxed text-ink-soft">

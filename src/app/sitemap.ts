@@ -6,7 +6,7 @@ import { getSortedVehiclesV2 } from "@/lib/vehicles-v2";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date("2026-09-03");
+  const now = new Date("2027-01-01");
   const vehicles = getSortedVehiclesV2();
 
   return [

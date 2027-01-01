@@ -5,7 +5,7 @@ import { JsonLd, breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Acerca de la calculadora de patente ARBA",
   description:
-    "Conocé Patente PBA: quién mantiene el simulador de patente ARBA 2026, por qué existe y por qué no es un sitio oficial.",
+    "Conocé Patente PBA: quién mantiene el simulador de patente ARBA 2027, por qué existe y por qué no es un sitio oficial.",
   path: "/acerca/",
   keywords: [
     "acerca Patente PBA",
