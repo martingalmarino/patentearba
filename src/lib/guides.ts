@@ -26,7 +26,7 @@ export const guides: Guide[] = [
     description:
       "La patente ARBA 2027 de un auto modelo 2017 a 2027 sale de 5 tramos (1% a 4,5%) aplicados sobre la base imponible. Fórmula, ejemplos y casos especiales.",
     updated: UPDATED,
-    published: "2026-12-04",
+    published: "2026-09-03",
     intro:
       "La patente de un auto radicado en la Provincia de Buenos Aires se calcula aplicando sobre su base imponible la escala del artículo 33 de la Ley Impositiva 2027 (Ley 15.762): cinco tramos con alícuotas del 1%, 2%, 3%, 4% y 4,5%. Cada tramo suma una cuota fija más un porcentaje sobre lo que excede su límite inferior. Los tramos, las cuotas fijas y las alícuotas son los mismos que regían en 2026, pero la escala ahora rige para automóviles modelo-año 2017 a 2027; las pick-ups afectadas a una actividad económica y los modelos 1990 a 2016 tienen reglas propias, que te explicamos abajo.",
     sections: [
@@ -112,7 +112,7 @@ export const guides: Guide[] = [
     description:
       "Qué es la valuación fiscal que usa ARBA para la patente, cómo se fija (valores ACARA × 0,95 en usados), dónde consultarla con el dominio y qué hacer si no coincide.",
     updated: UPDATED,
-    published: "2026-12-04",
+    published: "2026-09-03",
     intro:
       "La valuación fiscal es el valor que ARBA le asigna a tu vehículo para liquidar la patente, y no es el precio de mercado. Para los autos usados, la Ley Impositiva 2027 (Ley 15.762) manda tomar los valores de ACARA y aplicarles un coeficiente de 0,95: ese resultado es la base imponible sobre la que se calcula el impuesto. La forma más rápida de conocerla es entrar a arba.gov.ar con el dominio y descargar la boleta, sin clave y sin costo.",
     sections: [
@@ -187,7 +187,7 @@ export const guides: Guide[] = [
     description:
       "Pagá la patente ARBA con solo el dominio: descargá la boleta o el código de pago electrónico y pagá online, por home banking, Cuenta DNI o débito automático.",
     updated: UPDATED,
-    published: "2026-12-04",
+    published: "2026-09-03",
     intro:
       "Para pagar la patente de ARBA solo necesitás el dominio del vehículo. En arba.gov.ar descargás la boleta o generás un código de pago electrónico, sin clave y sin costo. Con eso podés pagar con tarjeta de crédito desde la web de ARBA, por home banking o cajero de las redes Link o Banelco, con la app Cuenta DNI del Banco Provincia o con la boleta en los puntos de cobro habilitados. Si preferís olvidarte, podés adherir la patente al débito automático.",
     sections: [
@@ -279,7 +279,7 @@ export const guides: Guide[] = [
     description:
       "Los descuentos 2027 de la patente ARBA todavía no se publicaron. En 2026 fueron 15% por pago anual y 10% por cuota en término. Qué dice la Ley 15.762 y qué falta.",
     updated: UPDATED,
-    published: "2026-12-04",
+    published: "2026-09-03",
     intro:
       "Al 1 de enero de 2027, los descuentos de la patente ARBA para este año todavía no están publicados. La Ley Impositiva 2027 (Ley 15.762, artículo 37) autoriza bonificaciones por pago anticipado y por buen cumplimiento que, en conjunto, no pueden ser menores al 10% ni mayores al 35% del impuesto, y deja los porcentajes y las condiciones en manos del Ministerio de Economía. Como referencia, en 2026 la patente tuvo dos descuentos: 15% si pagabas el impuesto anual completo hasta el vencimiento de la cuota 1 (10 de marzo de 2026), y 10% sobre cada cuota pagada en término, siempre que estuvieras al día. No se acumulaban. Los fijó la Resolución 39/2026 del Ministerio de Economía bonaerense y los reglamentó la Resolución Normativa 8/2026 de ARBA. Que se repitan en 2027 está a verificar.",
     sections: [
@@ -357,7 +357,7 @@ export const guides: Guide[] = [
     description:
       "Las motos no están en las escalas del impuesto automotor de ARBA 2027: su patente la fija y cobra cada municipio. Cómo saber cuánto pagás, dónde y qué revisar.",
     updated: UPDATED,
-    published: "2026-12-04",
+    published: "2026-09-03",
     intro:
       "Las motos radicadas en la Provincia de Buenos Aires no pagan la patente de ARBA con la escala de los autos: la Ley Impositiva 2027 (Ley 15.762), igual que la de 2026, no incluye a las motocicletas entre las categorías del impuesto provincial a los automotores. Lo que pagan, cuando corresponde, es una patente o derecho municipal de rodados que fija cada municipio en su ordenanza. Por eso el monto, el vencimiento y las exenciones dependen del partido donde está radicada la moto, y la consulta se hace ahí.",
     sections: [
@@ -436,7 +436,7 @@ export const guides: Guide[] = [
     description:
       "El calendario 2027 de la patente ARBA aún no se publicó. Calendario 2026 como referencia e interés por mora vigente en 2027: 3% mensual (RN ARBA 33/2025).",
     updated: UPDATED,
-    published: "2026-12-04",
+    published: "2026-09-03",
     intro:
       "Al 1 de enero de 2027, ARBA todavía no publicó el calendario de vencimientos de la patente de este año: su web sigue mostrando el de 2026. Cuando presentó el proyecto de Ley Impositiva 2027 (18/11/2026), ARBA anticipó que el impuesto se seguiría pagando en diez cuotas a partir de marzo, pero las fechas concretas las fija una resolución de ARBA que aún no salió. Como referencia, abajo está el calendario 2026: ese año la patente se pagó en 10 cuotas mensuales, de marzo a diciembre, o en un pago anual, según la Resolución Normativa ARBA 6/2026.",
     sections: [
