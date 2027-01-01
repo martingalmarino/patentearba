@@ -221,7 +221,7 @@ export const guides: Guide[] = [
       {
         heading: "Antes de pagar, revisá esto",
         paragraphs: [
-          "Que el dominio y la cuota sean los correctos. Pagar una cuota vieja no cancela la actual, y si pagás después del vencimiento corren intereses del 3% mensual. El calendario de vencimientos 2027 todavía no está publicado; en nuestra guía de fechas dejamos como referencia el de 2026 y lo actualizamos cuando ARBA publique el nuevo.",
+          "Que el dominio y la cuota sean los correctos. Pagar una cuota vieja no cancela la actual, y si pagás después del vencimiento corren intereses del 3% mensual. Es la tasa de la Resolución Normativa ARBA 33/2025 (publicada en el Boletín Oficial el 23/12/2025), vigente desde el 01/01/2026, y sigue vigente en 2027 según la tabla de tasas de interés de ARBA (consulta del 01/01/2027). El calendario de vencimientos 2027 todavía no está publicado; en nuestra guía de fechas dejamos como referencia el de 2026 y lo actualizamos cuando ARBA publique el nuevo.",
           "Que no tengas deuda de años anteriores. En 2026, si la tenías, perdías los descuentos del año: el 15% del pago anual y el 10% por cuota exigían no registrar deudas exigibles sobre el vehículo. Las condiciones de 2027 se confirman cuando se publiquen las bonificaciones del año.",
           "Quién te cobra la patente. Si tu auto es modelo 1990 a 2016, en 2027 la patente es municipal y se paga en el municipio de radicación, no en ARBA. Lo mismo pasa con las motocicletas, que no están en las escalas del impuesto provincial.",
         ],
@@ -265,6 +265,10 @@ export const guides: Guide[] = [
       {
         label: "Resolución 39/2026 del Ministerio de Economía (bonificaciones 2026)",
         href: "https://www.arba.gov.ar/archivos/Tramites/Resolucion%2039-2026.pdf",
+      },
+      {
+        label: "ARBA: Tasas de interés vigentes (3% mensual desde el 01/01/2026; consulta del 01/01/2027)",
+        href: "https://arba.gov.ar/archivos/Tramites/TasasDeInteres.html",
       },
     ],
   },
@@ -430,7 +434,7 @@ export const guides: Guide[] = [
     title: "Vencimientos de la patente ARBA 2027: calendario de cuotas y qué pasa si no pagás",
     seoTitle: "Vencimientos patente ARBA 2027: calendario de cuotas",
     description:
-      "El calendario 2027 de la patente ARBA todavía no está publicado. Te dejamos el de 2026 como referencia, los intereses por mora (3% mensual) y qué pasa si pagás tarde.",
+      "El calendario 2027 de la patente ARBA aún no se publicó. Calendario 2026 como referencia e interés por mora vigente en 2027: 3% mensual (RN ARBA 33/2025).",
     updated: UPDATED,
     published: "2026-12-04",
     intro:
@@ -454,9 +458,9 @@ export const guides: Guide[] = [
       {
         heading: "Qué pasa si pagás tarde",
         paragraphs: [
-          "Corren intereses resarcitorios del 3% mensual, no acumulativo, desde el vencimiento hasta el día de pago. Es la tasa vigente desde el 1 de enero de 2026 (Resolución Normativa ARBA 33/2025, que reglamenta el artículo 96 del Código Fiscal). Por ejemplo, sobre una cuota de $27.200, dos meses de atraso suman alrededor de $1.632 de interés.",
+          "Corren intereses resarcitorios del 3% mensual, no acumulativo, desde el vencimiento hasta el día de pago. Es la tasa vigente desde el 1 de enero de 2026 (Resolución Normativa ARBA 33/2025, dictada el 20/12/2025 y publicada en el Boletín Oficial N° 30.145 el 23/12/2025, que reglamenta el artículo 96 del Código Fiscal). Sigue vigente en 2027: la tabla de tasas de interés de ARBA, consultada el 01/01/2027, la indica para el período desde el 01/01/2026 hasta la actualidad, y la Ley Impositiva 2027 (Ley 15.762) no la modifica. Por ejemplo, sobre una cuota de $27.200, dos meses de atraso suman alrededor de $1.632 de interés.",
           "Además, en 2026 pagar tarde hacía perder el 10% de bonificación por buen cumplimiento de esa cuota. Y como para cada cuota ARBA exigía tener pagas las anteriores (salvo la inmediatamente previa), el atraso también hacía perder el descuento de las cuotas siguientes hasta regularizar. Si esa regla se mantiene en 2027 depende de las bonificaciones del año, todavía sin publicar.",
-          "Si la deuda pasa a cobro judicial (apremio), la tasa sube al 4,5% mensual desde que se presenta la demanda, y se suman los costos de ese proceso. Si ya recibiste una intimación o una demanda, consultá a un profesional o a ARBA por los canales que figuren en la notificación. Esta guía no es asesoramiento jurídico.",
+          "Si la deuda pasa a cobro judicial (apremio), la tasa sube al 4,5% mensual desde que se presenta la demanda, y se suman los costos de ese proceso. Esa tasa también la fija la Resolución Normativa ARBA 33/2025 y sigue vigente en 2027. Si ya recibiste una intimación o una demanda, consultá a un profesional o a ARBA por los canales que figuren en la notificación. Esta guía no es asesoramiento jurídico.",
         ],
       },
       {
@@ -496,11 +500,11 @@ export const guides: Guide[] = [
         href: "https://www.arba.gov.ar/Intranet/Legislacion/Normas/Resoluciones/2026/Res021-26.pdf",
       },
       {
-        label: "ARBA: Tasas de interés vigentes",
+        label: "ARBA: Tasas de interés vigentes (3% mensual desde el 01/01/2026; consulta del 01/01/2027)",
         href: "https://arba.gov.ar/archivos/Tramites/TasasDeInteres.html",
       },
       {
-        label: "ARBA: Resolución Normativa 33/2025 (interés del 3% mensual)",
+        label: "ARBA: Resolución Normativa 33/2025 (interés del 3% mensual), Boletín Oficial del 23/12/2025",
         href: "https://www.arba.gov.ar/Intranet/Legislacion/Normas/Resoluciones/2025/Res033-25.pdf",
       },
       {
