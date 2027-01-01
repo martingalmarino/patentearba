@@ -23,12 +23,13 @@ export function generateMetadata({
   return params.then(({ slug }) => {
     const guide = getGuide(slug);
     if (!guide) return {};
+    const published = guide.published ?? guide.updated;
     return buildPageMetadata({
       title: guide.seoTitle,
       description: guide.description,
       path: `/guia/${guide.slug}/`,
       type: "article",
-      publishedTime: `${guide.updated}T12:00:00-03:00`,
+      publishedTime: `${published}T12:00:00-03:00`,
       modifiedTime: `${guide.updated}T12:00:00-03:00`,
       keywords: [
         guide.seoTitle,
@@ -51,13 +52,14 @@ export default async function GuidePage({
   if (!guide) notFound();
   const usedLinks = new Set<string>();
   const pageUrl = `${SITE_URL}/guia/${guide.slug}/`;
+  const published = guide.published ?? guide.updated;
 
   const articleLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: guide.title,
     description: guide.description,
-    datePublished: guide.updated,
+    datePublished: published,
     dateModified: guide.updated,
     inLanguage: "es-AR",
     author: {
